@@ -5,19 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>폭스 스케치 스튜디오</title>
     <style>
-        /* 디자인 토큰 및 기본 스타일 */
         :root {
-            --bg-app: #0f172a;
-            --bg-panel: #111827;
-            --bg-elevated: #1e293b;
-            --border-subtle: rgba(148, 163, 184, 0.22);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #38bdf8;
-            --accent-strong: #0284c7;
-            --danger: #ef4444;
+            --bg-app: #f4f5f7;
+            --bg-panel: #ffffff;
+            --bg-subtle: #f8f9fb;
+            --text-main: #181a1f;
+            --text-muted: #666c78;
+            --border-color: #e2e6ec;
+            --accent: #ff6b2c;
+            --accent-hover: #e8581b;
+            --danger: #d93848;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
         }
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
         html, body {
             margin: 0;
             padding: 0;
@@ -25,1068 +33,1085 @@
             height: 100%;
             background: var(--bg-app);
             color: var(--text-main);
-            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            overflow-x: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+            overflow: hidden;
+            touch-action: manipulation;
         }
+
         .app-shell {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
+            display: grid;
+            grid-template-rows: 58px 1fr;
+            height: 100%;
+            width: 100%;
         }
+
         .topbar {
             display: flex;
-            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            padding: 10px 14px;
-            background: var(--bg-panel);
-            border-bottom: 1px solid var(--border-subtle);
-        }
-        .brand {
-            font-weight: 800;
-            font-size: 1rem;
-            letter-spacing: -0.02em;
-        }
-        .toolbar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            align-items: center;
-        }
-        button, input, select {
-            font-family: inherit;
-            border-radius: 10px;
-            border: 1px solid var(--border-subtle);
-            background: var(--bg-elevated);
-            color: var(--text-main);
-            padding: 8px 11px;
-            font-size: 0.85rem;
-            cursor: pointer;
-        }
-        input, select { cursor: text; }
-        button:hover { border-color: var(--accent); }
-        button.active {
-            background: var(--accent-strong);
-            border-color: var(--accent);
-            font-weight: 700;
-        }
-        button.primary {
-            background: linear-gradient(135deg, #0ea5e9, #2563eb);
-            border: none;
-            font-weight: 700;
-        }
-        button.danger-btn {
-            background: rgba(239, 68, 68, 0.16);
-            border-color: rgba(239, 68, 68, 0.5);
-            color: #fca5a5;
-        }
-        .main-container {
-            flex: 1;
-            display: flex;
-            flex-wrap: wrap;
             gap: 12px;
-            padding: 12px 14px;
-            align-items: stretch;
+            padding: 0 16px;
+            background: var(--bg-panel);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 20;
         }
-        .canvas-pane {
-            flex: 1 1 540px;
-            min-width: 280px;
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: #fff0e8;
+            color: var(--accent);
+            font-size: 18px;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            appearance: none;
+            border: 1px solid var(--border-color);
+            background: var(--bg-panel);
+            color: var(--text-main);
+            border-radius: var(--radius-sm);
+            padding: 8px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+        }
+
+        button:hover {
+            background: var(--bg-subtle);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        button.primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+
+        button.primary:hover {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+        }
+
+        button.danger-btn {
+            color: var(--danger);
+            border-color: #f3c6cc;
+            background: #fff6f7;
+        }
+
+        button.active-tool {
+            background: #fff0e8;
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 260px 1fr 310px;
+            height: 100%;
+            min-height: 0;
+        }
+
+        .panel {
+            background: var(--bg-panel);
+            border-right: 1px solid var(--border-color);
+            padding: 14px;
+            overflow-y: auto;
             display: flex;
             flex-direction: column;
+            gap: 14px;
+        }
+
+        .panel.right {
+            border-right: none;
+            border-left: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 8px;
+        }
+
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
             gap: 8px;
         }
+
+        .swatch-row {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .swatch {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 8px;
+            border: 2px solid rgba(0, 0, 0, 0.12);
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+
+        .field-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .field-input {
+            width: 100%;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 8px 10px;
+            font-size: 13px;
+            background: var(--bg-panel);
+            color: var(--text-main);
+        }
+
+        .check-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-main);
+            margin: 6px 0 12px;
+            cursor: pointer;
+        }
+
         .canvas-stage {
             position: relative;
-            width: 100%;
-            aspect-ratio: 4 / 3;
-            background: #ffffff;
-            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: #e9edf2;
             overflow: hidden;
-            border: 1px solid var(--border-subtle);
-            touch-action: none;
         }
-        .canvas-stage canvas {
+
+        .canvas-frame {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            max-width: 1120px;
+            max-height: 760px;
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        canvas {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
             display: block;
             touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
         }
-        .side-pane {
-            flex: 0 0 320px;
-            max-width: 100%;
-            background: var(--bg-panel);
-            border: 1px solid var(--border-subtle);
-            border-radius: 14px;
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .section-title {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-weight: 700;
-            font-size: 0.9rem;
-            margin-bottom: 6px;
-        }
-        .export-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 8px;
-            font-size: 0.82rem;
-        }
-        .export-row .field-input { flex: 1; min-width: 0; }
-        .palette {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 6px;
-            margin-bottom: 8px;
-        }
-        .swatch {
-            height: 28px;
-            border-radius: 8px;
-            border: 2px solid transparent;
-            padding: 0;
-        }
-        .swatch.active { border-color: #ffffff; transform: scale(1.04); }
-        .search-msg { font-size: 0.78rem; color: var(--text-muted); }
-        .drawer-section {
-            background: var(--bg-panel);
-            border: 1px solid var(--border-subtle);
-            border-radius: 14px;
-            padding: 14px;
-        }
-        .toast {
-            position: fixed;
-            left: 50%;
-            bottom: 18px;
-            transform: translateX(-50%) translateY(20px);
-            background: rgba(15, 23, 42, 0.95);
-            color: #f8fafc;
-            border: 1px solid var(--accent);
-            padding: 9px 16px;
-            border-radius: 999px;
-            font-size: 0.84rem;
-            opacity: 0;
+
+        #bgCanvas {
+            z-index: 1;
             pointer-events: none;
-            transition: opacity 0.2s ease, transform 0.2s ease;
-            z-index: 999;
         }
-        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        #charCanvas {
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        #overlayCanvas {
+            z-index: 3;
+            cursor: crosshair;
+        }
+
+        .layer-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+
+        .upload-note {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.45;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 9px 10px;
+            margin-top: 8px;
+        }
+
         .modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(2, 6, 23, 0.7);
+            background: rgba(15, 23, 42, 0.55);
             display: none;
             align-items: center;
             justify-content: center;
-            padding: 16px;
-            z-index: 900;
+            padding: 20px;
+            z-index: 100;
         }
-        .modal-backdrop.open { display: flex; }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
         .modal-card {
-            width: 100%;
-            max-width: 360px;
+            width: min(980px, 100%);
+            max-height: 90vh;
+            overflow-y: auto;
             background: var(--bg-panel);
-            border: 1px solid var(--border-subtle);
-            border-radius: 14px;
-            padding: 16px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            padding: 20px;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .admin-login-card {
             display: flex;
             flex-direction: column;
             gap: 10px;
+            max-width: 380px;
+            margin: 16px auto;
+        }
+
+        .admin-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .admin-works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 12px;
+        }
+
+        .work-card {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 10px;
+            background: var(--bg-subtle);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .work-thumbs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+
+        .work-thumb {
+            height: 100px;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .work-thumb img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .work-title {
+            font-weight: 700;
+            font-size: 14px;
+            word-break: break-all;
+        }
+
+        .work-meta {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .work-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 22px;
+            transform: translateX(-50%) translateY(16px);
+            background: #181a1f;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 200;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 960px) {
+            .workspace {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto minmax(340px, 1fr) auto;
+                overflow-y: auto;
+            }
+            .panel, .panel.right {
+                border: none;
+                border-bottom: 1px solid var(--border-color);
+                overflow-y: visible;
+            }
+            html, body {
+                overflow: auto;
+            }
         }
     </style>
 </head>
 <body>
     <div class="app-shell">
         <header class="topbar">
-            <div class="brand">🦊 폭스 스케치 스튜디오</div>
-            <div class="toolbar">
-                <button id="penBtn" class="active" onclick="setTool('pen')">✏️ 펜</button>
-                <button id="fillBtn" onclick="setTool('fill')">🪣 채우기</button>
-                <button id="transformBtn" onclick="setTool('transform')">✋ 이동·크기</button>
-                <button id="eraserBtn" onclick="setTool('eraser')">🧹 지우개</button>
-                <button id="shapeAssistBtn" class="active" onclick="toggleShapeAssist()">✨ 도형보정</button>
-                <button onclick="undo()">↩️</button>
-                <button class="danger-btn" onclick="clearCurrentLayer()">🗑️ 레이어 비우기</button>
-                <button onclick="switchView('admin')">🔐 관리자 대시보드</button>
+            <div class="brand">
+                <span class="brand-badge">🦊</span>
+                <span>폭스 스케치 스튜디오</span>
+            </div>
+            <div class="topbar-actions">
+                <button id="undoBtn" type="button">되돌리기</button>
+                <button id="clearLayerBtn" type="button">현재 레이어 지우기</button>
+                <button id="openAdminBtn" type="button">🔐 관리자 대시보드</button>
             </div>
         </header>
 
-        <div class="main-container">
-            <section class="canvas-pane">
-                <div class="canvas-stage" id="canvasStage">
+        <main class="workspace">
+            <!-- 좌측: 도구/색상 패널 -->
+            <aside class="panel">
+                <div>
+                    <div class="section-title">그리기 레이어</div>
+                    <div class="layer-tabs">
+                        <button id="layerCharBtn" class="active-tool" type="button">캐릭터</button>
+                        <button id="layerBgBtn" type="button">배경</button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="section-title">도구</div>
+                    <div class="tool-grid">
+                        <button id="toolPenBtn" class="active-tool" type="button">펜</button>
+                        <button id="toolEraserBtn" type="button">지우개</button>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <span class="field-label">색상</span>
+                    <input id="colorPicker" class="field-input" type="color" value="#181a1f" />
+                    <div id="swatchRow" class="swatch-row"></div>
+                </div>
+
+                <div class="field-group">
+                    <span class="field-label">브러시 굵기: <span id="sizeLabel">6</span>px</span>
+                    <input id="sizeRange" type="range" min="1" max="48" value="6" />
+                </div>
+            </aside>
+
+            <!-- 중앙: 캔버스 -->
+            <section class="canvas-stage">
+                <div class="canvas-frame" id="canvasFrame">
                     <canvas id="bgCanvas"></canvas>
                     <canvas id="charCanvas"></canvas>
                     <canvas id="overlayCanvas"></canvas>
                 </div>
-                <div class="search-msg" id="shapeHintMsg">닫힌 선 경계 내부만 채워지며, 내보내기 시 미채움 닫힌 영역에만 무색 히트(α≈0.012)가 적용됩니다.</div>
             </section>
 
-            <aside class="side-pane">
+            <!-- 우측: 센터 기기 연동 및 업로드 패널 -->
+            <aside class="panel right">
                 <div>
-                    <div class="section-title"><span>레이어 & 색상</span></div>
-                    <div class="export-row">
-                        <span>대상 레이어</span>
-                        <select id="layerSelect" onchange="currentLayer = this.value">
-                            <option value="character">캐릭터 (투명)</option>
-                            <option value="background">배경 (무대)</option>
-                        </select>
-                    </div>
-                    <div class="palette" id="colorPalette"></div>
-                    <div class="export-row">
-                        <span>굵기</span>
-                        <input id="sizeSlider" type="range" min="2" max="36" value="8" oninput="brushSize = Number(this.value)" />
-                    </div>
-                </div>
+                    <div class="section-title">작품 저장 및 공유</div>
 
-                <div style="margin-top:4px;">
-                    <div class="section-title"><span>저장 · 서버 연동</span></div>
-                    <div class="export-row">
-                        <span>작품명</span>
+                    <div class="field-group">
+                        <span class="field-label">작성자·기기 (예: 1조_아이패드1)</span>
+                        <input id="studentIdInput" class="field-input" type="text" placeholder="예: 1조_아이패드1" value="센터_기기1" />
+                    </div>
+
+                    <div class="field-group">
+                        <span class="field-label">작품명</span>
                         <input id="workTitleInput" class="field-input" type="text" value="내_작품" />
                     </div>
-                    <div class="export-row">
-                        <span>작성자·기기</span>
-                        <input id="studentIdInput" class="field-input" type="text" placeholder="예: 1조_아이패드1" />
+
+                    <div class="field-group">
+                        <span class="field-label">공유 서버 API URL (기본값 자동 적용)</span>
+                        <input id="apiBaseUrlInput" class="field-input" type="url" placeholder="https://fox-sketch-api.hea2chan23.workers.dev" />
                     </div>
-                    <div class="export-row">
-                        <span>공유 서버 API URL</span>
-                        <input id="apiBaseUrlInput" class="field-input" type="url" placeholder="https://fox-api.your-domain.workers.dev" />
+
+                    <label class="check-row">
+                        <input id="includeJsonCheckbox" type="checkbox" />
+                        <span>이어 그리기용 JSON도 함께 저장</span>
+                    </label>
+
+                    <button id="uploadServerBtn" class="primary" type="button" style="width: 100%;">☁️ 서버에 저장하기</button>
+                    <div id="uploadStatusMsg" class="upload-note">
+                        센터 노트북·아이패드 모두 같은 Worker 주소로 연결됩니다.
                     </div>
-                    <div class="export-row">
-                        <span>중심점</span>
-                        <select id="pivotMode">
-                            <option value="center">중앙</option>
-                            <option value="bottom">발밑(하단)</option>
-                        </select>
-                    </div>
-                    <button class="primary" style="width:100%; margin-bottom:6px;" onclick="exportCharacter()">🧸 캐릭터 저장 (투명 PNG)</button>
-                    <button style="width:100%; margin-bottom:6px;" onclick="exportBackground()">🏞️ 배경 저장 (무대 480×360)</button>
-                    <button style="width:100%;" onclick="uploadWorkToServer()">☁️ 서버에 저장하기</button>
-                    <div class="search-msg" id="uploadStatusMsg" style="margin-top:6px;">API URL을 비우면 로컬 데모로 저장됩니다.</div>
                 </div>
             </aside>
-        </div>
-
-        <section class="drawer-section" id="adminViewSection" style="display:none; margin:12px 14px;">
-            <div class="section-title">
-                <span>관리자 대시보드 (자체 로그인)</span>
-                <button onclick="switchView('studio')">스튜디오로 돌아가기</button>
-            </div>
-            <div id="adminLoginCard" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                <input id="adminIdInput" type="text" placeholder="아이디" value="admin" />
-                <input id="adminPassInput" type="password" placeholder="비밀번호" />
-                <button class="primary" onclick="loginAdmin()">로그인</button>
-                <div class="search-msg" id="adminLoginMsg"></div>
-            </div>
-            <div id="adminPanelCard" style="display:none;">
-                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
-                    <input id="adminSearchInput" type="text" placeholder="학생 ID 또는 작품명 검색" oninput="renderAdminWorks()" />
-                    <span class="search-msg" id="adminStatsText"></span>
-                    <button onclick="logoutAdmin()">로그아웃</button>
-                </div>
-                <div id="adminWorksGrid" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px;"></div>
-            </div>
-        </section>
+        </main>
     </div>
 
-    <!-- 이름 수정 모달 (alert/confirm 대신 사용) -->
-    <div class="modal-backdrop" id="renameModal">
+    <!-- 관리자 대시보드 모달 -->
+    <div id="adminModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
         <div class="modal-card">
-            <div class="section-title"><span>작품명 수정</span></div>
-            <input id="renameInput" type="text" placeholder="새 작품명" />
-            <div style="display:flex; gap:8px; justify-content:flex-end;">
-                <button onclick="closeRenameModal()">취소</button>
-                <button class="primary" onclick="confirmRenameWork()">저장</button>
+            <div class="modal-header">
+                <h2 id="adminModalTitle" style="margin: 0; font-size: 18px;">🔐 관리자 대시보드</h2>
+                <button id="closeAdminBtn" type="button">닫기</button>
+            </div>
+
+            <div id="adminLoginCard" class="admin-login-card">
+                <div class="field-group">
+                    <span class="field-label">관리자 아이디</span>
+                    <input id="adminIdInput" class="field-input" type="text" placeholder="admin" />
+                </div>
+                <div class="field-group">
+                    <span class="field-label">관리자 비밀번호</span>
+                    <input id="adminPassInput" class="field-input" type="password" placeholder="비밀번호 입력" />
+                </div>
+                <button id="adminLoginBtn" class="primary" type="button">로그인</button>
+                <div id="adminLoginMsg" class="work-meta" style="color: var(--danger);"></div>
+            </div>
+
+            <div id="adminPanelCard" style="display: none;">
+                <div class="admin-toolbar">
+                    <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                        <input id="adminSearchInput" class="field-input" type="search" placeholder="작성자·기기 또는 작품명 검색" style="width: 240px;" />
+                        <button id="adminRefreshBtn" type="button">새로고침</button>
+                        <span id="adminStatsText" class="work-meta"></span>
+                    </div>
+                    <button id="adminLogoutBtn" class="danger-btn" type="button">로그아웃</button>
+                </div>
+                <div id="adminWorksGrid" class="admin-works-grid"></div>
             </div>
         </div>
     </div>
 
-    <div class="toast" id="toastBox"></div>
+    <!-- 이름 수정 모달 -->
+    <div id="renameModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="renameModalTitle">
+        <div class="modal-card" style="max-width: 420px;">
+            <div class="modal-header">
+                <h3 id="renameModalTitle" style="margin: 0; font-size: 16px;">작품명 수정</h3>
+                <button id="closeRenameBtn" type="button">닫기</button>
+            </div>
+            <div class="field-group">
+                <span class="field-label">새 작품명</span>
+                <input id="renameInput" class="field-input" type="text" />
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                <button id="cancelRenameBtn" type="button">취소</button>
+                <button id="confirmRenameBtn" class="primary" type="button">저장</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <script>
-        const STORAGE_KEY = 'fox_sketch_autosave_v1';
-        const R2_DEMO_KEY = 'fox_r2_demo_works_v1';
-        const API_BASE_KEY = 'fox_r2_api_base_url_v1';
-        const DEFAULT_API_BASE_URL = 'https://fox-sketch-api.hea2chan23.workers.dev';
-        const ADMIN_AUTH_KEY = 'fox_admin_authed_v1';
-        const DEMO_ADMIN_ID = 'admin';
-        const DEMO_ADMIN_PASS = 'fox1234';
+        (function () {
+            'use strict';
 
-        const PALETTE = ['#111827', '#ef4444', '#f97316', '#eab308', '#22c55e', '#0ea5e9', '#6366f1', '#ec4899', '#8b5cf6', '#78350f', '#94a3b8', '#ffffff'];
+            // 센터 기기 연동용 기본 Worker API URL
+            const DEFAULT_API_BASE_URL = 'https://fox-sketch-api.hea2chan23.workers.dev';
+            const STORAGE_KEY = 'fox_sketch_autosave_v2';
+            const R2_DEMO_KEY = 'fox_r2_demo_works_v1';
+            const API_BASE_KEY = 'fox_r2_api_base_url_v1';
+            const STUDENT_ID_KEY = 'fox_sketch_student_id_v1';
+            const ADMIN_AUTH_KEY = 'fox_admin_authed_v1';
+            const DEMO_ADMIN_ID = 'admin';
+            const DEMO_ADMIN_PASS = 'fox1234';
 
-        const bgCanvas = document.getElementById('bgCanvas');
-        const charCanvas = document.getElementById('charCanvas');
-        const overlayCanvas = document.getElementById('overlayCanvas');
-        const bgCtx = bgCanvas.getContext('2d');
-        const charCtx = charCanvas.getContext('2d');
-        const overlayCtx = overlayCanvas.getContext('2d');
+            const SWATCHES = ['#181a1f', '#ff6b2c', '#f59f00', '#2f9e44', '#1971c2', '#9c36b5', '#e03131', '#ffffff'];
 
-        let canvasW = 960;
-        let canvasH = 720;
-        let currentTool = 'pen';
-        let currentLayer = 'character';
-        let currentColor = '#111827';
-        let brushSize = 8;
-        let shapeAssistEnabled = true;
+            const bgCanvas = document.getElementById('bgCanvas');
+            const charCanvas = document.getElementById('charCanvas');
+            const overlayCanvas = document.getElementById('overlayCanvas');
+            const canvasFrame = document.getElementById('canvasFrame');
 
-        let strokes = [];
-        let activeStroke = null;
-        let isDrawing = false;
-        let transformState = null; // { mode, startX, startY, offsetX, offsetY, scale }
-        let renamingWorkId = null;
+            const bgCtx = bgCanvas.getContext('2d');
+            const charCtx = charCanvas.getContext('2d');
+            const overlayCtx = overlayCanvas.getContext('2d');
 
-        function showToast(msg) {
-            const el = document.getElementById('toastBox');
-            if (!el) return;
-            el.textContent = msg;
-            el.classList.add('show');
-            clearTimeout(showToast._t);
-            showToast._t = setTimeout(() => el.classList.remove('show'), 2000);
-        }
+            let activeLayer = 'char'; // 'char' | 'bg'
+            let activeTool = 'pen';   // 'pen' | 'eraser'
+            let brushColor = '#181a1f';
+            let brushSize = 6;
 
-        function escapeHtml(s) {
-            return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-        }
-
-        function initPalette() {
-            const wrap = document.getElementById('colorPalette');
-            if (!wrap) return;
-            wrap.innerHTML = '';
-            PALETTE.forEach((hex, idx) => {
-                const btn = document.createElement('button');
-                btn.className = 'swatch' + (idx === 0 ? ' active' : '');
-                btn.style.background = hex;
-                btn.onclick = () => {
-                    currentColor = hex;
-                    wrap.querySelectorAll('.swatch').forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    if (currentTool === 'eraser') setTool('pen');
-                };
-                wrap.appendChild(btn);
-            });
-        }
-
-        function setTool(tool) {
-            currentTool = tool;
-            ['pen', 'fill', 'transform', 'eraser'].forEach(t => {
-                const el = document.getElementById(t + 'Btn');
-                if (el) el.classList.toggle('active', t === tool);
-            });
-        }
-
-        function toggleShapeAssist() {
-            shapeAssistEnabled = !shapeAssistEnabled;
-            const btn = document.getElementById('shapeAssistBtn');
-            if (btn) btn.classList.toggle('active', shapeAssistEnabled);
-            showToast(shapeAssistEnabled ? '도형 보정 ON' : '도형 보정 OFF');
-        }
-
-        function resizeCanvases() {
-            const stage = document.getElementById('canvasStage');
-            if (!stage) return;
-            const rect = stage.getBoundingClientRect();
-            const w = Math.max(320, Math.round(rect.width || 960));
-            const h = Math.max(240, Math.round(rect.height || 720));
-            canvasW = w;
-            canvasH = h;
-            [bgCanvas, charCanvas, overlayCanvas].forEach(c => {
-                c.width = w;
-                c.height = h;
-            });
-            redrawAll();
-        }
-
-        function getCanvasPoint(e) {
-            const rect = overlayCanvas.getBoundingClientRect();
-            return {
-                x: ((e.clientX - rect.left) / Math.max(1, rect.width)) * canvasW,
-                y: ((e.clientY - rect.top) / Math.max(1, rect.height)) * canvasH
-            };
-        }
-
-        // 닫힌 경계 내부인지 판별 (외곽에서 시작하는 BFS/큐가 닿지 않는 영역만 true)
-        function computeEnclosedMask(layerFilter) {
-            const off = document.createElement('canvas');
-            off.width = canvasW;
-            off.height = canvasH;
-            const octx = off.getContext('2d');
-            renderStrokesByLayer(octx, layerFilter, 0);
-            const data = octx.getImageData(0, 0, canvasW, canvasH).data;
-
-            const total = canvasW * canvasH;
-            const isWall = new Uint8Array(total);
-            for (let i = 0; i < total; i++) {
-                if (data[i * 4 + 3] > 40) isWall[i] = 1;
-            }
-
-            const outside = new Uint8Array(total);
-            const queue = new Int32Array(total);
-            let head = 0, tail = 0;
-
-            const pushIfOutside = (idx) => {
-                if (!isWall[idx] && !outside[idx]) {
-                    outside[idx] = 1;
-                    queue[tail++] = idx;
-                }
+            // 레이어별 획(stroke) 기록
+            let strokes = {
+                char: [],
+                bg: []
             };
 
-            for (let x = 0; x < canvasW; x++) {
-                pushIfOutside(x);
-                pushIfOutside((canvasH - 1) * canvasW + x);
-            }
-            for (let y = 0; y < canvasH; y++) {
-                pushIfOutside(y * canvasW);
-                pushIfOutside(y * canvasW + (canvasW - 1));
-            }
+            let isDrawing = false;
+            let activePointerId = null;
+            let currentStroke = null;
+            let renamingWorkId = null;
+            let adminWorksCache = [];
 
-            while (head < tail) {
-                const idx = queue[head++];
-                const x = idx % canvasW;
-                const y = (idx - x) / canvasW;
-                if (x > 0) pushIfOutside(idx - 1);
-                if (x < canvasW - 1) pushIfOutside(idx + 1);
-                if (y > 0) pushIfOutside(idx - canvasW);
-                if (y < canvasH - 1) pushIfOutside(idx + canvasW);
+            function showToast(message) {
+                const toast = document.getElementById('toast');
+                if (!toast) return;
+                toast.textContent = message;
+                toast.classList.add('show');
+                clearTimeout(showToast._timer);
+                showToast._timer = setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2200);
             }
 
-            const enclosed = new Uint8Array(total);
-            for (let i = 0; i < total; i++) {
-                if (!isWall[i] && !outside[i]) enclosed[i] = 1;
-            }
-            return { enclosed, isWall };
-        }
-
-        // 닫힌 경계 내부 플러드필
-        function runFloodFill(startX, startY) {
-            const sx = Math.max(0, Math.min(canvasW - 1, Math.floor(startX)));
-            const sy = Math.max(0, Math.min(canvasH - 1, Math.floor(startY)));
-            const { enclosed, isWall } = computeEnclosedMask(currentLayer);
-            const startIdx = sy * canvasW + sx;
-            if (!enclosed[startIdx] || isWall[startIdx]) {
-                showToast('선이 연결된 경계 내부만 채울 수 있습니다.');
-                return;
+            function escapeHtml(str) {
+                return String(str ?? '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
             }
 
-            const total = canvasW * canvasH;
-            const visited = new Uint8Array(total);
-            const queue = new Int32Array(total);
-            let head = 0, tail = 0;
-            visited[startIdx] = 1;
-            queue[tail++] = startIdx;
+            function escapeAttr(str) {
+                return String(str ?? '').replace(/[^a-zA-Z0-9가-힣_-]/g, '_');
+            }
 
-            const mask = new Uint8Array(total);
-            while (head < tail) {
-                const idx = queue[head++];
-                mask[idx] = 1;
-                const x = idx % canvasW;
-                const y = (idx - x) / canvasW;
-                const neighbors = [];
-                if (x > 0) neighbors.push(idx - 1);
-                if (x < canvasW - 1) neighbors.push(idx + 1);
-                if (y > 0) neighbors.push(idx - canvasW);
-                if (y < canvasH - 1) neighbors.push(idx + canvasW);
-                for (let n = 0; n < neighbors.length; n++) {
-                    const ni = neighbors[n];
-                    if (!visited[ni] && enclosed[ni] && !isWall[ni]) {
-                        visited[ni] = 1;
-                        queue[tail++] = ni;
+            // 캔버스 내부 해상도를 프레임 크기에 맞추고 기존 획을 재렌더링
+            function resizeCanvases() {
+                const rect = canvasFrame.getBoundingClientRect();
+                const width = Math.max(300, Math.round(rect.width));
+                const height = Math.max(240, Math.round(rect.height));
+
+                if (bgCanvas.width !== width || bgCanvas.height !== height) {
+                    [bgCanvas, charCanvas, overlayCanvas].forEach((c) => {
+                        c.width = width;
+                        c.height = height;
+                    });
+                }
+                redrawAll();
+            }
+
+            function drawStrokeOnContext(ctx, stroke) {
+                if (!stroke || !Array.isArray(stroke.points) || stroke.points.length === 0) return;
+
+                ctx.save();
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.lineWidth = stroke.size || 6;
+
+                if (stroke.tool === 'eraser') {
+                    ctx.globalCompositeOperation = 'destination-out';
+                    ctx.strokeStyle = 'rgba(0,0,0,1)';
+                } else {
+                    ctx.globalCompositeOperation = 'source-over';
+                    ctx.strokeStyle = stroke.color || '#181a1f';
+                }
+
+                const pts = stroke.points;
+                if (pts.length === 1) {
+                    ctx.beginPath();
+                    ctx.arc(pts[0].x, pts[0].y, (stroke.size || 6) / 2, 0, Math.PI * 2);
+                    if (stroke.tool === 'eraser') {
+                        ctx.fillStyle = 'rgba(0,0,0,1)';
+                    } else {
+                        ctx.fillStyle = stroke.color || '#181a1f';
                     }
-                }
-            }
-
-            // 마스크를 바운딩 박스로 압축해 저장
-            let minX = canvasW, minY = canvasH, maxX = 0, maxY = 0;
-            for (let y = 0; y < canvasH; y++) {
-                for (let x = 0; x < canvasW; x++) {
-                    if (mask[y * canvasW + x]) {
-                        if (x < minX) minX = x;
-                        if (y < minY) minY = y;
-                        if (x > maxX) maxX = x;
-                        if (y > maxY) maxY = y;
+                    ctx.fill();
+                } else {
+                    ctx.beginPath();
+                    ctx.moveTo(pts[0].x, pts[0].y);
+                    for (let i = 1; i < pts.length; i++) {
+                        ctx.lineTo(pts[i].x, pts[i].y);
                     }
-                }
-            }
-            if (maxX < minX || maxY < minY) return;
-
-            const mw = maxX - minX + 1;
-            const mh = maxY - minY + 1;
-            const img = new ImageData(mw, mh);
-            const rgb = hexToRgb(currentColor);
-            for (let y = 0; y < mh; y++) {
-                for (let x = 0; x < mw; x++) {
-                    const on = mask[(minY + y) * canvasW + (minX + x)];
-                    const p = (y * mw + x) * 4;
-                    if (on) {
-                        img.data[p] = rgb.r;
-                        img.data[p + 1] = rgb.g;
-                        img.data[p + 2] = rgb.b;
-                        img.data[p + 3] = 255;
-                    }
-                }
-            }
-            const mc = document.createElement('canvas');
-            mc.width = mw;
-            mc.height = mh;
-            mc.getContext('2d').putImageData(img, 0, 0);
-
-            strokes.push({
-                type: 'fill',
-                layer: currentLayer,
-                x: minX,
-                y: minY,
-                w: mw,
-                h: mh,
-                color: currentColor,
-                dataUrl: mc.toDataURL('image/png')
-            });
-            redrawAll();
-            saveAutosave();
-        }
-
-        function hexToRgb(hex) {
-            const clean = String(hex || '#111827').replace('#', '');
-            const num = parseInt(clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean, 16);
-            return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
-        }
-
-        // 간단한 도형 보정 (원/타원, 삼각형, 사각형)
-        function normalizeShapeStroke(stroke) {
-            if (!shapeAssistEnabled || !stroke || stroke.type !== 'pen' || stroke.points.length < 12) return stroke;
-            const pts = stroke.points;
-            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-            pts.forEach(p => {
-                if (p.x < minX) minX = p.x;
-                if (p.y < minY) minY = p.y;
-                if (p.x > maxX) maxX = p.x;
-                if (p.y > maxY) maxY = p.y;
-            });
-            const w = maxX - minX;
-            const h = maxY - minY;
-            if (w < 24 || h < 24) return stroke;
-
-            const start = pts[0];
-            const end = pts[pts.length - 1];
-            const closeDist = Math.hypot(end.x - start.x, end.y - start.y);
-            if (closeDist > Math.max(w, h) * 0.45) return stroke;
-
-            const cx = (minX + maxX) / 2;
-            const cy = (minY + maxY) / 2;
-            const rx = w / 2;
-            const ry = h / 2;
-
-            // 타원/원 근접도 검사
-            let ellipseErr = 0;
-            pts.forEach(p => {
-                const norm = Math.hypot((p.x - cx) / Math.max(1, rx), (p.y - cy) / Math.max(1, ry));
-                ellipseErr += Math.abs(norm - 1);
-            });
-            ellipseErr /= pts.length;
-
-            if (ellipseErr < 0.16) {
-                return { ...stroke, shape: 'ellipse', cx, cy, rx, ry };
-            }
-
-            // 면적 비율로 삼각형/사각형 판정
-            let area2 = 0;
-            for (let i = 0; i < pts.length; i++) {
-                const a = pts[i];
-                const b = pts[(i + 1) % pts.length];
-                area2 += a.x * b.y - b.x * a.y;
-            }
-            const area = Math.abs(area2) * 0.5;
-            const ratio = area / Math.max(1, w * h);
-            if (ratio > 0.72) {
-                return { ...stroke, shape: 'rect', x: minX, y: minY, w, h };
-            }
-            if (ratio > 0.36 && ratio < 0.65) {
-                return { ...stroke, shape: 'triangle', x1: cx, y1: minY, x2: maxX, y2: maxY, x3: minX, y3: maxY };
-            }
-            return stroke;
-        }
-
-        function drawStrokeOnCtx(ctx, s) {
-            ctx.save();
-            if (s.type === 'fill') {
-                if (!s._img && s.dataUrl) {
-                    const img = new Image();
-                    img.src = s.dataUrl;
-                    s._img = img;
-                    img.onload = () => redrawAll();
-                }
-                if (s._img && s._img.complete) {
-                    ctx.drawImage(s._img, s.x, s.y, s.w, s.h);
+                    ctx.stroke();
                 }
                 ctx.restore();
-                return;
             }
 
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-            ctx.lineWidth = s.size || 8;
-            if (s.tool === 'eraser') {
-                ctx.globalCompositeOperation = 'destination-out';
-                ctx.strokeStyle = 'rgba(0,0,0,1)';
-            } else {
-                ctx.globalCompositeOperation = 'source-over';
-                ctx.strokeStyle = s.color || '#111827';
-            }
+            function redrawLayer(layerName) {
+                const ctx = layerName === 'bg' ? bgCtx : charCtx;
+                const canvas = layerName === 'bg' ? bgCanvas : charCanvas;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-            if (s.shape === 'ellipse') {
-                ctx.beginPath();
-                ctx.ellipse(s.cx, s.cy, s.rx, s.ry, 0, 0, Math.PI * 2);
-                ctx.stroke();
-            } else if (s.shape === 'rect') {
-                ctx.strokeRect(s.x, s.y, s.w, s.h);
-            } else if (s.shape === 'triangle') {
-                ctx.beginPath();
-                ctx.moveTo(s.x1, s.y1);
-                ctx.lineTo(s.x2, s.y2);
-                ctx.lineTo(s.x3, s.y3);
-                ctx.closePath();
-                ctx.stroke();
-            } else if (Array.isArray(s.points) && s.points.length) {
-                ctx.beginPath();
-                ctx.moveTo(s.points[0].x, s.points[0].y);
-                for (let i = 1; i < s.points.length; i++) {
-                    ctx.lineTo(s.points[i].x, s.points[i].y);
+                if (layerName === 'bg') {
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
                 }
-                if (s.points.length === 1) ctx.lineTo(s.points[0].x + 0.1, s.points[0].y + 0.1);
-                ctx.stroke();
-            }
-            ctx.restore();
-        }
 
-        function renderStrokesByLayer(ctx, layerFilter, hitAlpha) {
-            ctx.clearRect(0, 0, canvasW, canvasH);
-            strokes.forEach(s => {
-                if (s.layer === layerFilter) drawStrokeOnCtx(ctx, s);
-            });
-            if (activeStroke && activeStroke.layer === layerFilter) {
-                drawStrokeOnCtx(ctx, activeStroke);
+                const list = strokes[layerName] || [];
+                for (let i = 0; i < list.length; i++) {
+                    drawStrokeOnContext(ctx, list[i]);
+                }
             }
-            // 내보내기 시 채우기(fill)가 없는 닫힌 경계 내부에만 무색 히트 채움 적용
-            if (hitAlpha > 0 && layerFilter === 'character') {
-                const hasFillOnChar = strokes.some(s => s.layer === 'character' && s.type === 'fill');
-                if (!hasFillOnChar) {
-                    const { enclosed } = computeEnclosedMask('character');
-                    const img = ctx.getImageData(0, 0, canvasW, canvasH);
-                    const alphaByte = Math.max(1, Math.min(255, Math.round(hitAlpha * 255)));
-                    for (let i = 0; i < enclosed.length; i++) {
-                        if (enclosed[i] && img.data[i * 4 + 3] === 0) {
-                            img.data[i * 4 + 3] = alphaByte;
+
+            function redrawAll() {
+                redrawLayer('bg');
+                redrawLayer('char');
+                overlayCtx.clearRect(0, 0, overlayCanvas.width, overlayCanvas.height);
+            }
+
+            function getCanvasPoint(e) {
+                const rect = overlayCanvas.getBoundingClientRect();
+                const scaleX = overlayCanvas.width / Math.max(1, rect.width);
+                const scaleY = overlayCanvas.height / Math.max(1, rect.height);
+                return {
+                    x: (e.clientX - rect.left) * scaleX,
+                    y: (e.clientY - rect.top) * scaleY
+                };
+            }
+
+            function finishPointerInteraction(commit) {
+                if (!isDrawing) return;
+
+                if (commit && currentStroke && currentStroke.points.length > 0) {
+                    strokes[activeLayer].push(currentStroke);
+                    redrawLayer(activeLayer);
+                    saveAutosave();
+                }
+
+                if (activePointerId !== null) {
+                    try {
+                        if (overlayCanvas.hasPointerCapture(activePointerId)) {
+                            overlayCanvas.releasePointerCapture(activePointerId);
                         }
-                    }
-                    ctx.putImageData(img, 0, 0);
+                    } catch (_) {}
                 }
+
+                isDrawing = false;
+                activePointerId = null;
+                currentStroke = null;
+                overlayCtx.clearRect(0, 0, overlayCanvas.width, overlayCanvas.height);
             }
-        }
 
-        function redrawAll() {
-            bgCtx.fillStyle = '#ffffff';
-            bgCtx.fillRect(0, 0, canvasW, canvasH);
-            const bgLayer = document.createElement('canvas');
-            bgLayer.width = canvasW;
-            bgLayer.height = canvasH;
-            renderStrokesByLayer(bgLayer.getContext('2d'), 'background', 0);
-            bgCtx.drawImage(bgLayer, 0, 0);
+            function handlePointerDown(e) {
+                // 마우스 우클릭은 무시, 터치/펜슬/좌클릭 허용
+                if (e.pointerType === 'mouse' && e.button !== 0) return;
+                if (isDrawing) return;
 
-            renderStrokesByLayer(charCtx, 'character', 0);
-            overlayCtx.clearRect(0, 0, canvasW, canvasH);
-        }
+                e.preventDefault();
+                activePointerId = e.pointerId;
+                isDrawing = true;
 
-        overlayCanvas.addEventListener('pointerdown', (e) => {
-            e.preventDefault();
-            try {
-                if (typeof overlayCanvas.setPointerCapture === 'function') {
+                try {
                     overlayCanvas.setPointerCapture(e.pointerId);
-                }
-            } catch (_) {}
-            const pt = getCanvasPoint(e);
-            if (currentTool === 'fill') {
-                runFloodFill(pt.x, pt.y);
-                return;
-            }
-            if (currentTool === 'transform') {
-                transformState = { pointerId: e.pointerId, startX: pt.x, startY: pt.y };
-                return;
-            }
-            isDrawing = true;
-            activeStroke = {
-                type: 'pen',
-                pointerId: e.pointerId,
-                layer: currentLayer,
-                tool: currentTool,
-                color: currentColor,
-                size: brushSize,
-                points: [pt]
-            };
-            redrawAll();
-        });
+                } catch (_) {}
 
-        overlayCanvas.addEventListener('pointermove', (e) => {
-            const pt = getCanvasPoint(e);
-            if (currentTool === 'transform' && transformState) {
-                if (transformState.pointerId !== undefined && e.pointerId !== transformState.pointerId) return;
-                const dx = pt.x - transformState.startX;
-                const dy = pt.y - transformState.startY;
-                transformState.startX = pt.x;
-                transformState.startY = pt.y;
-                strokes.forEach(s => {
-                    if (s.layer !== currentLayer) return;
-                    if (s.type === 'fill') { s.x += dx; s.y += dy; }
-                    if (s.shape === 'ellipse') { s.cx += dx; s.cy += dy; }
-                    if (s.shape === 'rect') { s.x += dx; s.y += dy; }
-                    if (s.shape === 'triangle') { s.x1 += dx; s.y1 += dy; s.x2 += dx; s.y2 += dy; s.x3 += dx; s.y3 += dy; }
-                    if (Array.isArray(s.points)) s.points.forEach(p => { p.x += dx; p.y += dy; });
-                });
-                redrawAll();
-                return;
-            }
-            if (!isDrawing || !activeStroke) return;
-            if (activeStroke.pointerId !== undefined && e.pointerId !== activeStroke.pointerId) return;
-            activeStroke.points.push(pt);
-            redrawAll();
-        });
+                const pt = getCanvasPoint(e);
+                currentStroke = {
+                    tool: activeTool,
+                    color: brushColor,
+                    size: brushSize,
+                    points: [pt]
+                };
 
-        function finishPointerInteraction(e) {
-            try {
-                if (e && typeof overlayCanvas.releasePointerCapture === 'function' && overlayCanvas.hasPointerCapture?.(e.pointerId)) {
-                    overlayCanvas.releasePointerCapture(e.pointerId);
+                overlayCtx.clearRect(0, 0, overlayCanvas.width, overlayCanvas.height);
+                drawStrokeOnContext(overlayCtx, currentStroke);
+            }
+
+            function handlePointerMove(e) {
+                if (!isDrawing || e.pointerId !== activePointerId || !currentStroke) return;
+                e.preventDefault();
+
+                const pt = getCanvasPoint(e);
+                currentStroke.points.push(pt);
+
+                overlayCtx.clearRect(0, 0, overlayCanvas.width, overlayCanvas.height);
+                drawStrokeOnContext(overlayCtx, currentStroke);
+            }
+
+            function handlePointerUp(e) {
+                if (e.pointerId !== activePointerId) return;
+                e.preventDefault();
+                finishPointerInteraction(true);
+            }
+
+            function handlePointerCancel(e) {
+                if (e.pointerId !== activePointerId) return;
+                finishPointerInteraction(false);
+            }
+
+            function undo() {
+                const list = strokes[activeLayer];
+                if (!list || list.length === 0) {
+                    showToast('되돌릴 획이 없습니다');
+                    return;
                 }
-            } catch (_) {}
-            if (transformState) {
-                if (e && transformState.pointerId !== undefined && e.pointerId !== transformState.pointerId) return;
-                transformState = null;
+                list.pop();
+                redrawLayer(activeLayer);
                 saveAutosave();
+                showToast('되돌리기 완료');
             }
-            if (!isDrawing || !activeStroke) return;
-            if (e && activeStroke.pointerId !== undefined && e.pointerId !== activeStroke.pointerId) return;
-            isDrawing = false;
-            const finalized = normalizeShapeStroke(activeStroke);
-            activeStroke = null;
-            strokes.push(finalized);
-            redrawAll();
-            saveAutosave();
-        }
 
-        overlayCanvas.addEventListener('pointerup', finishPointerInteraction);
-        overlayCanvas.addEventListener('pointercancel', finishPointerInteraction);
-        window.addEventListener('pointerup', finishPointerInteraction);
-        window.addEventListener('pointercancel', finishPointerInteraction);
-
-        function buildProjectPayload() {
-            return {
-                version: 1,
-                canvasW,
-                canvasH,
-                strokes: strokes.map(s => {
-                    const { _img, ...rest } = s;
-                    return rest;
-                })
-            };
-        }
-
-        function saveAutosave() {
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(buildProjectPayload())); } catch (_) {}
-        }
-
-        function restoreAutosaveIfExists() {
-        function undo() {
-            if (!strokes.length) return;
-            strokes.pop();
-            redrawAll();
-            saveAutosave();
-            showToast('실행 취소');
-        }
-
-        function clearCurrentLayer() {
-            strokes = strokes.filter(s => s.layer !== currentLayer);
-            redrawAll();
-            saveAutosave();
-            showToast('레이어 비움');
-        }
-
-        function downloadDataUrl(url, filename) {
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = filename;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-        }
-
-        function exportCharacter() {
-            const off = document.createElement('canvas');
-            off.width = canvasW;
-            off.height = canvasH;
-            renderStrokesByLayer(off.getContext('2d'), 'character', 0.012);
-            const title = (document.getElementById('workTitleInput')?.value || '내_작품').trim();
-            downloadDataUrl(off.toDataURL('image/png'), `${title}_character.png`);
-            showToast('캐릭터 PNG 저장 완료');
-        }
-
-        function exportBackground() {
-            const off = document.createElement('canvas');
-            off.width = 480;
-            off.height = 360;
-            const octx = off.getContext('2d');
-            octx.fillStyle = '#ffffff';
-            octx.fillRect(0, 0, 480, 360);
-            const temp = document.createElement('canvas');
-            temp.width = canvasW;
-            temp.height = canvasH;
-            renderStrokesByLayer(temp.getContext('2d'), 'background', 0);
-            octx.drawImage(temp, 0, 0, 480, 360);
-            const title = (document.getElementById('workTitleInput')?.value || '내_작품').trim();
-            downloadDataUrl(off.toDataURL('image/png'), `${title}_bg.png`);
-            showToast('배경 PNG 저장 완료');
-        }
-
-        // 서버 API & 관리자 대시보드
-        function getApiBaseUrl() {
-            const inputEl = document.getElementById('apiBaseUrlInput');
-            const inputVal = (inputEl?.value || '').trim();
-            const savedVal = (localStorage.getItem(API_BASE_KEY) || '').trim();
-            const base = (inputVal || savedVal || DEFAULT_API_BASE_URL).replace(/\/+$/, '');
-            if (inputVal) {
-                try { localStorage.setItem(API_BASE_KEY, base); } catch (_) {}
+            function clearCurrentLayer() {
+                strokes[activeLayer] = [];
+                redrawLayer(activeLayer);
+                saveAutosave();
+                showToast(activeLayer === 'char' ? '캐릭터 레이어를 지웠습니다' : '배경 레이어를 지웠습니다');
             }
-            return base;
-        }
 
-        function isAdminAuthed() {
-            try {
-                const parsed = JSON.parse(sessionStorage.getItem(ADMIN_AUTH_KEY) || 'null');
-                return Boolean(parsed && parsed.id);
-            } catch (_) { return false; }
-        }
-
-        function syncAdminAuthUI() {
-            const authed = isAdminAuthed();
-            const loginCard = document.getElementById('adminLoginCard');
-            const panelCard = document.getElementById('adminPanelCard');
-            if (loginCard) loginCard.style.display = authed ? 'none' : 'flex';
-            if (panelCard) panelCard.style.display = authed ? 'block' : 'none';
-        }
-
-        function switchView(view) {
-            const mainEl = document.querySelector('.main-container');
-            const adminEl = document.getElementById('adminViewSection');
-            const isAdmin = view === 'admin';
-            if (mainEl) mainEl.style.display = isAdmin ? 'none' : 'flex';
-            if (adminEl) adminEl.style.display = isAdmin ? 'block' : 'none';
-            if (isAdmin) {
-                syncAdminAuthUI();
-                if (isAdminAuthed()) renderAdminWorks();
-            } else {
-                setTimeout(resizeCanvases, 40);
+            function buildProjectPayload(includeStrokes) {
+                return {
+                    version: 2,
+                    width: bgCanvas.width,
+                    height: bgCanvas.height,
+                    savedAt: new Date().toISOString(),
+                    strokes: includeStrokes ? strokes : undefined
+                };
             }
-        }
 
-        async function loginAdmin() {
-            const id = (document.getElementById('adminIdInput')?.value || '').trim();
-            const pass = (document.getElementById('adminPassInput')?.value || '').trim();
-            const msg = document.getElementById('adminLoginMsg');
-            const apiBase = getApiBaseUrl();
-
-            if (apiBase) {
+            function saveAutosave() {
                 try {
-                    const res = await fetch(`${apiBase}/api/admin/login`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        credentials: 'include',
-                        body: JSON.stringify({ id, password: pass })
-                    });
-                    if (!res.ok) {
-                        if (msg) msg.textContent = '서버 로그인 실패: 아이디 또는 비밀번호를 확인하세요.';
-                        return;
+                    const payload = buildProjectPayload(true);
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+                } catch (_) {}
+            }
+
+            function restoreAutosaveIfExists() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return;
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.strokes) {
+                        if (Array.isArray(parsed.strokes)) {
+                            strokes.char = parsed.strokes;
+                        } else {
+                            strokes.char = Array.isArray(parsed.strokes.char) ? parsed.strokes.char : [];
+                            strokes.bg = Array.isArray(parsed.strokes.bg) ? parsed.strokes.bg : [];
+                        }
+                        redrawAll();
                     }
-                    const data = await res.json().catch(() => ({}));
-                    sessionStorage.setItem(ADMIN_AUTH_KEY, JSON.stringify({ id: data.id || id, mode: 'server', at: Date.now() }));
-                    if (msg) msg.textContent = '';
-                    syncAdminAuthUI();
-                    renderAdminWorks();
-                    showToast(`서버 관리자 로그인 완료 (${id})`);
-                    return;
+                } catch (_) {}
+            }
+
+            function buildCharacterDataUrl() {
+                const hasChar = strokes.char && strokes.char.length > 0;
+                if (!hasChar) return '';
+                return charCanvas.toDataURL('image/png');
+            }
+
+            function buildBackgroundDataUrl() {
+                return bgCanvas.toDataURL('image/png');
+            }
+
+            // API URL & 관리자 인증
+            function getApiBaseUrl() {
+                const inputVal = (document.getElementById('apiBaseUrlInput')?.value || '').trim();
+                const savedVal = (localStorage.getItem(API_BASE_KEY) || '').trim();
+                const base = (inputVal || savedVal || DEFAULT_API_BASE_URL).replace(/\/+$/, '');
+                try {
+                    localStorage.setItem(API_BASE_KEY, base);
+                } catch (_) {}
+                return base;
+            }
+
+            function isAdminAuthed() {
+                try {
+                    const parsed = JSON.parse(sessionStorage.getItem(ADMIN_AUTH_KEY) || 'null');
+                    return Boolean(parsed && parsed.id);
                 } catch (_) {
-                    if (msg) msg.textContent = '서버 연결에 실패했습니다. API URL·HTTPS·CORS를 확인하세요.';
-                    return;
+                    return false;
                 }
             }
 
-            if (id === DEMO_ADMIN_ID && pass === DEMO_ADMIN_PASS) {
-                sessionStorage.setItem(ADMIN_AUTH_KEY, JSON.stringify({ id, mode: 'demo', at: Date.now() }));
-                if (msg) msg.textContent = '';
-                syncAdminAuthUI();
-                renderAdminWorks();
-                showToast(`관리자 로그인 완료 (${id})`);
-            } else if (msg) {
-                msg.textContent = '아이디 또는 비밀번호가 일치하지 않습니다. (데모: admin / fox1234)';
-            }
-        }
-
-        async function logoutAdmin() {
-            const apiBase = getApiBaseUrl();
-            if (apiBase) {
-                try { await fetch(`${apiBase}/api/admin/logout`, { method: 'POST', credentials: 'include' }); } catch (_) {}
-            }
-            sessionStorage.removeItem(ADMIN_AUTH_KEY);
-            syncAdminAuthUI();
-            showToast('로그아웃 완료');
-        }
-
-        function loadDemoWorks() {
-            try { return JSON.parse(localStorage.getItem(R2_DEMO_KEY) || '[]'); } catch (_) { return []; }
-        }
-
-        function saveDemoWorks(list) {
-            try { localStorage.setItem(R2_DEMO_KEY, JSON.stringify(list)); } catch (_) {}
-        }
-
-        function buildLayerDataUrl(layerFilter, hitAlpha) {
-            const off = document.createElement('canvas');
-            off.width = canvasW;
-            off.height = canvasH;
-            const octx = off.getContext('2d');
-            if (layerFilter === 'background') {
-                octx.fillStyle = '#ffffff';
-                octx.fillRect(0, 0, canvasW, canvasH);
-            }
-            renderStrokesByLayer(octx, layerFilter, hitAlpha || 0);
-            return off.toDataURL('image/png');
-        }
-
-        async function uploadWorkToServer() {
-            const studentIdInput = (document.getElementById('studentIdInput')?.value || '').trim();
-            const studentId = studentIdInput || 'center_device';
-            const title = (document.getElementById('workTitleInput')?.value || '').trim() || '내_작품';
-            const charPng = buildLayerDataUrl('character', 0.012);
-            const bgPng = buildLayerDataUrl('background', 0);
-            const jsonPayload = JSON.stringify(buildProjectPayload());
-            const workId = 'w_' + Date.now().toString(36);
-            const approxBytes = charPng.length + bgPng.length + jsonPayload.length;
-            const apiBase = getApiBaseUrl();
-            const statusEl = document.getElementById('uploadStatusMsg');
-
-            if (apiBase) {
-                try {
-                    const res = await fetch(`${apiBase}/api/works`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        credentials: 'include',
-                        body: JSON.stringify({ id: workId, studentId, title, charPng, bgPng, jsonPayload, approxBytes })
-                    });
-                    if (!res.ok) throw new Error('HTTP ' + res.status);
-                    if (statusEl) statusEl.textContent = `서버 업로드 완료: ${title}`;
-                    showToast('서버에 저장 완료');
-                    return;
-                } catch (err) {
-                    if (statusEl) statusEl.textContent = `서버 업로드 실패 (${err.message})`;
-                    showToast('서버 업로드 실패');
-                    return;
-                }
+            function syncAdminAuthUI() {
+                const authed = isAdminAuthed();
+                document.getElementById('adminLoginCard').style.display = authed ? 'none' : 'flex';
+                document.getElementById('adminPanelCard').style.display = authed ? 'block' : 'none';
             }
 
-            const works = loadDemoWorks();
-            works.unshift({ id: workId, studentId, title, createdAt: new Date().toLocaleString('ko-KR'), charPng, bgPng, jsonPayload, approxBytes });
-            saveDemoWorks(works);
-            if (statusEl) statusEl.textContent = `로컬 데모 저장됨: ${title}`;
-            showToast('로컬 데모 저장 완료');
-        }
+            async function loginAdmin() {
+                const id = (document.getElementById('adminIdInput')?.value || '').trim();
+                const pass = (document.getElementById('adminPassInput')?.value || '').trim();
+                const msg = document.getElementById('adminLoginMsg');
+                const apiBase = getApiBaseUrl();
 
-        async function renderAdminWorks() {
-            if (!isAdminAuthed()) return;
-            const query = (document.getElementById('adminSearchInput')?.value || '').trim().toLowerCase();
-            const apiBase = getApiBaseUrl();
-            let allWorks = [];
-
-            if (apiBase) {
-                try {
-                    const res = await fetch(`${apiBase}/api/admin/works?q=${encodeURIComponent(query)}`, { credentials: 'include' });
-                    if (res.status === 401) {
-                        sessionStorage.removeItem(ADMIN_AUTH_KEY);
+                if (apiBase) {
+                    try {
+                        const res = await fetch(`${apiBase}/api/admin/login`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            credentials: 'include',
+                            body: JSON.stringify({ id, password: pass })
+                        });
+                        if (!res.ok) {
+                            msg.textContent = '서버 로그인 실패: 아이디 또는 비밀번호를 확인하세요.';
+                            return;
+                        }
+                        const data = await res.json().catch(() => ({}));
+                        sessionStorage.setItem(ADMIN_AUTH_KEY, JSON.stringify({ id: data.id || id, mode: 'server', at: Date.now() }));
+                        msg.textContent = '';
                         syncAdminAuthUI();
+                        await renderAdminWorks();
+                        showToast(`서버 관리자 로그인 완료 (${id})`);
+                        return;
+                    } catch (_) {
+                        msg.textContent = '서버 연결에 실패했습니다. API URL과 CORS/HTTPS 설정을 확인하세요.';
                         return;
                     }
-                    const data = await res.json();
-                    allWorks = Array.isArray(data?.works) ? data.works : (Array.isArray(data) ? data : []);
-                } catch (_) {
-                    const grid = document.getElementById('adminWorksGrid');
-                    if (grid) grid.textContent = '서버 목록을 불러오지 못했습니다.';
-                    return;
                 }
-            } else {
-                allWorks = loadDemoWorks();
+
+                if (id === DEMO_ADMIN_ID && pass === DEMO_ADMIN_PASS) {
+                    sessionStorage.setItem(ADMIN_AUTH_KEY, JSON.stringify({ id, mode: 'demo', at: Date.now() }));
+                    msg.textContent = '';
+                    syncAdminAuthUI();
+                    await renderAdminWorks();
+                    showToast(`관리자 로그인 완료 (${id})`);
+                } else {
+                    msg.textContent = '아이디 또는 비밀번호가 일치하지 않습니다. (데모: admin / fox1234)';
+                }
             }
 
-            const works = allWorks.filter(w => !query || String(w.title || '').toLowerCase().includes(query) || String(w.studentId || '').toLowerCase().includes(query));
-            const statsEl = document.getElementById('adminStatsText');
-            if (statsEl) statsEl.textContent = `총 ${works.length}개`;
+            async function logoutAdmin() {
+                const apiBase = getApiBaseUrl();
+                if (apiBase) {
+                    try {
+                        await fetch(`${apiBase}/api/admin/logout`, { method: 'POST', credentials: 'include' });
+                    } catch (_) {}
+                }
+                sessionStorage.removeItem(ADMIN_AUTH_KEY);
+                syncAdminAuthUI();
+                showToast('로그아웃 완료');
+            }
 
-            const grid = document.getElementById('adminWorksGrid');
-            if (!grid) return;
-            grid.innerHTML = '';
-            works.forEach(w => {
-                const card = document.createElement('div');
-                card.style.cssText = 'background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;';
-                const img = document.createElement('img');
-                img.src = w.charPng || w.bgPng || '';
-                img.alt = w.title || '작품';
-                img.style.cssText = 'width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:8px;';
-
-                const titleEl = document.createElement('div');
-                titleEl.style.cssText = 'font-weight:700;font-size:0.85rem;';
-                titleEl.textContent = w.title || '제목 없음';
-
-                const metaEl = document.createElement('div');
-                metaEl.style.cssText = 'font-size:0.75rem;color:var(--text-muted);';
-                metaEl.textContent = `${w.studentId || 'center_device'}${w.createdAt ? ' · ' + w.createdAt : ''}`;
-
-                const actions = document.createElement('div');
-                actions.style.cssText = 'display:flex;gap:6px;';
-
-                const renameBtn = document.createElement('button');
-                renameBtn.textContent = '이름수정';
-                renameBtn.onclick = () => openRenameModal(w.id, w.title || '');
-
-                const delBtn = document.createElement('button');
-                delBtn.className = 'danger-btn';
-                delBtn.textContent = '삭제';
-                delBtn.onclick = () => deleteAdminWork(w.id);
-
-                actions.append(renameBtn, delBtn);
-                card.append(img, titleEl, metaEl, actions);
-                grid.appendChild(card);
-            });
-        }
-
-        function openRenameModal(id, prevTitle) {
-            renamingWorkId = id;
-            const input = document.getElementById('renameInput');
-            if (input) input.value = prevTitle || '내_작품';
-            document.getElementById('renameModal')?.classList.add('open');
-        }
-
-        function closeRenameModal() {
-            renamingWorkId = null;
-            document.getElementById('renameModal')?.classList.remove('open');
-        }
-
-        async function confirmRenameWork() {
-            if (!renamingWorkId) return;
-            const nextTitle = (document.getElementById('renameInput')?.value || '').trim();
-            if (!nextTitle) return;
-            const apiBase = getApiBaseUrl();
-            if (apiBase) {
+            function loadDemoWorks() {
                 try {
+                    const raw = localStorage.getItem(R2_DEMO_KEY);
+                    const parsed = raw ? JSON.parse(raw) : [];
+                    return Array.isArray(parsed) ? parsed : [];
+                } catch (_) {
+                    return [];
+                }
+            }
+
+            function saveDemoWorks(list) {
+                try {
+                    localStorage.setItem(R2_DEMO_KEY, JSON.stringify(list));
+                } catch (_) {}
+            }
+
+            async function uploadWorkToR2Demo() {
+                const studentId = (document.getElementById('studentIdInput')?.value || '').trim() || '센터_기기1';
+                const title = (document.getElementById('workTitleInput')?.value || '').trim() || '내_작품';
+                const includeJson = Boolean(document.getElementById('includeJsonCheckbox')?.checked);
+                const charPng = buildCharacterDataUrl();
+                const bgPng = buildBackgroundDataUrl();
+                const jsonPayload = includeJson ? JSON.stringify(buildProjectPayload(true)) : null;
+                const workId = 'w_' + Date.now().toString(36);
+                const approxBytes = (charPng ? charPng.length : 0) + bgPng.length + (jsonPayload ? jsonPayload.length : 0);
+                const apiBase = getApiBaseUrl();
+
+                try {
+                    localStorage.setItem(STUDENT_ID_KEY, studentId);
+                } catch (_) {}
+
+                if (apiBase) {
+                    try {
+                        const res = await fetch(`${apiBase}/api/works`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            credentials: 'include',
+                            body: JSON.stringify({ id: workId, studentId, title, charPng, bgPng, jsonPayload, approxBytes })
+                        });
+                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                        document.getElementById('uploadStatusMsg').textContent = `서버 업로드 완료: ${studentId} · ${title}`;
+                        showToast('서버에 저장 완료');
+                        return;
+                    } catch (err) {
+                        document.getElementById('uploadStatusMsg').textContent = `서버 업로드 실패 (${err.message}) · 로컬 데모에는 보관하지 않음`;
+                        showToast('서버 업로드 실패');
+                        return;
+                    }
+                }
+
+                const works = loadDemoWorks();
+                works.unshift({ id: workId, studentId, title, createdAt: new Date().toLocaleString('ko-KR'), charPng, bgPng, jsonPayload, approxBytes });
+                saveDemoWorks(works);
+                document.getElementById('uploadStatusMsg').textContent = `저장됨(로컬 데모): ${studentId} · ${title}`;
+                showToast('로컬 데모에 저장 완료');
+            }
+
+            async function renderAdminWorks() {
+                if (!isAdminAuthed()) return;
+                const query = (document.getElementById('adminSearchInput')?.value || '').trim().toLowerCase();
+                const apiBase = getApiBaseUrl();
+                let allWorks = [];
+
+                if (apiBase) {
+                    try {
+                        const res = await fetch(`${apiBase}/api/admin/works?q=${encodeURIComponent(query)}`, {
+                            credentials: 'include'
+                        });
+                        if (res.status === 401) {
+                            sessionStorage.removeItem(ADMIN_AUTH_KEY);
+                            syncAdminAuthUI();
+                            document.getElementById('adminLoginMsg').textContent = '세션이 만료되었습니다. 다시 로그인하세요.';
+                            return;
+                        }
+                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                        const data = await res.json();
+                        allWorks = Array.isArray(data?.works) ? data.works : (Array.isArray(data) ? data : []);
+                    } catch (_) {
+                        document.getElementById('adminWorksGrid').innerHTML = '<div class="upload-note">서버에서 작품 목록을 불러오지 못했습니다.</div>';
+                        return;
+                    }
+                } else {
+                    allWorks = loadDemoWorks();
+                }
+
+                adminWorksCache = allWorks;
+                const works = allWorks.filter((w) =>
+                    !query ||
+                    String(w.studentId || '').toLowerCase().includes(query) ||
+                    String(w.title || '').toLowerCase().includes(query)
+                );
+
+                const totalBytes = works.reduce((acc, w) => acc + (Number(w.approxBytes) || 0), 0);
+                document.getElementById('adminStatsText').textContent = `총 ${works.length}개 · 약 ${Math.round(totalBytes / 1024)} KB`;
+
+                const grid = document.getElementById('adminWorksGrid');
+                grid.innerHTML = '';
+                if (!works.length) {
+                    grid.innerHTML = '<div class="upload-note">저장된 작품이 없습니다.</div>';
+                    return;
+                }
+
+                works.forEach((w) => {
+                    const card = document.createElement('div');
+                    card.className = 'work-card';
+                    card.innerHTML = `
+                        <div class="work-thumbs">
+                            <div class="work-thumb">${w.charPng ? `<img src="${w.charPng}" alt="캐릭터" />` : '<span class="work-meta">없음</span>'}</div>
+                            <div class="work-thumb">${w.bgPng ? `<img src="${w.bgPng}" alt="배경" />` : '<span class="work-meta">없음</span>'}</div>
+                        </div>
+                        <div class="work-title">${escapeHtml(w.title)}</div>
+                        <div class="work-meta">${escapeHtml(w.studentId)} · ${escapeHtml(w.createdAt || '')}</div>
+                        <div class="work-actions">
+                            ${w.charPng ? `<button type="button" data-dl-char="${escapeHtml(w.id)}">캐릭터</button>` : ''}
+                            ${w.bgPng ? `<button type="button" data-dl-bg="${escapeHtml(w.id)}">배경</button>` : ''}
+                            ${w.jsonPayload ? `<button type="button" data-dl-json="${escapeHtml(w.id)}">JSON</button>` : ''}
+                            <button type="button" data-rename="${escapeHtml(w.id)}">이름수정</button>
+                            <button type="button" class="danger-btn" data-delete="${escapeHtml(w.id)}">삭제</button>
+                        </div>
+                    `;
+
+                    card.querySelector('[data-dl-char]')?.addEventListener('click', () => {
+                        downloadDataUrl(w.charPng, `${escapeAttr(w.studentId)}_${escapeAttr(w.title)}_char.png`);
+                    });
+                    card.querySelector('[data-dl-bg]')?.addEventListener('click', () => {
+                        downloadDataUrl(w.bgPng, `${escapeAttr(w.studentId)}_${escapeAttr(w.title)}_bg.png`);
+                    });
+                    card.querySelector('[data-dl-json]')?.addEventListener('click', () => {
+                        downloadJsonWork(w.id);
+                    });
+                    card.querySelector('[data-rename]')?.addEventListener('click', () => {
+                        openRenameModal(w.id);
+                    });
+                    card.querySelector('[data-delete]')?.addEventListener('click', () => {
+                        deleteWork(w.id);
+                    });
+
+                    grid.appendChild(card);
+                });
+            }
+
+            function downloadDataUrl(dataUrl, filename) {
+                const a = document.createElement('a');
+                a.href = dataUrl;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+            }
+
+            function downloadJsonWork(id) {
+                const work = adminWorksCache.find((w) => w.id === id);
+                if (!work || !work.jsonPayload) return;
+                const blob = new Blob([work.jsonPayload], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${escapeAttr(work.studentId)}_${escapeAttr(work.title)}.json`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            }
+
+            function openRenameModal(id) {
+                const work = adminWorksCache.find((w) => w.id === id);
+                renamingWorkId = id;
+                document.getElementById('renameInput').value = work ? work.title : '';
+                document.getElementById('renameModal').classList.add('open');
+            }
+
+            function closeRenameModal() {
+                renamingWorkId = null;
+                document.getElementById('renameModal').classList.remove('open');
+            }
+
+            async function confirmRenameWork() {
+                if (!renamingWorkId) return;
+                const nextTitle = (document.getElementById('renameInput').value || '').trim();
+                if (!nextTitle) return;
+                const apiBase = getApiBaseUrl();
+
+                if (apiBase) {
                     const res = await fetch(`${apiBase}/api/admin/works/${encodeURIComponent(renamingWorkId)}`, {
                         method: 'PATCH',
                         headers: { 'Content-Type': 'application/json' },
@@ -1094,51 +1119,144 @@
                         body: JSON.stringify({ title: nextTitle })
                     });
                     if (!res.ok) {
-                        showToast('이름 수정 실패 (HTTP ' + res.status + ')');
+                        showToast('작품명 수정 실패');
                         return;
                     }
-                } catch (_) {
-                    showToast('서버 연결 실패');
-                    return;
+                } else {
+                    saveDemoWorks(loadDemoWorks().map((w) => (w.id === renamingWorkId ? { ...w, title: nextTitle } : w)));
                 }
-            } else {
-                saveDemoWorks(loadDemoWorks().map(w => w.id === renamingWorkId ? { ...w, title: nextTitle } : w));
-            }
-            closeRenameModal();
-            renderAdminWorks();
-            showToast('작품명 수정 완료');
-        }
 
-        async function deleteAdminWork(id) {
-            const apiBase = getApiBaseUrl();
-            if (apiBase) {
-                try {
-                    const res = await fetch(`${apiBase}/api/admin/works/${encodeURIComponent(id)}`, { method: 'DELETE', credentials: 'include' });
+                closeRenameModal();
+                await renderAdminWorks();
+                showToast('작품명 수정 완료');
+            }
+
+            async function deleteWork(id) {
+                const apiBase = getApiBaseUrl();
+                if (apiBase) {
+                    const res = await fetch(`${apiBase}/api/admin/works/${encodeURIComponent(id)}`, {
+                        method: 'DELETE',
+                        credentials: 'include'
+                    });
                     if (!res.ok) {
-                        showToast('삭제 실패 (HTTP ' + res.status + ')');
+                        showToast('작품 삭제 실패');
                         return;
                     }
-                } catch (_) {
-                    showToast('서버 연결 실패');
-                    return;
+                } else {
+                    saveDemoWorks(loadDemoWorks().filter((w) => w.id !== id));
                 }
-            } else {
-                saveDemoWorks(loadDemoWorks().filter(w => w.id !== id));
+                await renderAdminWorks();
+                showToast('작품 삭제 완료');
             }
-            renderAdminWorks();
-            showToast('작품 삭제 완료');
-        }
 
-        window.addEventListener('resize', resizeCanvases);
-        window.addEventListener('DOMContentLoaded', () => {
+            function bindUI() {
+                // 색상 스와치
+                const swatchRow = document.getElementById('swatchRow');
+                SWATCHES.forEach((hex) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'swatch';
+                    btn.style.background = hex;
+                    btn.title = hex;
+                    btn.addEventListener('click', () => {
+                        brushColor = hex;
+                        document.getElementById('colorPicker').value = hex;
+                        activeTool = 'pen';
+                        syncToolButtons();
+                    });
+                    swatchRow.appendChild(btn);
+                });
+
+                function syncLayerButtons() {
+                    document.getElementById('layerCharBtn').classList.toggle('active-tool', activeLayer === 'char');
+                    document.getElementById('layerBgBtn').classList.toggle('active-tool', activeLayer === 'bg');
+                }
+
+                function syncToolButtons() {
+                    document.getElementById('toolPenBtn').classList.toggle('active-tool', activeTool === 'pen');
+                    document.getElementById('toolEraserBtn').classList.toggle('active-tool', activeTool === 'eraser');
+                }
+
+                document.getElementById('layerCharBtn').addEventListener('click', () => {
+                    activeLayer = 'char';
+                    syncLayerButtons();
+                });
+                document.getElementById('layerBgBtn').addEventListener('click', () => {
+                    activeLayer = 'bg';
+                    syncLayerButtons();
+                });
+                document.getElementById('toolPenBtn').addEventListener('click', () => {
+                    activeTool = 'pen';
+                    syncToolButtons();
+                });
+                document.getElementById('toolEraserBtn').addEventListener('click', () => {
+                    activeTool = 'eraser';
+                    syncToolButtons();
+                });
+
+                document.getElementById('colorPicker').addEventListener('input', (e) => {
+                    brushColor = e.target.value;
+                    activeTool = 'pen';
+                    syncToolButtons();
+                });
+
+                document.getElementById('sizeRange').addEventListener('input', (e) => {
+                    brushSize = Number(e.target.value) || 6;
+                    document.getElementById('sizeLabel').textContent = String(brushSize);
+                });
+
+                document.getElementById('undoBtn').addEventListener('click', undo);
+                document.getElementById('clearLayerBtn').addEventListener('click', clearCurrentLayer);
+                document.getElementById('uploadServerBtn').addEventListener('click', uploadWorkToR2Demo);
+
+                // 포인터 이벤트 (노트북 마우스 + 아이패드 터치/Apple Pencil)
+                overlayCanvas.addEventListener('pointerdown', handlePointerDown, { passive: false });
+                overlayCanvas.addEventListener('pointermove', handlePointerMove, { passive: false });
+                overlayCanvas.addEventListener('pointerup', handlePointerUp, { passive: false });
+                overlayCanvas.addEventListener('pointercancel', handlePointerCancel, { passive: false });
+
+                // 관리자 모달
+                document.getElementById('openAdminBtn').addEventListener('click', async () => {
+                    syncAdminAuthUI();
+                    document.getElementById('adminModal').classList.add('open');
+                    if (isAdminAuthed()) {
+                        await renderAdminWorks();
+                    }
+                });
+                document.getElementById('closeAdminBtn').addEventListener('click', () => {
+                    document.getElementById('adminModal').classList.remove('open');
+                });
+                document.getElementById('adminLoginBtn').addEventListener('click', loginAdmin);
+                document.getElementById('adminLogoutBtn').addEventListener('click', logoutAdmin);
+                document.getElementById('adminRefreshBtn').addEventListener('click', renderAdminWorks);
+                document.getElementById('adminSearchInput').addEventListener('input', renderAdminWorks);
+
+                // 이름 수정 모달
+                document.getElementById('closeRenameBtn').addEventListener('click', closeRenameModal);
+                document.getElementById('cancelRenameBtn').addEventListener('click', closeRenameModal);
+                document.getElementById('confirmRenameBtn').addEventListener('click', confirmRenameWork);
+
+                window.addEventListener('resize', resizeCanvases);
+            }
+
             try {
-                initPalette();
-                const savedApi = (localStorage.getItem(API_BASE_KEY) || DEFAULT_API_BASE_URL).trim();
-                const apiInput = document.getElementById('apiBaseUrlInput');
-                if (apiInput) apiInput.value = savedApi;
+                bindUI();
+
+                const savedApi = (localStorage.getItem(API_BASE_KEY) || '').trim() || DEFAULT_API_BASE_URL;
+                document.getElementById('apiBaseUrlInput').value = savedApi;
+
+                const savedStudent = (localStorage.getItem(STUDENT_ID_KEY) || '').trim();
+                if (savedStudent) {
+                    document.getElementById('studentIdInput').value = savedStudent;
+                }
+
                 resizeCanvases();
                 restoreAutosaveIfExists();
             } catch (err) {
-                showToast('초기화 복구됨: ' + (err && err.message ? err.message : '오류'));
+                console.error(err);
+                showToast('초기화 복구됨');
             }
-        });
+        })();
+    </script>
+</body>
+</html>
