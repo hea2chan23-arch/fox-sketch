@@ -17,7 +17,12 @@
             --accent-strong: #0284c7;
             --danger: #ef4444;
         }
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
         html, body {
             margin: 0;
             padding: 0;
@@ -28,11 +33,13 @@
             font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             overflow-x: hidden;
         }
+
         .app-shell {
             min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
+
         .topbar {
             display: flex;
             flex-wrap: wrap;
@@ -43,17 +50,20 @@
             background: var(--bg-panel);
             border-bottom: 1px solid var(--border-subtle);
         }
+
         .brand {
             font-weight: 800;
             font-size: 1rem;
             letter-spacing: -0.02em;
         }
+
         .toolbar {
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
             align-items: center;
         }
+
         button, input, select {
             font-family: inherit;
             border-radius: 10px;
@@ -64,23 +74,33 @@
             font-size: 0.85rem;
             cursor: pointer;
         }
-        input, select { cursor: text; }
-        button:hover { border-color: var(--accent); }
+
+        input, select {
+            cursor: text;
+        }
+
+        button:hover {
+            border-color: var(--accent);
+        }
+
         button.active {
             background: var(--accent-strong);
             border-color: var(--accent);
             font-weight: 700;
         }
+
         button.primary {
             background: linear-gradient(135deg, #0ea5e9, #2563eb);
             border: none;
             font-weight: 700;
         }
+
         button.danger-btn {
             background: rgba(239, 68, 68, 0.16);
             border-color: rgba(239, 68, 68, 0.5);
             color: #fca5a5;
         }
+
         .main-container {
             flex: 1;
             display: flex;
@@ -89,6 +109,7 @@
             padding: 12px 14px;
             align-items: stretch;
         }
+
         .canvas-pane {
             flex: 1 1 540px;
             min-width: 280px;
@@ -96,6 +117,7 @@
             flex-direction: column;
             gap: 8px;
         }
+
         .canvas-stage {
             position: relative;
             width: 100%;
@@ -106,13 +128,15 @@
             border: 1px solid var(--border-subtle);
             touch-action: none;
         }
-        .canvas-stage canvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
+
+            .canvas-stage canvas {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                display: block;
+            }
+
         .side-pane {
             flex: 0 0 320px;
             max-width: 100%;
@@ -124,6 +148,7 @@
             flex-direction: column;
             gap: 10px;
         }
+
         .section-title {
             display: flex;
             align-items: center;
@@ -132,6 +157,7 @@
             font-size: 0.9rem;
             margin-bottom: 6px;
         }
+
         .export-row {
             display: flex;
             align-items: center;
@@ -140,27 +166,43 @@
             margin-bottom: 8px;
             font-size: 0.82rem;
         }
-        .export-row .field-input { flex: 1; min-width: 0; }
+
+            .export-row .field-input {
+                flex: 1;
+                min-width: 0;
+            }
+
         .palette {
             display: grid;
             grid-template-columns: repeat(6, 1fr);
             gap: 6px;
             margin-bottom: 8px;
         }
+
         .swatch {
             height: 28px;
             border-radius: 8px;
             border: 2px solid transparent;
             padding: 0;
         }
-        .swatch.active { border-color: #ffffff; transform: scale(1.04); }
-        .search-msg { font-size: 0.78rem; color: var(--text-muted); }
+
+            .swatch.active {
+                border-color: #ffffff;
+                transform: scale(1.04);
+            }
+
+        .search-msg {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
         .drawer-section {
             background: var(--bg-panel);
             border: 1px solid var(--border-subtle);
             border-radius: 14px;
             padding: 14px;
         }
+
         .toast {
             position: fixed;
             left: 50%;
@@ -177,7 +219,12 @@
             transition: opacity 0.2s ease, transform 0.2s ease;
             z-index: 999;
         }
-        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+            .toast.show {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -188,7 +235,11 @@
             padding: 16px;
             z-index: 900;
         }
-        .modal-backdrop.open { display: flex; }
+
+            .modal-backdrop.open {
+                display: flex;
+            }
+
         .modal-card {
             width: 100%;
             max-width: 360px;
@@ -252,6 +303,10 @@
                         <input id="workTitleInput" class="field-input" type="text" value="내_작품" />
                     </div>
                     <div class="export-row">
+                        <span>작성자·기기</span>
+                        <input id="studentIdInput" class="field-input" type="text" placeholder="예: 1조_아이패드1" />
+                    </div>
+                    <div class="export-row">
                         <span>공유 서버 API URL</span>
                         <input id="apiBaseUrlInput" class="field-input" type="url" placeholder="https://fox-api.your-domain.workers.dev" />
                     </div>
@@ -310,6 +365,7 @@
         const STORAGE_KEY = 'fox_sketch_autosave_v1';
         const R2_DEMO_KEY = 'fox_r2_demo_works_v1';
         const API_BASE_KEY = 'fox_r2_api_base_url_v1';
+        const DEFAULT_API_BASE_URL = 'https://fox-sketch-api.hea2chan23.workers.dev';
         const ADMIN_AUTH_KEY = 'fox_admin_authed_v1';
         const DEMO_ADMIN_ID = 'admin';
         const DEMO_ADMIN_PASS = 'fox1234';
@@ -338,763 +394,761 @@
         let renamingWorkId = null;
 
         function showToast(msg) {
-            const el = document.getElementById('toastBox');
-            if (!el) return;
-            el.textContent = msg;
-            el.classList.add('show');
-            clearTimeout(showToast._t);
-            showToast._t = setTimeout(() => el.classList.remove('show'), 2000);
+        const el = document.getElementById('toastBox');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2000);
         }
 
         function escapeHtml(s) {
-            return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         }
 
         function initPalette() {
-            const wrap = document.getElementById('colorPalette');
-            if (!wrap) return;
-            wrap.innerHTML = '';
-            PALETTE.forEach((hex, idx) => {
-                const btn = document.createElement('button');
-                btn.className = 'swatch' + (idx === 0 ? ' active' : '');
-                btn.style.background = hex;
-                btn.onclick = () => {
-                    currentColor = hex;
-                    wrap.querySelectorAll('.swatch').forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    if (currentTool === 'eraser') setTool('pen');
-                };
-                wrap.appendChild(btn);
-            });
+        const wrap = document.getElementById('colorPalette');
+        if (!wrap) return;
+        wrap.innerHTML = '';
+        PALETTE.forEach((hex, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'swatch' + (idx === 0 ? ' active' : '');
+        btn.style.background = hex;
+        btn.onclick = () => {
+        currentColor = hex;
+        wrap.querySelectorAll('.swatch').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (currentTool === 'eraser') setTool('pen');
+        };
+        wrap.appendChild(btn);
+        });
         }
 
         function setTool(tool) {
-            currentTool = tool;
-            ['pen', 'fill', 'transform', 'eraser'].forEach(t => {
-                const el = document.getElementById(t + 'Btn');
-                if (el) el.classList.toggle('active', t === tool);
-            });
+        currentTool = tool;
+        ['pen', 'fill', 'transform', 'eraser'].forEach(t => {
+        const el = document.getElementById(t + 'Btn');
+        if (el) el.classList.toggle('active', t === tool);
+        });
         }
 
         function toggleShapeAssist() {
-            shapeAssistEnabled = !shapeAssistEnabled;
-            const btn = document.getElementById('shapeAssistBtn');
-            if (btn) btn.classList.toggle('active', shapeAssistEnabled);
-            showToast(shapeAssistEnabled ? '도형 보정 ON' : '도형 보정 OFF');
+        shapeAssistEnabled = !shapeAssistEnabled;
+        const btn = document.getElementById('shapeAssistBtn');
+        if (btn) btn.classList.toggle('active', shapeAssistEnabled);
+        showToast(shapeAssistEnabled ? '도형 보정 ON' : '도형 보정 OFF');
         }
 
         function resizeCanvases() {
-            const stage = document.getElementById('canvasStage');
-            if (!stage) return;
-            const rect = stage.getBoundingClientRect();
-            const w = Math.max(320, Math.round(rect.width || 960));
-            const h = Math.max(240, Math.round(rect.height || 720));
-            canvasW = w;
-            canvasH = h;
-            [bgCanvas, charCanvas, overlayCanvas].forEach(c => {
-                c.width = w;
-                c.height = h;
-            });
-            redrawAll();
+        const stage = document.getElementById('canvasStage');
+        if (!stage) return;
+        const rect = stage.getBoundingClientRect();
+        const w = Math.max(320, Math.round(rect.width || 960));
+        const h = Math.max(240, Math.round(rect.height || 720));
+        canvasW = w;
+        canvasH = h;
+        [bgCanvas, charCanvas, overlayCanvas].forEach(c => {
+        c.width = w;
+        c.height = h;
+        });
+        redrawAll();
         }
 
         function getCanvasPoint(e) {
-            const rect = overlayCanvas.getBoundingClientRect();
-            return {
-                x: ((e.clientX - rect.left) / Math.max(1, rect.width)) * canvasW,
-                y: ((e.clientY - rect.top) / Math.max(1, rect.height)) * canvasH
-            };
+        const rect = overlayCanvas.getBoundingClientRect();
+        return {
+        x: ((e.clientX - rect.left) / Math.max(1, rect.width)) * canvasW,
+        y: ((e.clientY - rect.top) / Math.max(1, rect.height)) * canvasH
+        };
         }
 
         // 닫힌 경계 내부인지 판별 (외곽에서 시작하는 BFS/큐가 닿지 않는 영역만 true)
         function computeEnclosedMask(layerFilter) {
-            const off = document.createElement('canvas');
-            off.width = canvasW;
-            off.height = canvasH;
-            const octx = off.getContext('2d');
-            renderStrokesByLayer(octx, layerFilter, 0);
-            const data = octx.getImageData(0, 0, canvasW, canvasH).data;
+        const off = document.createElement('canvas');
+        off.width = canvasW;
+        off.height = canvasH;
+        const octx = off.getContext('2d');
+        renderStrokesByLayer(octx, layerFilter, 0);
+        const data = octx.getImageData(0, 0, canvasW, canvasH).data;
 
-            const total = canvasW * canvasH;
-            const isWall = new Uint8Array(total);
-            for (let i = 0; i < total; i++) {
-                if (data[i * 4 + 3] > 40) isWall[i] = 1;
-            }
+        const total = canvasW * canvasH;
+        const isWall = new Uint8Array(total);
+        for (let i = 0; i < total; i++) {
+        if (data[i * 4 + 3] > 40) isWall[i] = 1;
+        }
 
-            const outside = new Uint8Array(total);
-            const queue = new Int32Array(total);
-            let head = 0, tail = 0;
+        const outside = new Uint8Array(total);
+        const queue = new Int32Array(total);
+        let head = 0, tail = 0;
 
-            const pushIfOutside = (idx) => {
-                if (!isWall[idx] && !outside[idx]) {
-                    outside[idx] = 1;
-                    queue[tail++] = idx;
-                }
-            };
+        const pushIfOutside = (idx) => {
+        if (!isWall[idx] && !outside[idx]) {
+        outside[idx] = 1;
+        queue[tail++] = idx;
+        }
+        };
 
-            for (let x = 0; x < canvasW; x++) {
-                pushIfOutside(x);
-                pushIfOutside((canvasH - 1) * canvasW + x);
-            }
-            for (let y = 0; y < canvasH; y++) {
-                pushIfOutside(y * canvasW);
-                pushIfOutside(y * canvasW + (canvasW - 1));
-            }
+        for (let x = 0; x < canvasW; x++) {
+        pushIfOutside(x);
+        pushIfOutside((canvasH - 1) * canvasW + x);
+        }
+        for (let y = 0; y < canvasH; y++) {
+        pushIfOutside(y * canvasW);
+        pushIfOutside(y * canvasW + (canvasW - 1));
+        }
 
-            while (head < tail) {
-                const idx = queue[head++];
-                const x = idx % canvasW;
-                const y = (idx - x) / canvasW;
-                if (x > 0) pushIfOutside(idx - 1);
-                if (x < canvasW - 1) pushIfOutside(idx + 1);
-                if (y > 0) pushIfOutside(idx - canvasW);
-                if (y < canvasH - 1) pushIfOutside(idx + canvasW);
-            }
+        while (head < tail) {
+        const idx = queue[head++];
+        const x = idx % canvasW;
+        const y = (idx - x) / canvasW;
+        if (x > 0) pushIfOutside(idx - 1);
+        if (x < canvasW - 1) pushIfOutside(idx + 1);
+        if (y > 0) pushIfOutside(idx - canvasW);
+        if (y < canvasH - 1) pushIfOutside(idx + canvasW);
+        }
 
-            const enclosed = new Uint8Array(total);
-            for (let i = 0; i < total; i++) {
-                if (!isWall[i] && !outside[i]) enclosed[i] = 1;
-            }
-            return { enclosed, isWall };
+        const enclosed = new Uint8Array(total);
+        for (let i = 0; i < total; i++) {
+        if (!isWall[i] && !outside[i]) enclosed[i] = 1;
+        }
+        return { enclosed, isWall };
         }
 
         // 닫힌 경계 내부 플러드필
         function runFloodFill(startX, startY) {
-            const sx = Math.max(0, Math.min(canvasW - 1, Math.floor(startX)));
-            const sy = Math.max(0, Math.min(canvasH - 1, Math.floor(startY)));
-            const { enclosed, isWall } = computeEnclosedMask(currentLayer);
-            const startIdx = sy * canvasW + sx;
-            if (!enclosed[startIdx] || isWall[startIdx]) {
-                showToast('선이 연결된 경계 내부만 채울 수 있습니다.');
-                return;
-            }
+        const sx = Math.max(0, Math.min(canvasW - 1, Math.floor(startX)));
+        const sy = Math.max(0, Math.min(canvasH - 1, Math.floor(startY)));
+        const { enclosed, isWall } = computeEnclosedMask(currentLayer);
+        const startIdx = sy * canvasW + sx;
+        if (!enclosed[startIdx] || isWall[startIdx]) {
+        showToast('선이 연결된 경계 내부만 채울 수 있습니다.');
+        return;
+        }
 
-            const total = canvasW * canvasH;
-            const visited = new Uint8Array(total);
-            const queue = new Int32Array(total);
-            let head = 0, tail = 0;
-            visited[startIdx] = 1;
-            queue[tail++] = startIdx;
+        const total = canvasW * canvasH;
+        const visited = new Uint8Array(total);
+        const queue = new Int32Array(total);
+        let head = 0, tail = 0;
+        visited[startIdx] = 1;
+        queue[tail++] = startIdx;
 
-            const mask = new Uint8Array(total);
-            while (head < tail) {
-                const idx = queue[head++];
-                mask[idx] = 1;
-                const x = idx % canvasW;
-                const y = (idx - x) / canvasW;
-                const neighbors = [];
-                if (x > 0) neighbors.push(idx - 1);
-                if (x < canvasW - 1) neighbors.push(idx + 1);
-                if (y > 0) neighbors.push(idx - canvasW);
-                if (y < canvasH - 1) neighbors.push(idx + canvasW);
-                for (let n = 0; n < neighbors.length; n++) {
-                    const ni = neighbors[n];
-                    if (!visited[ni] && enclosed[ni] && !isWall[ni]) {
-                        visited[ni] = 1;
-                        queue[tail++] = ni;
-                    }
-                }
-            }
+        const mask = new Uint8Array(total);
+        while (head < tail) {
+        const idx = queue[head++];
+        mask[idx] = 1;
+        const x = idx % canvasW;
+        const y = (idx - x) / canvasW;
+        const neighbors = [];
+        if (x > 0) neighbors.push(idx - 1);
+        if (x < canvasW - 1) neighbors.push(idx + 1);
+        if (y > 0) neighbors.push(idx - canvasW);
+        if (y < canvasH - 1) neighbors.push(idx + canvasW);
+        for (let n = 0; n < neighbors.length; n++) {
+        const ni = neighbors[n];
+        if (!visited[ni] && enclosed[ni] && !isWall[ni]) {
+        visited[ni] = 1;
+        queue[tail++] = ni;
+        }
+        }
+        }
 
-            // 마스크를 바운딩 박스로 압축해 저장
-            let minX = canvasW, minY = canvasH, maxX = 0, maxY = 0;
-            for (let y = 0; y < canvasH; y++) {
-                for (let x = 0; x < canvasW; x++) {
-                    if (mask[y * canvasW + x]) {
-                        if (x < minX) minX = x;
-                        if (y < minY) minY = y;
-                        if (x > maxX) maxX = x;
-                        if (y > maxY) maxY = y;
-                    }
-                }
-            }
-            if (maxX < minX || maxY < minY) return;
+        // 마스크를 바운딩 박스로 압축해 저장
+        let minX = canvasW, minY = canvasH, maxX = 0, maxY = 0;
+        for (let y = 0; y < canvasH; y++) {
+        for (let x = 0; x < canvasW; x++) {
+        if (mask[y * canvasW + x]) {
+        if (x < minX) minX = x;
+        if (y < minY) minY = y;
+        if (x > maxX) maxX = x;
+        if (y > maxY) maxY = y;
+        }
+        }
+        }
+        if (maxX < minX || maxY < minY) return;
 
-            const mw = maxX - minX + 1;
-            const mh = maxY - minY + 1;
-            const img = new ImageData(mw, mh);
-            const rgb = hexToRgb(currentColor);
-            for (let y = 0; y < mh; y++) {
-                for (let x = 0; x < mw; x++) {
-                    const on = mask[(minY + y) * canvasW + (minX + x)];
-                    const p = (y * mw + x) * 4;
-                    if (on) {
-                        img.data[p] = rgb.r;
-                        img.data[p + 1] = rgb.g;
-                        img.data[p + 2] = rgb.b;
-                        img.data[p + 3] = 255;
-                    }
-                }
-            }
-            const mc = document.createElement('canvas');
-            mc.width = mw;
-            mc.height = mh;
-            mc.getContext('2d').putImageData(img, 0, 0);
+        const mw = maxX - minX + 1;
+        const mh = maxY - minY + 1;
+        const img = new ImageData(mw, mh);
+        const rgb = hexToRgb(currentColor);
+        for (let y = 0; y < mh; y++) {
+        for (let x = 0; x < mw; x++) {
+        const on = mask[(minY + y) * canvasW + (minX + x)];
+        const p = (y * mw + x) * 4;
+        if (on) {
+        img.data[p] = rgb.r;
+        img.data[p + 1] = rgb.g;
+        img.data[p + 2] = rgb.b;
+        img.data[p + 3] = 255;
+        }
+        }
+        }
+        const mc = document.createElement('canvas');
+        mc.width = mw;
+        mc.height = mh;
+        mc.getContext('2d').putImageData(img, 0, 0);
 
-            strokes.push({
-                type: 'fill',
-                layer: currentLayer,
-                x: minX,
-                y: minY,
-                w: mw,
-                h: mh,
-                color: currentColor,
-                dataUrl: mc.toDataURL('image/png')
-            });
-            redrawAll();
-            saveAutosave();
+        strokes.push({
+        type: 'fill',
+        layer: currentLayer,
+        x: minX,
+        y: minY,
+        w: mw,
+        h: mh,
+        color: currentColor,
+        dataUrl: mc.toDataURL('image/png')
+        });
+        redrawAll();
+        saveAutosave();
         }
 
         function hexToRgb(hex) {
-            const clean = String(hex || '#111827').replace('#', '');
-            const num = parseInt(clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean, 16);
-            return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+        const clean = String(hex || '#111827').replace('#', '');
+        const num = parseInt(clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean, 16);
+        return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
         }
 
         // 간단한 도형 보정 (원/타원, 삼각형, 사각형)
         function normalizeShapeStroke(stroke) {
-            if (!shapeAssistEnabled || !stroke || stroke.type !== 'pen' || stroke.points.length < 12) return stroke;
-            const pts = stroke.points;
-            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-            pts.forEach(p => {
-                if (p.x < minX) minX = p.x;
-                if (p.y < minY) minY = p.y;
-                if (p.x > maxX) maxX = p.x;
-                if (p.y > maxY) maxY = p.y;
-            });
-            const w = maxX - minX;
-            const h = maxY - minY;
-            if (w < 24 || h < 24) return stroke;
+        if (!shapeAssistEnabled || !stroke || stroke.type !== 'pen' || stroke.points.length < 12) return stroke;
+        const pts = stroke.points;
+        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        pts.forEach(p => {
+        if (p.x < minX) minX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y > maxY) maxY = p.y;
+        });
+        const w = maxX - minX;
+        const h = maxY - minY;
+        if (w < 24 || h < 24) return stroke;
 
-            const start = pts[0];
-            const end = pts[pts.length - 1];
-            const closeDist = Math.hypot(end.x - start.x, end.y - start.y);
-            if (closeDist > Math.max(w, h) * 0.45) return stroke;
+        const start = pts[0];
+        const end = pts[pts.length - 1];
+        const closeDist = Math.hypot(end.x - start.x, end.y - start.y);
+        if (closeDist > Math.max(w, h) * 0.45) return stroke;
 
-            const cx = (minX + maxX) / 2;
-            const cy = (minY + maxY) / 2;
-            const rx = w / 2;
-            const ry = h / 2;
+        const cx = (minX + maxX) / 2;
+        const cy = (minY + maxY) / 2;
+        const rx = w / 2;
+        const ry = h / 2;
 
-            // 타원/원 근접도 검사
-            let ellipseErr = 0;
-            pts.forEach(p => {
-                const norm = Math.hypot((p.x - cx) / Math.max(1, rx), (p.y - cy) / Math.max(1, ry));
-                ellipseErr += Math.abs(norm - 1);
-            });
-            ellipseErr /= pts.length;
+        // 타원/원 근접도 검사
+        let ellipseErr = 0;
+        pts.forEach(p => {
+        const norm = Math.hypot((p.x - cx) / Math.max(1, rx), (p.y - cy) / Math.max(1, ry));
+        ellipseErr += Math.abs(norm - 1);
+        });
+        ellipseErr /= pts.length;
 
-            if (ellipseErr < 0.16) {
-                return { ...stroke, shape: 'ellipse', cx, cy, rx, ry };
-            }
+        if (ellipseErr < 0.16) {
+        return { ...stroke, shape: 'ellipse', cx, cy, rx, ry };
+        }
 
-            // 면적 비율로 삼각형/사각형 판정
-            let area2 = 0;
-            for (let i = 0; i < pts.length; i++) {
-                const a = pts[i];
-                const b = pts[(i + 1) % pts.length];
-                area2 += a.x * b.y - b.x * a.y;
-            }
-            const area = Math.abs(area2) * 0.5;
-            const ratio = area / Math.max(1, w * h);
-            if (ratio > 0.72) {
-                return { ...stroke, shape: 'rect', x: minX, y: minY, w, h };
-            }
-            if (ratio > 0.36 && ratio < 0.65) {
-                return { ...stroke, shape: 'triangle', x1: cx, y1: minY, x2: maxX, y2: maxY, x3: minX, y3: maxY };
-            }
-            return stroke;
+        // 면적 비율로 삼각형/사각형 판정
+        let area2 = 0;
+        for (let i = 0; i < pts.length; i++) {
+        const a = pts[i];
+        const b = pts[(i + 1) % pts.length];
+        area2 += a.x * b.y - b.x * a.y;
+        }
+        const area = Math.abs(area2) * 0.5;
+        const ratio = area / Math.max(1, w * h);
+        if (ratio > 0.72) {
+        return { ...stroke, shape: 'rect', x: minX, y: minY, w, h };
+        }
+        if (ratio > 0.36 && ratio < 0.65) {
+        return { ...stroke, shape: 'triangle', x1: cx, y1: minY, x2: maxX, y2: maxY, x3: minX, y3: maxY };
+        }
+        return stroke;
         }
 
         function drawStrokeOnCtx(ctx, s) {
-            ctx.save();
-            if (s.type === 'fill') {
-                if (!s._img && s.dataUrl) {
-                    const img = new Image();
-                    img.src = s.dataUrl;
-                    s._img = img;
-                    img.onload = () => redrawAll();
-                }
-                if (s._img && s._img.complete) {
-                    ctx.drawImage(s._img, s.x, s.y, s.w, s.h);
-                }
-                ctx.restore();
-                return;
-            }
+        ctx.save();
+        if (s.type === 'fill') {
+        if (!s._img && s.dataUrl) {
+        const img = new Image();
+        img.src = s.dataUrl;
+        s._img = img;
+        img.onload = () => redrawAll();
+        }
+        if (s._img && s._img.complete) {
+        ctx.drawImage(s._img, s.x, s.y, s.w, s.h);
+        }
+        ctx.restore();
+        return;
+        }
 
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-            ctx.lineWidth = s.size || 8;
-            if (s.tool === 'eraser') {
-                ctx.globalCompositeOperation = 'destination-out';
-                ctx.strokeStyle = 'rgba(0,0,0,1)';
-            } else {
-                ctx.globalCompositeOperation = 'source-over';
-                ctx.strokeStyle = s.color || '#111827';
-            }
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = s.size || 8;
+        if (s.tool === 'eraser') {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.strokeStyle = 'rgba(0,0,0,1)';
+        } else {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = s.color || '#111827';
+        }
 
-            if (s.shape === 'ellipse') {
-                ctx.beginPath();
-                ctx.ellipse(s.cx, s.cy, s.rx, s.ry, 0, 0, Math.PI * 2);
-                ctx.stroke();
-            } else if (s.shape === 'rect') {
-                ctx.strokeRect(s.x, s.y, s.w, s.h);
-            } else if (s.shape === 'triangle') {
-                ctx.beginPath();
-                ctx.moveTo(s.x1, s.y1);
-                ctx.lineTo(s.x2, s.y2);
-                ctx.lineTo(s.x3, s.y3);
-                ctx.closePath();
-                ctx.stroke();
-            } else if (Array.isArray(s.points) && s.points.length) {
-                ctx.beginPath();
-                ctx.moveTo(s.points[0].x, s.points[0].y);
-                for (let i = 1; i < s.points.length; i++) {
-                    ctx.lineTo(s.points[i].x, s.points[i].y);
-                }
-                if (s.points.length === 1) ctx.lineTo(s.points[0].x + 0.1, s.points[0].y + 0.1);
-                ctx.stroke();
-            }
-            ctx.restore();
+        if (s.shape === 'ellipse') {
+        ctx.beginPath();
+        ctx.ellipse(s.cx, s.cy, s.rx, s.ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        } else if (s.shape === 'rect') {
+        ctx.strokeRect(s.x, s.y, s.w, s.h);
+        } else if (s.shape === 'triangle') {
+        ctx.beginPath();
+        ctx.moveTo(s.x1, s.y1);
+        ctx.lineTo(s.x2, s.y2);
+        ctx.lineTo(s.x3, s.y3);
+        ctx.closePath();
+        ctx.stroke();
+        } else if (Array.isArray(s.points) && s.points.length) {
+        ctx.beginPath();
+        ctx.moveTo(s.points[0].x, s.points[0].y);
+        for (let i = 1; i < s.points.length; i++) {
+        ctx.lineTo(s.points[i].x, s.points[i].y);
+        }
+        if (s.points.length === 1) ctx.lineTo(s.points[0].x + 0.1, s.points[0].y + 0.1);
+        ctx.stroke();
+        }
+        ctx.restore();
         }
 
         function renderStrokesByLayer(ctx, layerFilter, hitAlpha) {
-            ctx.clearRect(0, 0, canvasW, canvasH);
-            strokes.forEach(s => {
-                if (s.layer === layerFilter) drawStrokeOnCtx(ctx, s);
-            });
-            if (activeStroke && activeStroke.layer === layerFilter) {
-                drawStrokeOnCtx(ctx, activeStroke);
-            }
-            // 내보내기 시 채우기(fill)가 없는 닫힌 경계 내부에만 무색 히트 채움 적용
-            if (hitAlpha > 0 && layerFilter === 'character') {
-                const hasFillOnChar = strokes.some(s => s.layer === 'character' && s.type === 'fill');
-                if (!hasFillOnChar) {
-                    const { enclosed } = computeEnclosedMask('character');
-                    const img = ctx.getImageData(0, 0, canvasW, canvasH);
-                    const alphaByte = Math.max(1, Math.min(255, Math.round(hitAlpha * 255)));
-                    for (let i = 0; i < enclosed.length; i++) {
-                        if (enclosed[i] && img.data[i * 4 + 3] === 0) {
-                            img.data[i * 4 + 3] = alphaByte;
-                        }
-                    }
-                    ctx.putImageData(img, 0, 0);
-                }
-            }
+        ctx.clearRect(0, 0, canvasW, canvasH);
+        strokes.forEach(s => {
+        if (s.layer === layerFilter) drawStrokeOnCtx(ctx, s);
+        });
+        if (activeStroke && activeStroke.layer === layerFilter) {
+        drawStrokeOnCtx(ctx, activeStroke);
+        }
+        // 내보내기 시 채우기(fill)가 없는 닫힌 경계 내부에만 무색 히트 채움 적용
+        if (hitAlpha > 0 && layerFilter === 'character') {
+        const hasFillOnChar = strokes.some(s => s.layer === 'character' && s.type === 'fill');
+        if (!hasFillOnChar) {
+        const { enclosed } = computeEnclosedMask('character');
+        const img = ctx.getImageData(0, 0, canvasW, canvasH);
+        const alphaByte = Math.max(1, Math.min(255, Math.round(hitAlpha * 255)));
+        for (let i = 0; i < enclosed.length; i++) {
+        if (enclosed[i] && img.data[i * 4 + 3] === 0) {
+        img.data[i * 4 + 3] = alphaByte;
+        }
+        }
+        ctx.putImageData(img, 0, 0);
+        }
+        }
         }
 
         function redrawAll() {
-            bgCtx.fillStyle = '#ffffff';
-            bgCtx.fillRect(0, 0, canvasW, canvasH);
-            const bgLayer = document.createElement('canvas');
-            bgLayer.width = canvasW;
-            bgLayer.height = canvasH;
-            renderStrokesByLayer(bgLayer.getContext('2d'), 'background', 0);
-            bgCtx.drawImage(bgLayer, 0, 0);
+        bgCtx.fillStyle = '#ffffff';
+        bgCtx.fillRect(0, 0, canvasW, canvasH);
+        const bgLayer = document.createElement('canvas');
+        bgLayer.width = canvasW;
+        bgLayer.height = canvasH;
+        renderStrokesByLayer(bgLayer.getContext('2d'), 'background', 0);
+        bgCtx.drawImage(bgLayer, 0, 0);
 
-            renderStrokesByLayer(charCtx, 'character', 0);
-            overlayCtx.clearRect(0, 0, canvasW, canvasH);
+        renderStrokesByLayer(charCtx, 'character', 0);
+        overlayCtx.clearRect(0, 0, canvasW, canvasH);
         }
 
         overlayCanvas.addEventListener('pointerdown', (e) => {
-            e.preventDefault();
-            const pt = getCanvasPoint(e);
-            if (currentTool === 'fill') {
-                runFloodFill(pt.x, pt.y);
-                return;
-            }
-            if (currentTool === 'transform') {
-                transformState = { startX: pt.x, startY: pt.y };
-                return;
-            }
-            isDrawing = true;
-            activeStroke = {
-                type: 'pen',
-                layer: currentLayer,
-                tool: currentTool,
-                color: currentColor,
-                size: brushSize,
-                points: [pt]
-            };
-            redrawAll();
+        e.preventDefault();
+        const pt = getCanvasPoint(e);
+        if (currentTool === 'fill') {
+        runFloodFill(pt.x, pt.y);
+        return;
+        }
+        if (currentTool === 'transform') {
+        transformState = { startX: pt.x, startY: pt.y };
+        return;
+        }
+        isDrawing = true;
+        activeStroke = {
+        type: 'pen',
+        layer: currentLayer,
+        tool: currentTool,
+        color: currentColor,
+        size: brushSize,
+        points: [pt]
+        };
+        redrawAll();
         });
 
         overlayCanvas.addEventListener('pointermove', (e) => {
-            const pt = getCanvasPoint(e);
-            if (currentTool === 'transform' && transformState) {
-                const dx = pt.x - transformState.startX;
-                const dy = pt.y - transformState.startY;
-                transformState.startX = pt.x;
-                transformState.startY = pt.y;
-                strokes.forEach(s => {
-                    if (s.layer !== currentLayer) return;
-                    if (s.type === 'fill') { s.x += dx; s.y += dy; }
-                    if (s.shape === 'ellipse') { s.cx += dx; s.cy += dy; }
-                    if (s.shape === 'rect') { s.x += dx; s.y += dy; }
-                    if (s.shape === 'triangle') { s.x1 += dx; s.y1 += dy; s.x2 += dx; s.y2 += dy; s.x3 += dx; s.y3 += dy; }
-                    if (Array.isArray(s.points)) s.points.forEach(p => { p.x += dx; p.y += dy; });
-                });
-                redrawAll();
-                return;
-            }
-            if (!isDrawing || !activeStroke) return;
-            activeStroke.points.push(pt);
-            redrawAll();
+        const pt = getCanvasPoint(e);
+        if (currentTool === 'transform' && transformState) {
+        const dx = pt.x - transformState.startX;
+        const dy = pt.y - transformState.startY;
+        transformState.startX = pt.x;
+        transformState.startY = pt.y;
+        strokes.forEach(s => {
+        if (s.layer !== currentLayer) return;
+        if (s.type === 'fill') { s.x += dx; s.y += dy; }
+        if (s.shape === 'ellipse') { s.cx += dx; s.cy += dy; }
+        if (s.shape === 'rect') { s.x += dx; s.y += dy; }
+        if (s.shape === 'triangle') { s.x1 += dx; s.y1 += dy; s.x2 += dx; s.y2 += dy; s.x3 += dx; s.y3 += dy; }
+        if (Array.isArray(s.points)) s.points.forEach(p => { p.x += dx; p.y += dy; });
+        });
+        redrawAll();
+        return;
+        }
+        if (!isDrawing || !activeStroke) return;
+        activeStroke.points.push(pt);
+        redrawAll();
         });
 
         window.addEventListener('pointerup', () => {
-            if (transformState) {
-                transformState = null;
-                saveAutosave();
-            }
-            if (!isDrawing || !activeStroke) return;
-            isDrawing = false;
-            const finalized = normalizeShapeStroke(activeStroke);
-            activeStroke = null;
-            strokes.push(finalized);
-            redrawAll();
-            saveAutosave();
+        if (transformState) {
+        transformState = null;
+        saveAutosave();
+        }
+        if (!isDrawing || !activeStroke) return;
+        isDrawing = false;
+        const finalized = normalizeShapeStroke(activeStroke);
+        activeStroke = null;
+        strokes.push(finalized);
+        redrawAll();
+        saveAutosave();
         });
 
         function undo() {
-            if (!strokes.length) return;
-            strokes.pop();
-            redrawAll();
-            saveAutosave();
+        if (!strokes.length) return;
+        strokes.pop();
+        redrawAll();
+        saveAutosave();
         }
 
         function clearCurrentLayer() {
-            strokes = strokes.filter(s => s.layer !== currentLayer);
-            redrawAll();
-            saveAutosave();
-            showToast('레이어를 비웠습니다.');
+        strokes = strokes.filter(s => s.layer !== currentLayer);
+        redrawAll();
+        saveAutosave();
+        showToast('레이어를 비웠습니다.');
         }
 
         function buildProjectPayload() {
-            return { version: 1, canvasW, canvasH, strokes };
+        return { version: 1, canvasW, canvasH, strokes };
         }
 
         function saveAutosave() {
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(buildProjectPayload())); } catch (_) {}
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(buildProjectPayload())); } catch (_) {}
         }
 
         function restoreAutosaveIfExists() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return;
-                const data = JSON.parse(raw);
-                if (Array.isArray(data.strokes)) {
-                    strokes = data.strokes;
-                    redrawAll();
-                }
-            } catch (_) {}
+        try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (Array.isArray(data.strokes)) {
+        strokes = data.strokes;
+        redrawAll();
+        }
+        } catch (_) {}
         }
 
         function downloadDataUrl(url, filename) {
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = filename;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
         }
 
         function exportCharacter() {
-            const off = document.createElement('canvas');
-            off.width = canvasW;
-            off.height = canvasH;
-            renderStrokesByLayer(off.getContext('2d'), 'character', 0.012);
-            const title = (document.getElementById('workTitleInput')?.value || '내_작품').trim();
-            downloadDataUrl(off.toDataURL('image/png'), `${title}_character.png`);
-            showToast('캐릭터 PNG 저장 완료');
+        const off = document.createElement('canvas');
+        off.width = canvasW;
+        off.height = canvasH;
+        renderStrokesByLayer(off.getContext('2d'), 'character', 0.012);
+        const title = (document.getElementById('workTitleInput')?.value || '내_작품').trim();
+        downloadDataUrl(off.toDataURL('image/png'), `${title}_character.png`);
+        showToast('캐릭터 PNG 저장 완료');
         }
 
         function exportBackground() {
-            const off = document.createElement('canvas');
-            off.width = 480;
-            off.height = 360;
-            const octx = off.getContext('2d');
-            octx.fillStyle = '#ffffff';
-            octx.fillRect(0, 0, 480, 360);
-            const temp = document.createElement('canvas');
-            temp.width = canvasW;
-            temp.height = canvasH;
-            renderStrokesByLayer(temp.getContext('2d'), 'background', 0);
-            octx.drawImage(temp, 0, 0, 480, 360);
-            const title = (document.getElementById('workTitleInput')?.value || '내_작품').trim();
-            downloadDataUrl(off.toDataURL('image/png'), `${title}_bg.png`);
-            showToast('배경 PNG 저장 완료');
+        const off = document.createElement('canvas');
+        off.width = 480;
+        off.height = 360;
+        const octx = off.getContext('2d');
+        octx.fillStyle = '#ffffff';
+        octx.fillRect(0, 0, 480, 360);
+        const temp = document.createElement('canvas');
+        temp.width = canvasW;
+        temp.height = canvasH;
+        renderStrokesByLayer(temp.getContext('2d'), 'background', 0);
+        octx.drawImage(temp, 0, 0, 480, 360);
+        const title = (document.getElementById('workTitleInput')?.value || '내_작품').trim();
+        downloadDataUrl(off.toDataURL('image/png'), `${title}_bg.png`);
+        showToast('배경 PNG 저장 완료');
         }
 
         // 서버 API & 관리자 대시보드
         function getApiBaseUrl() {
-            const inputEl = document.getElementById('apiBaseUrlInput');
-            const inputVal = (inputEl?.value || '').trim();
-            const savedVal = (localStorage.getItem(API_BASE_KEY) || '').trim();
-            const base = (inputVal || savedVal).replace(/\/+$/, '');
-            if (inputVal) {
-                try { localStorage.setItem(API_BASE_KEY, base); } catch (_) {}
-            }
-            return base;
+        const inputEl = document.getElementById('apiBaseUrlInput');
+        const inputVal = (inputEl?.value || '').trim();
+        const savedVal = (localStorage.getItem(API_BASE_KEY) || '').trim();
+        const base = (inputVal || savedVal || DEFAULT_API_BASE_URL).replace(/\/+$/, '');
+        if (inputVal) {
+        try { localStorage.setItem(API_BASE_KEY, base); } catch (_) {}
+        }
+        return base;
         }
 
         function isAdminAuthed() {
-            try {
-                const parsed = JSON.parse(sessionStorage.getItem(ADMIN_AUTH_KEY) || 'null');
-                return Boolean(parsed && parsed.id);
-            } catch (_) { return false; }
+        try {
+        const parsed = JSON.parse(sessionStorage.getItem(ADMIN_AUTH_KEY) || 'null');
+        return Boolean(parsed && parsed.id);
+        } catch (_) { return false; }
         }
 
         function syncAdminAuthUI() {
-            const authed = isAdminAuthed();
-            const loginCard = document.getElementById('adminLoginCard');
-            const panelCard = document.getElementById('adminPanelCard');
-            if (loginCard) loginCard.style.display = authed ? 'none' : 'flex';
-            if (panelCard) panelCard.style.display = authed ? 'block' : 'none';
+        const authed = isAdminAuthed();
+        const loginCard = document.getElementById('adminLoginCard');
+        const panelCard = document.getElementById('adminPanelCard');
+        if (loginCard) loginCard.style.display = authed ? 'none' : 'flex';
+        if (panelCard) panelCard.style.display = authed ? 'block' : 'none';
         }
 
         function switchView(view) {
-            const mainEl = document.querySelector('.main-container');
-            const adminEl = document.getElementById('adminViewSection');
-            const isAdmin = view === 'admin';
-            if (mainEl) mainEl.style.display = isAdmin ? 'none' : 'flex';
-            if (adminEl) adminEl.style.display = isAdmin ? 'block' : 'none';
-            if (isAdmin) {
-                syncAdminAuthUI();
-                if (isAdminAuthed()) renderAdminWorks();
-            } else {
-                setTimeout(resizeCanvases, 40);
-            }
+        const mainEl = document.querySelector('.main-container');
+        const adminEl = document.getElementById('adminViewSection');
+        const isAdmin = view === 'admin';
+        if (mainEl) mainEl.style.display = isAdmin ? 'none' : 'flex';
+        if (adminEl) adminEl.style.display = isAdmin ? 'block' : 'none';
+        if (isAdmin) {
+        syncAdminAuthUI();
+        if (isAdminAuthed()) renderAdminWorks();
+        } else {
+        setTimeout(resizeCanvases, 40);
+        }
         }
 
         async function loginAdmin() {
-            const id = (document.getElementById('adminIdInput')?.value || '').trim();
-            const pass = (document.getElementById('adminPassInput')?.value || '').trim();
-            const msg = document.getElementById('adminLoginMsg');
-            const apiBase = getApiBaseUrl();
+        const id = (document.getElementById('adminIdInput')?.value || '').trim();
+        const pass = (document.getElementById('adminPassInput')?.value || '').trim();
+        const msg = document.getElementById('adminLoginMsg');
+        const apiBase = getApiBaseUrl();
 
-            if (apiBase) {
-                try {
-                    const res = await fetch(`${apiBase}/api/admin/login`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        credentials: 'include',
-                        body: JSON.stringify({ id, password: pass })
-                    });
-                    if (!res.ok) {
-                        if (msg) msg.textContent = '서버 로그인 실패: 아이디 또는 비밀번호를 확인하세요.';
-                        return;
-                    }
-                    const data = await res.json().catch(() => ({}));
-                    sessionStorage.setItem(ADMIN_AUTH_KEY, JSON.stringify({ id: data.id || id, mode: 'server', at: Date.now() }));
-                    if (msg) msg.textContent = '';
-                    syncAdminAuthUI();
-                    renderAdminWorks();
-                    showToast(`서버 관리자 로그인 완료 (${id})`);
-                    return;
-                } catch (_) {
-                    if (msg) msg.textContent = '서버 연결에 실패했습니다. API URL·HTTPS·CORS를 확인하세요.';
-                    return;
-                }
-            }
+        if (apiBase) {
+        try {
+        const res = await fetch(`${apiBase}/api/admin/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ id, password: pass })
+        });
+        if (!res.ok) {
+        if (msg) msg.textContent = '서버 로그인 실패: 아이디 또는 비밀번호를 확인하세요.';
+        return;
+        }
+        const data = await res.json().catch(() => ({}));
+        sessionStorage.setItem(ADMIN_AUTH_KEY, JSON.stringify({ id: data.id || id, mode: 'server', at: Date.now() }));
+        if (msg) msg.textContent = '';
+        syncAdminAuthUI();
+        renderAdminWorks();
+        showToast(`서버 관리자 로그인 완료 (${id})`);
+        return;
+        } catch (_) {
+        if (msg) msg.textContent = '서버 연결에 실패했습니다. API URL·HTTPS·CORS를 확인하세요.';
+        return;
+        }
+        }
 
-            if (id === DEMO_ADMIN_ID && pass === DEMO_ADMIN_PASS) {
-                sessionStorage.setItem(ADMIN_AUTH_KEY, JSON.stringify({ id, mode: 'demo', at: Date.now() }));
-                if (msg) msg.textContent = '';
-                syncAdminAuthUI();
-                renderAdminWorks();
-                showToast(`관리자 로그인 완료 (${id})`);
-            } else if (msg) {
-                msg.textContent = '아이디 또는 비밀번호가 일치하지 않습니다. (데모: admin / fox1234)';
-            }
+        if (id === DEMO_ADMIN_ID && pass === DEMO_ADMIN_PASS) {
+        sessionStorage.setItem(ADMIN_AUTH_KEY, JSON.stringify({ id, mode: 'demo', at: Date.now() }));
+        if (msg) msg.textContent = '';
+        syncAdminAuthUI();
+        renderAdminWorks();
+        showToast(`관리자 로그인 완료 (${id})`);
+        } else if (msg) {
+        msg.textContent = '아이디 또는 비밀번호가 일치하지 않습니다. (데모: admin / fox1234)';
+        }
         }
 
         async function logoutAdmin() {
-            const apiBase = getApiBaseUrl();
-            if (apiBase) {
-                try { await fetch(`${apiBase}/api/admin/logout`, { method: 'POST', credentials: 'include' }); } catch (_) {}
-            }
-            sessionStorage.removeItem(ADMIN_AUTH_KEY);
-            syncAdminAuthUI();
-            showToast('로그아웃 완료');
+        const apiBase = getApiBaseUrl();
+        if (apiBase) {
+        try { await fetch(`${apiBase}/api/admin/logout`, { method: 'POST', credentials: 'include' }); } catch (_) {}
+        }
+        sessionStorage.removeItem(ADMIN_AUTH_KEY);
+        syncAdminAuthUI();
+        showToast('로그아웃 완료');
         }
 
         function loadDemoWorks() {
-            try { return JSON.parse(localStorage.getItem(R2_DEMO_KEY) || '[]'); } catch (_) { return []; }
+        try { return JSON.parse(localStorage.getItem(R2_DEMO_KEY) || '[]'); } catch (_) { return []; }
         }
 
         function saveDemoWorks(list) {
-            try { localStorage.setItem(R2_DEMO_KEY, JSON.stringify(list)); } catch (_) {}
+        try { localStorage.setItem(R2_DEMO_KEY, JSON.stringify(list)); } catch (_) {}
         }
 
         function buildLayerDataUrl(layerFilter, hitAlpha) {
-            const off = document.createElement('canvas');
-            off.width = canvasW;
-            off.height = canvasH;
-            const octx = off.getContext('2d');
-            if (layerFilter === 'background') {
-                octx.fillStyle = '#ffffff';
-                octx.fillRect(0, 0, canvasW, canvasH);
-            }
-            renderStrokesByLayer(octx, layerFilter, hitAlpha || 0);
-            return off.toDataURL('image/png');
+        const off = document.createElement('canvas');
+        off.width = canvasW;
+        off.height = canvasH;
+        const octx = off.getContext('2d');
+        if (layerFilter === 'background') {
+        octx.fillStyle = '#ffffff';
+        octx.fillRect(0, 0, canvasW, canvasH);
+        }
+        renderStrokesByLayer(octx, layerFilter, hitAlpha || 0);
+        return off.toDataURL('image/png');
         }
 
         async function uploadWorkToServer() {
-            const studentId = 'ipad_user';
-            const title = (document.getElementById('workTitleInput')?.value || '').trim() || '내_작품';
-            const charPng = buildLayerDataUrl('character', 0.012);
-            const bgPng = buildLayerDataUrl('background', 0);
-            const jsonPayload = JSON.stringify(buildProjectPayload());
-            const workId = 'w_' + Date.now().toString(36);
-            const approxBytes = charPng.length + bgPng.length + jsonPayload.length;
-            const apiBase = getApiBaseUrl();
-            const statusEl = document.getElementById('uploadStatusMsg');
+        const studentIdInput = (document.getElementById('studentIdInput')?.value || '').trim();
+        const studentId = studentIdInput || 'center_device';
+        const title = (document.getElementById('workTitleInput')?.value || '').trim() || '내_작품';
+        const charPng = buildLayerDataUrl('character', 0.012);
+        const bgPng = buildLayerDataUrl('background', 0);
+        const jsonPayload = JSON.stringify(buildProjectPayload());
+        const workId = 'w_' + Date.now().toString(36);
+        const approxBytes = charPng.length + bgPng.length + jsonPayload.length;
+        const apiBase = getApiBaseUrl();
+        const statusEl = document.getElementById('uploadStatusMsg');
 
-            if (apiBase) {
-                try {
-                    const res = await fetch(`${apiBase}/api/works`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        credentials: 'include',
-                        body: JSON.stringify({ id: workId, studentId, title, charPng, bgPng, jsonPayload, approxBytes })
-                    });
-                    if (!res.ok) throw new Error('HTTP ' + res.status);
-                    if (statusEl) statusEl.textContent = `서버 업로드 완료: ${title}`;
-                    showToast('서버에 저장 완료');
-                    return;
-                } catch (err) {
-                    if (statusEl) statusEl.textContent = `서버 업로드 실패 (${err.message})`;
-                    showToast('서버 업로드 실패');
-                    return;
-                }
-            }
+        if (apiBase) {
+        try {
+        const res = await fetch(`${apiBase}/api/works`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ id: workId, studentId, title, charPng, bgPng, jsonPayload, approxBytes })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        if (statusEl) statusEl.textContent = `서버 업로드 완료: ${title}`;
+        showToast('서버에 저장 완료');
+        return;
+        } catch (err) {
+        if (statusEl) statusEl.textContent = `서버 업로드 실패 (${err.message})`;
+        showToast('서버 업로드 실패');
+        return;
+        }
+        }
 
-            const works = loadDemoWorks();
-            works.unshift({ id: workId, studentId, title, createdAt: new Date().toLocaleString('ko-KR'), charPng, bgPng, jsonPayload, approxBytes });
-            saveDemoWorks(works);
-            if (statusEl) statusEl.textContent = `로컬 데모 저장됨: ${title}`;
-            showToast('로컬 데모 저장 완료');
+        const works = loadDemoWorks();
+        works.unshift({ id: workId, studentId, title, createdAt: new Date().toLocaleString('ko-KR'), charPng, bgPng, jsonPayload, approxBytes });
+        saveDemoWorks(works);
+        if (statusEl) statusEl.textContent = `로컬 데모 저장됨: ${title}`;
+        showToast('로컬 데모 저장 완료');
         }
 
         async function renderAdminWorks() {
-            if (!isAdminAuthed()) return;
-            const query = (document.getElementById('adminSearchInput')?.value || '').trim().toLowerCase();
-            const apiBase = getApiBaseUrl();
-            let allWorks = [];
+        if (!isAdminAuthed()) return;
+        const query = (document.getElementById('adminSearchInput')?.value || '').trim().toLowerCase();
+        const apiBase = getApiBaseUrl();
+        let allWorks = [];
 
-            if (apiBase) {
-                try {
-                    const res = await fetch(`${apiBase}/api/admin/works?q=${encodeURIComponent(query)}`, { credentials: 'include' });
-                    if (res.status === 401) {
-                        sessionStorage.removeItem(ADMIN_AUTH_KEY);
-                        syncAdminAuthUI();
-                        return;
-                    }
-                    const data = await res.json();
-                    allWorks = Array.isArray(data?.works) ? data.works : (Array.isArray(data) ? data : []);
-                } catch (_) {
-                    const grid = document.getElementById('adminWorksGrid');
-                    if (grid) grid.textContent = '서버 목록을 불러오지 못했습니다.';
-                    return;
-                }
-            } else {
-                allWorks = loadDemoWorks();
-            }
+        if (apiBase) {
+        try {
+        const res = await fetch(`${apiBase}/api/admin/works?q=${encodeURIComponent(query)}`, { credentials: 'include' });
+        if (res.status === 401) {
+        sessionStorage.removeItem(ADMIN_AUTH_KEY);
+        syncAdminAuthUI();
+        return;
+        }
+        const data = await res.json();
+        allWorks = Array.isArray(data?.works) ? data.works : (Array.isArray(data) ? data : []);
+        } catch (_) {
+        const grid = document.getElementById('adminWorksGrid');
+        if (grid) grid.textContent = '서버 목록을 불러오지 못했습니다.';
+        return;
+        }
+        } else {
+        allWorks = loadDemoWorks();
+        }
 
-            const works = allWorks.filter(w => !query || String(w.title || '').toLowerCase().includes(query) || String(w.studentId || '').toLowerCase().includes(query));
-            const statsEl = document.getElementById('adminStatsText');
-            if (statsEl) statsEl.textContent = `총 ${works.length}개`;
+        const works = allWorks.filter(w => !query || String(w.title || '').toLowerCase().includes(query) || String(w.studentId || '').toLowerCase().includes(query));
+        const statsEl = document.getElementById('adminStatsText');
+        if (statsEl) statsEl.textContent = `총 ${works.length}개`;
 
-            const grid = document.getElementById('adminWorksGrid');
-            if (!grid) return;
-            grid.innerHTML = '';
-            works.forEach(w => {
-                const card = document.createElement('div');
-                card.style.cssText = 'background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;';
-                const img = document.createElement('img');
-                img.src = w.charPng || w.bgPng || '';
-                img.alt = w.title || '작품';
-                img.style.cssText = 'width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:8px;';
+        const grid = document.getElementById('adminWorksGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        works.forEach(w => {
+        const card = document.createElement('div');
+        card.style.cssText = 'background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;';
+        const img = document.createElement('img');
+        img.src = w.charPng || w.bgPng || '';
+        img.alt = w.title || '작품';
+        img.style.cssText = 'width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:8px;';
 
-                const titleEl = document.createElement('div');
-                titleEl.style.cssText = 'font-weight:700;font-size:0.85rem;';
-                titleEl.textContent = w.title || '제목 없음';
+        const titleEl = document.createElement('div');
+        titleEl.style.cssText = 'font-weight:700;font-size:0.85rem;';
+        titleEl.textContent = w.title || '제목 없음';
 
-                const actions = document.createElement('div');
-                actions.style.cssText = 'display:flex;gap:6px;';
+        const actions = document.createElement('div');
+        actions.style.cssText = 'display:flex;gap:6px;';
 
-                const renameBtn = document.createElement('button');
-                renameBtn.textContent = '이름수정';
-                renameBtn.onclick = () => openRenameModal(w.id, w.title || '');
+        const renameBtn = document.createElement('button');
+        renameBtn.textContent = '이름수정';
+        renameBtn.onclick = () => openRenameModal(w.id, w.title || '');
 
-                const delBtn = document.createElement('button');
-                delBtn.className = 'danger-btn';
-                delBtn.textContent = '삭제';
-                delBtn.onclick = () => deleteAdminWork(w.id);
+        const delBtn = document.createElement('button');
+        delBtn.className = 'danger-btn';
+        delBtn.textContent = '삭제';
+        delBtn.onclick = () => deleteAdminWork(w.id);
 
-                actions.append(renameBtn, delBtn);
-                card.append(img, titleEl, actions);
-                grid.appendChild(card);
-            });
+        actions.append(renameBtn, delBtn);
+        card.append(img, titleEl, actions);
+        grid.appendChild(card);
+        });
         }
 
         function openRenameModal(id, prevTitle) {
-            renamingWorkId = id;
-            const input = document.getElementById('renameInput');
-            if (input) input.value = prevTitle || '내_작품';
-            document.getElementById('renameModal')?.classList.add('open');
+        renamingWorkId = id;
+        const input = document.getElementById('renameInput');
+        if (input) input.value = prevTitle || '내_작품';
+        document.getElementById('renameModal')?.classList.add('open');
         }
 
         function closeRenameModal() {
-            renamingWorkId = null;
-            document.getElementById('renameModal')?.classList.remove('open');
+        renamingWorkId = null;
+        document.getElementById('renameModal')?.classList.remove('open');
         }
 
         async function confirmRenameWork() {
-            if (!renamingWorkId) return;
-            const nextTitle = (document.getElementById('renameInput')?.value || '').trim();
-            if (!nextTitle) return;
-            const apiBase = getApiBaseUrl();
-            if (apiBase) {
-                await fetch(`${apiBase}/api/admin/works/${encodeURIComponent(renamingWorkId)}`, {
-                    method: 'PATCH',
-                    headers: { 'Content-Type': 'application/json' },
-                    credentials: 'include',
-                    body: JSON.stringify({ title: nextTitle })
-                });
-            } else {
-                saveDemoWorks(loadDemoWorks().map(w => w.id === renamingWorkId ? { ...w, title: nextTitle } : w));
-            }
-            closeRenameModal();
-            renderAdminWorks();
-            showToast('작품명 수정 완료');
+        if (!renamingWorkId) return;
+        const nextTitle = (document.getElementById('renameInput')?.value || '').trim();
+        if (!nextTitle) return;
+        const apiBase = getApiBaseUrl();
+        if (apiBase) {
+        await fetch(`${apiBase}/api/admin/works/${encodeURIComponent(renamingWorkId)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ title: nextTitle })
+        });
+        } else {
+        saveDemoWorks(loadDemoWorks().map(w => w.id === renamingWorkId ? { ...w, title: nextTitle } : w));
+        }
+        closeRenameModal();
+        renderAdminWorks();
+        showToast('작품명 수정 완료');
         }
 
         async function deleteAdminWork(id) {
-            const apiBase = getApiBaseUrl();
-            if (apiBase) {
-                await fetch(`${apiBase}/api/admin/works/${encodeURIComponent(id)}`, { method: 'DELETE', credentials: 'include' });
-            } else {
-                saveDemoWorks(loadDemoWorks().filter(w => w.id !== id));
-            }
-            renderAdminWorks();
-            showToast('작품 삭제 완료');
+        const apiBase = getApiBaseUrl();
+        if (apiBase) {
+        await fetch(`${apiBase}/api/admin/works/${encodeURIComponent(id)}`, { method: 'DELETE', credentials: 'include' });
+        } else {
+        saveDemoWorks(loadDemoWorks().filter(w => w.id !== id));
+        }
+        renderAdminWorks();
+        showToast('작품 삭제 완료');
         }
 
         window.addEventListener('resize', resizeCanvases);
         window.addEventListener('DOMContentLoaded', () => {
-            try {
-                initPalette();
-                const savedApi = localStorage.getItem(API_BASE_KEY) || '';
-                const apiInput = document.getElementById('apiBaseUrlInput');
-                if (apiInput && savedApi) apiInput.value = savedApi;
-                resizeCanvases();
-                restoreAutosaveIfExists();
-            } catch (err) {
-                showToast('초기화 복구됨: ' + (err && err.message ? err.message : '오류'));
-            }
+        try {
+        initPalette();
+        const savedApi = (localStorage.getItem(API_BASE_KEY) || DEFAULT_API_BASE_URL).trim();
+        const apiInput = document.getElementById('apiBaseUrlInput');
+        if (apiInput) apiInput.value = savedApi;
+        resizeCanvases();
+        restoreAutosaveIfExists();
+        } catch (err) {
+        showToast('초기화 복구됨: ' + (err && err.message ? err.message : '오류'));
+        }
         });
-    </script>
-</body>
-</html>
