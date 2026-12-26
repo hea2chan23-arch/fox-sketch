@@ -781,19 +781,37 @@
         overlayCanvas.addEventListener('pointercancel', finishPointerInteraction);
         window.addEventListener('pointerup', finishPointerInteraction);
         window.addEventListener('pointercancel', finishPointerInteraction);
+
+        function buildProjectPayload() {
+            return {
+                version: 1,
+                canvasW,
+                canvasH,
+                strokes: strokes.map(s => {
+                    const { _img, ...rest } = s;
+                    return rest;
+                })
+            };
+        }
+
+        function saveAutosave() {
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(buildProjectPayload())); } catch (_) {}
         }
 
         function restoreAutosaveIfExists() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return;
-                const data = JSON.parse(raw);
-                if (Array.isArray(data.strokes)) {
-                    strokes = data.strokes;
-                    redrawAll();
-                }
-            } catch (_) {}
+        function undo() {
+            if (!strokes.length) return;
+            strokes.pop();
+            redrawAll();
+            saveAutosave();
+            showToast('실행 취소');
+        }
+
+        function clearCurrentLayer() {
+            strokes = strokes.filter(s => s.layer !== currentLayer);
+            redrawAll();
+            saveAutosave();
+            showToast('레이어 비움');
         }
 
         function downloadDataUrl(url, filename) {
