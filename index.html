@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <title>FOX 마이 스케치 & 스크래치 브릿지</title>
     <style>
         :root {
@@ -17,7 +17,7 @@
             --border-strong: rgba(255, 255, 255, 0.16);
             --text-main: #f1f5f9;
             --text-muted: #94a3b8;
-            --accent-gold: #e8a856;
+            --accent-gold: #e8a856;+
             --accent-gold-soft: rgba(232, 168, 86, 0.16);
             --accent-emerald: #2dd4bf;
             --accent-cobalt: #60a5fa;
@@ -46,54 +46,64 @@
             flex-direction: column;
             overflow: hidden;
             -webkit-font-smoothing: antialiased;
+            /* 아이패드 하단/좌우 제스처 바 겹침 방지 */
+            padding-bottom: env(safe-area-inset-bottom);
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
         }
 
         header {
-            background: rgba(16, 20, 28, 0.92);
+            background: rgba(16, 20, 28, 0.96);
             backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border-subtle);
-            padding: 9px 16px;
+            /* 아이패드 상단 상태바 영역 여백 확보 */
+            padding: calc(6px + env(safe-area-inset-top)) 12px 6px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
+            gap: 8px;
             flex-shrink: 0;
-            z-index: 30;
+            position: relative;
+            z-index: 40;
         }
 
         .brand-wrap {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             min-width: 0;
         }
 
         .brand-mark {
-            width: 28px;
-            height: 28px;
-            border-radius: 9px;
+            width: 24px;
+            height: 24px;
+            border-radius: 7px;
             background: linear-gradient(135deg, #f3c677 0%, #d48836 100%);
             color: #0c0f14;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 900;
-            font-size: 0.9rem;
-            box-shadow: 0 4px 14px rgba(232, 168, 86, 0.28);
+            font-size: 0.8rem;
+            box-shadow: 0 4px 12px rgba(232, 168, 86, 0.25);
+            flex-shrink: 0;
         }
 
         .brand-title {
             font-weight: 800;
-            font-size: 0.96rem;
+            font-size: 0.86rem;
             letter-spacing: -0.02em;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .brand-pill {
-            font-size: 0.7rem;
+            font-size: 0.62rem;
             font-weight: 700;
             color: var(--accent-gold);
-            padding: 2px 9px;
+            padding: 2px 7px;
             border-radius: 999px;
             background: var(--accent-gold-soft);
             border: 1px solid rgba(232, 168, 86, 0.28);
@@ -102,45 +112,47 @@
 
         .header-actions {
             display: flex;
-            gap: 7px;
+            gap: 5px;
             align-items: center;
+            flex-shrink: 0;
         }
 
         .top-menubar {
             background: var(--bg-elevated);
             border-bottom: 1px solid var(--border-subtle);
-            padding: 7px 14px;
+            padding: 5px 10px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
             flex-shrink: 0;
-            z-index: 25;
+            position: relative;
+            z-index: 35;
             scrollbar-width: none;
         }
 
-            .top-menubar::-webkit-scrollbar {
-                display: none;
-            }
+        .top-menubar::-webkit-scrollbar {
+            display: none;
+        }
 
         .menu-group {
             display: flex;
             align-items: center;
-            gap: 5px;
-            padding: 3px 7px;
-            border-radius: 12px;
+            gap: 4px;
+            padding: 2px 5px;
+            border-radius: 10px;
             background: rgba(255, 255, 255, 0.025);
             border: 1px solid var(--border-subtle);
             flex-shrink: 0;
         }
 
         .menu-label {
-            font-size: 0.68rem;
+            font-size: 0.62rem;
             font-weight: 700;
             color: var(--text-muted);
-            padding: 0 3px;
-            letter-spacing: 0.02em;
+            padding: 0 2px;
+            letter-spacing: 0.01em;
             white-space: nowrap;
         }
 
@@ -148,32 +160,33 @@
             border: 1px solid var(--border-subtle);
             background: var(--bg-control);
             color: var(--text-main);
-            padding: 6px 10px;
-            border-radius: var(--radius-md);
-            font-size: 0.8rem;
+            padding: 5px 8px;
+            border-radius: 8px;
+            font-size: 0.74rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.14s ease;
             touch-action: manipulation;
             white-space: nowrap;
+            -webkit-tap-highlight-color: transparent;
         }
 
-            button:hover, select:hover {
-                border-color: var(--border-strong);
-                background: var(--bg-control-hover);
-            }
+        button:hover, select:hover {
+            border-color: var(--border-strong);
+            background: var(--bg-control-hover);
+        }
 
-            button:active {
-                transform: scale(0.97);
-            }
+        button:active {
+            transform: scale(0.97);
+        }
 
-            button.active {
-                background: linear-gradient(135deg, #f2c16b 0%, #d88934 100%);
-                color: #0c0f14;
-                border-color: transparent;
-                font-weight: 800;
-                box-shadow: 0 3px 12px rgba(232, 168, 86, 0.28);
-            }
+        button.active {
+            background: linear-gradient(135deg, #f2c16b 0%, #d88934 100%);
+            color: #0c0f14;
+            border-color: transparent;
+            font-weight: 800;
+            box-shadow: 0 3px 12px rgba(232, 168, 86, 0.28);
+        }
 
         .layer-btn.active-char {
             background: linear-gradient(135deg, #f2c16b 0%, #d88934 100%);
@@ -195,9 +208,9 @@
             background: rgba(248, 113, 113, 0.08);
         }
 
-            button.danger-btn:hover {
-                background: rgba(248, 113, 113, 0.16);
-            }
+        button.danger-btn:hover {
+            background: rgba(248, 113, 113, 0.16);
+        }
 
         button.primary {
             background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
@@ -224,15 +237,15 @@
             background: rgba(232, 168, 86, 0.14);
             color: var(--accent-gold);
             border: 1px solid rgba(232, 168, 86, 0.35);
-            padding: 5px 11px;
-            border-radius: 10px;
-            font-size: 0.78rem;
+            padding: 5px 10px;
+            border-radius: 9px;
+            font-size: 0.74rem;
             font-weight: 700;
         }
 
-            .header-btn:hover {
-                background: rgba(232, 168, 86, 0.24);
-            }
+        .header-btn:hover {
+            background: rgba(232, 168, 86, 0.24);
+        }
 
         .color-palette {
             display: flex;
@@ -251,11 +264,11 @@
             flex-shrink: 0;
         }
 
-            .color-swatch.active {
-                border-color: #fff;
-                box-shadow: 0 0 0 2px var(--accent-gold);
-                transform: scale(1.14);
-            }
+        .color-swatch.active {
+            border-color: #fff;
+            box-shadow: 0 0 0 2px var(--accent-gold);
+            transform: scale(1.14);
+        }
 
         .mini-slider {
             display: flex;
@@ -266,11 +279,11 @@
             padding: 0 3px;
         }
 
-            .mini-slider input[type="range"] {
-                width: 66px;
-                accent-color: var(--accent-gold);
-                cursor: pointer;
-            }
+        .mini-slider input[type="range"] {
+            width: 66px;
+            accent-color: var(--accent-gold);
+            cursor: pointer;
+        }
 
         .main-container {
             display: flex;
@@ -387,9 +400,9 @@
             flex-shrink: 0;
         }
 
-            .side-drawer.open {
-                display: flex;
-            }
+        .side-drawer.open {
+            display: flex;
+        }
 
         .drawer-section {
             background: var(--bg-elevated);
@@ -413,23 +426,23 @@
             gap: 6px;
         }
 
-            .search-row input {
-                flex: 1;
-                min-width: 0;
-                border: 1px solid var(--border-strong);
-                background: var(--bg-control);
-                color: var(--text-main);
-                border-radius: var(--radius-md);
-                padding: 7px 10px;
-                font-size: 0.84rem;
-                outline: none;
-                user-select: text;
-                -webkit-user-select: text;
-            }
+        .search-row input {
+            flex: 1;
+            min-width: 0;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-control);
+            color: var(--text-main);
+            border-radius: var(--radius-md);
+            padding: 7px 10px;
+            font-size: 0.84rem;
+            outline: none;
+            user-select: text;
+            -webkit-user-select: text;
+        }
 
-                .search-row input:focus {
-                    border-color: var(--accent-gold);
-                }
+        .search-row input:focus {
+            border-color: var(--accent-gold);
+        }
 
         .tag-list {
             display: flex;
@@ -447,10 +460,10 @@
             border: 1px solid var(--border-subtle);
         }
 
-            .tag-chip:hover {
-                color: var(--accent-gold);
-                border-color: rgba(232, 168, 86, 0.4);
-            }
+        .tag-chip:hover {
+            color: var(--accent-gold);
+            border-color: rgba(232, 168, 86, 0.4);
+        }
 
         .candidate-grid {
             display: grid;
@@ -471,16 +484,16 @@
             cursor: pointer;
         }
 
-            .candidate-card.selected {
-                border-color: var(--accent-gold);
-                box-shadow: 0 0 0 2px rgba(232, 168, 86, 0.35);
-            }
+        .candidate-card.selected {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 2px rgba(232, 168, 86, 0.35);
+        }
 
-            .candidate-card svg {
-                width: 100%;
-                height: 100%;
-                color: #1e293b;
-            }
+        .candidate-card svg {
+            width: 100%;
+            height: 100%;
+            color: #1e293b;
+        }
 
         .search-msg {
             font-size: 0.72rem;
@@ -505,11 +518,11 @@
             color: var(--text-muted);
         }
 
-            .export-row select {
-                flex: 1;
-                padding: 6px 8px;
-                font-size: 0.78rem;
-            }
+        .export-row select {
+            flex: 1;
+            padding: 6px 8px;
+            font-size: 0.78rem;
+        }
 
         .modal-backdrop {
             position: fixed;
@@ -523,9 +536,9 @@
             z-index: 60;
         }
 
-            .modal-backdrop.open {
-                display: flex;
-            }
+        .modal-backdrop.open {
+            display: flex;
+        }
 
         .modal-card {
             width: min(520px, 100%);
@@ -566,11 +579,22 @@
             line-height: 1.5;
         }
 
-        @media (max-width: 820px) {
+        /* 아이패드 가로/세로 해상도 대응 */
+        @media (max-width: 1024px) {
             .brand-pill {
                 display: none;
             }
 
+            .menu-label {
+                display: none;
+            }
+
+            .mini-slider input[type="range"] {
+                width: 52px;
+            }
+        }
+
+        @media (max-width: 820px) {
             .side-drawer.open {
                 position: absolute;
                 right: 12px;
@@ -764,1549 +788,1544 @@
         const canvasMeta = document.getElementById('canvasMeta');
 
         brushSizeInput.addEventListener('input', () => {
-        brushSizeLabel.textContent = brushSizeInput.value;
+            brushSizeLabel.textContent = brushSizeInput.value;
         });
 
         eraserSizeInput.addEventListener('input', () => {
-        eraserSizeLabel.textContent = eraserSizeInput.value;
-        renderOverlay();
+            eraserSizeLabel.textContent = eraserSizeInput.value;
+            renderOverlay();
         });
 
         function updateCanvasMeta() {
-        if (!canvasMeta) return;
-        const charCount = strokes.filter(s => s.layer === 'character').length;
-        const bgCount = strokes.filter(s => s.layer === 'background').length;
-        canvasMeta.textContent = `${canvasW} × ${canvasH} · 캐릭터 ${charCount} · 배경 ${bgCount}`;
+            if (!canvasMeta) return;
+            const charCount = strokes.filter(s => s.layer === 'character').length;
+            const bgCount = strokes.filter(s => s.layer === 'background').length;
+            canvasMeta.textContent = `${canvasW} × ${canvasH} · 캐릭터 ${charCount} · 배경 ${bgCount}`;
         }
 
         function openGuideModal() {
-        guideModal.classList.add('open');
+            guideModal.classList.add('open');
         }
 
         function closeGuideModal() {
-        guideModal.classList.remove('open');
+            guideModal.classList.remove('open');
         }
 
         function buildProjectPayload() {
-        return {
-        version: 1,
-        app: 'FOX 마이 스케치 & 스크래치 브릿지',
-        savedAt: new Date().toISOString(),
-        canvasW,
-        canvasH,
-        currentLayer,
-        currentColor,
-        brushSize: Number(brushSizeInput.value),
-        eraserSize: Number(eraserSizeInput.value),
-        autoShapeEnabled,
-        pivotMode: pivotModeSelect?.value || 'center',
-        outlineMode: outlineModeSelect?.value || 'thick',
-        guideQuery: document.getElementById('searchInput').value || '',
-        currentGuideSvg,
-        currentGuideImageDataUrl,
-        strokes: cloneStrokes(strokes)
-        };
+            return {
+                version: 1,
+                app: 'FOX 마이 스케치 & 스크래치 브릿지',
+                savedAt: new Date().toISOString(),
+                canvasW,
+                canvasH,
+                currentLayer,
+                currentColor,
+                brushSize: Number(brushSizeInput.value),
+                eraserSize: Number(eraserSizeInput.value),
+                autoShapeEnabled,
+                pivotMode: pivotModeSelect?.value || 'center',
+                outlineMode: outlineModeSelect?.value || 'thick',
+                guideQuery: document.getElementById('searchInput').value || '',
+                currentGuideSvg,
+                currentGuideImageDataUrl,
+                strokes: cloneStrokes(strokes)
+            };
         }
 
         function persistAutosave() {
-        try {
-        const payload = buildProjectPayload();
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-        } catch (_) {}
+            try {
+                const payload = buildProjectPayload();
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            } catch (_) {}
         }
 
         function resetProjectAndAutosave() {
-        if (!confirm('현재 그림과 자동 임시저장 데이터를 모두 지울까요?')) return;
-        strokes = [];
-        history = [];
-        selectedIndices = [];
-        currentGuideSvg = null;
-        currentGuideImageDataUrl = null;
-        gCtx.clearRect(0, 0, canvasW, canvasH);
-        document.querySelectorAll('.candidate-card').forEach(el => el.classList.remove('selected'));
-        try {
-        localStorage.removeItem(STORAGE_KEY);
-        } catch (_) {}
-        renderAll();
-        showToast('초기화 및 임시저장 삭제 완료');
+            if (!confirm('현재 그림과 자동 임시저장 데이터를 모두 지울까요?')) return;
+            strokes = [];
+            history = [];
+            selectedIndices = [];
+            currentGuideSvg = null;
+            currentGuideImageDataUrl = null;
+            gCtx.clearRect(0, 0, canvasW, canvasH);
+            document.querySelectorAll('.candidate-card').forEach(el => el.classList.remove('selected'));
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (_) {}
+            renderAll();
+            showToast('초기화 및 임시저장 삭제 완료');
         }
 
         function applyProjectPayload(data, sourceLabel = '프로젝트') {
-        if (!data || !Array.isArray(data.strokes)) {
-        showToast('올바른 프로젝트 JSON이 아니에요');
-        return;
-        }
+            if (!data || !Array.isArray(data.strokes)) {
+                showToast('올바른 프로젝트 JSON이 아니에요');
+                return;
+            }
 
-        const srcW = Number(data.canvasW) || canvasW;
-        const srcH = Number(data.canvasH) || canvasH;
-        const scaleX = canvasW / srcW;
-        const scaleY = canvasH / srcH;
-        const needsScale = Math.abs(scaleX - 1) > 0.001 || Math.abs(scaleY - 1) > 0.001;
+            const srcW = Number(data.canvasW) || canvasW;
+            const srcH = Number(data.canvasH) || canvasH;
+            const scaleX = canvasW / srcW;
+            const scaleY = canvasH / srcH;
+            const needsScale = Math.abs(scaleX - 1) > 0.001 || Math.abs(scaleY - 1) > 0.001;
 
-        const loadedStrokes = cloneStrokes(data.strokes);
-        if (needsScale) {
-        loadedStrokes.forEach(s => {
-        if (Array.isArray(s.pts)) {
-        s.pts = s.pts.map(p => ({ x: p.x * scaleX, y: p.y * scaleY }));
-        }
-        if (typeof s.cx === 'number') s.cx *= scaleX;
-        if (typeof s.cy === 'number') s.cy *= scaleY;
-        if (typeof s.rx === 'number') s.rx *= scaleX;
-        if (typeof s.ry === 'number') s.ry *= scaleY;
-        if (typeof s.x === 'number') s.x *= scaleX;
-        if (typeof s.y === 'number') s.y *= scaleY;
-        if (typeof s.w === 'number') s.w *= scaleX;
-        if (typeof s.h === 'number') s.h *= scaleY;
-        });
-        }
+            const loadedStrokes = cloneStrokes(data.strokes);
+            if (needsScale) {
+                loadedStrokes.forEach(s => {
+                    if (Array.isArray(s.pts)) {
+                        s.pts = s.pts.map(p => ({ x: p.x * scaleX, y: p.y * scaleY }));
+                    }
+                    if (typeof s.cx === 'number') s.cx *= scaleX;
+                    if (typeof s.cy === 'number') s.cy *= scaleY;
+                    if (typeof s.rx === 'number') s.rx *= scaleX;
+                    if (typeof s.ry === 'number') s.ry *= scaleY;
+                    if (typeof s.x === 'number') s.x *= scaleX;
+                    if (typeof s.y === 'number') s.y *= scaleY;
+                    if (typeof s.w === 'number') s.w *= scaleX;
+                    if (typeof s.h === 'number') s.h *= scaleY;
+                });
+            }
 
-        strokes = loadedStrokes;
-        history = [];
-        selectedIndices = [];
+            strokes = loadedStrokes;
+            history = [];
+            selectedIndices = [];
 
-        if (typeof data.brushSize === 'number') {
-        brushSizeInput.value = data.brushSize;
-        if (brushSizeLabel) brushSizeLabel.textContent = String(data.brushSize);
-        }
-        if (typeof data.eraserSize === 'number') {
-        eraserSizeInput.value = data.eraserSize;
-        eraserSizeLabel.textContent = String(data.eraserSize);
-        }
-        if (typeof data.autoShapeEnabled === 'boolean') {
-        autoShapeEnabled = data.autoShapeEnabled;
-        const btn = document.getElementById('shapeToggleBtn');
-        btn.textContent = `✨ 보정 ${autoShapeEnabled ? 'ON' : 'OFF'}`;
-        btn.classList.toggle('active', autoShapeEnabled);
-        }
-        if (data.pivotMode && pivotModeSelect) pivotModeSelect.value = data.pivotMode;
-        if (data.outlineMode && outlineModeSelect) outlineModeSelect.value = data.outlineMode;
-        if (typeof data.guideQuery === 'string') {
-        document.getElementById('searchInput').value = data.guideQuery;
-        }
-        if (typeof data.currentColor === 'string') {
-        currentColor = data.currentColor;
-        document.querySelectorAll('.color-swatch').forEach(el => {
-        el.classList.toggle('active', el.dataset.color === currentColor);
-        });
-        }
+            if (typeof data.brushSize === 'number') {
+                brushSizeInput.value = data.brushSize;
+                if (brushSizeLabel) brushSizeLabel.textContent = String(data.brushSize);
+            }
+            if (typeof data.eraserSize === 'number') {
+                eraserSizeInput.value = data.eraserSize;
+                eraserSizeLabel.textContent = String(data.eraserSize);
+            }
+            if (typeof data.autoShapeEnabled === 'boolean') {
+                autoShapeEnabled = data.autoShapeEnabled;
+                const btn = document.getElementById('shapeToggleBtn');
+                btn.textContent = `✨ 보정 ${autoShapeEnabled ? 'ON' : 'OFF'}`;
+                btn.classList.toggle('active', autoShapeEnabled);
+            }
+            if (data.pivotMode && pivotModeSelect) pivotModeSelect.value = data.pivotMode;
+            if (data.outlineMode && outlineModeSelect) outlineModeSelect.value = data.outlineMode;
+            if (typeof data.guideQuery === 'string') {
+                document.getElementById('searchInput').value = data.guideQuery;
+            }
+            if (typeof data.currentColor === 'string') {
+                currentColor = data.currentColor;
+                document.querySelectorAll('.color-swatch').forEach(el => {
+                    el.classList.toggle('active', el.dataset.color === currentColor);
+                });
+            }
 
-        currentGuideSvg = typeof data.currentGuideSvg === 'string' ? data.currentGuideSvg : null;
-        currentGuideImageDataUrl = typeof data.currentGuideImageDataUrl === 'string' ? data.currentGuideImageDataUrl : null;
-        if (currentGuideImageDataUrl) {
-        drawGuideImageOnCanvas(currentGuideImageDataUrl);
-        } else if (currentGuideSvg) {
-        drawGuideOnCanvas(currentGuideSvg);
-        } else {
-        gCtx.clearRect(0, 0, canvasW, canvasH);
-        }
+            currentGuideSvg = typeof data.currentGuideSvg === 'string' ? data.currentGuideSvg : null;
+            currentGuideImageDataUrl = typeof data.currentGuideImageDataUrl === 'string' ? data.currentGuideImageDataUrl : null;
+            if (currentGuideImageDataUrl) {
+                drawGuideImageOnCanvas(currentGuideImageDataUrl);
+            } else if (currentGuideSvg) {
+                drawGuideOnCanvas(currentGuideSvg);
+            } else {
+                gCtx.clearRect(0, 0, canvasW, canvasH);
+            }
 
-        setLayer(data.currentLayer === 'background' ? 'background' : 'character');
-        setTool('pen');
-        renderAll();
-        persistAutosave();
-        showToast(`${sourceLabel} 불러오기 완료`);
+            setLayer(data.currentLayer === 'background' ? 'background' : 'character');
+            setTool('pen');
+            renderAll();
+            persistAutosave();
+            showToast(`${sourceLabel} 불러오기 완료`);
         }
 
         function saveProjectJson() {
-        const payload = buildProjectPayload();
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.download = 'fox-project.json';
-        a.href = url;
-        a.click();
-        URL.revokeObjectURL(url);
-        persistAutosave();
-        showToast('JSON 프로젝트 저장 완료');
+            const payload = buildProjectPayload();
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.download = 'fox-project.json';
+            a.href = url;
+            a.click();
+            URL.revokeObjectURL(url);
+            persistAutosave();
+            showToast('JSON 프로젝트 저장 완료');
         }
 
         function triggerLoadProjectJson() {
-        projectFileInput.value = '';
-        projectFileInput.click();
+            projectFileInput.value = '';
+            projectFileInput.click();
         }
 
         function handleProjectFileSelected(e) {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-        try {
-        const parsed = JSON.parse(String(reader.result || ''));
-        applyProjectPayload(parsed, file.name);
-        } catch (_) {
-        showToast('JSON 파일을 읽을 수 없어요');
-        }
-        };
-        reader.readAsText(file, 'utf-8');
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(String(reader.result || ''));
+                    applyProjectPayload(parsed, file.name);
+                } catch (_) {
+                    showToast('JSON 파일을 읽을 수 없어요');
+                }
+            };
+            reader.readAsText(file, 'utf-8');
         }
 
         function restoreAutosaveIfExists() {
-        try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed?.strokes) && parsed.strokes.length > 0) {
-        applyProjectPayload(parsed, '자동 임시저장');
-        }
-        } catch (_) {}
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed?.strokes) && parsed.strokes.length > 0) {
+                    applyProjectPayload(parsed, '자동 임시저장');
+                }
+            } catch (_) {}
         }
 
         function getEraserRadius() {
-        const val = Number(eraserSizeInput?.value || 24);
-        return Math.max(4, val / 2);
+            const val = Number(eraserSizeInput?.value || 24);
+            return Math.max(4, val / 2);
         }
 
         function distToSegmentSq(p, a, b) {
-        const vx = b.x - a.x;
-        const vy = b.y - a.y;
-        const len2 = vx * vx + vy * vy;
-        if (len2 === 0) {
-        const dx = p.x - a.x;
-        const dy = p.y - a.y;
-        return dx * dx + dy * dy;
-        }
-        let t = ((p.x - a.x) * vx + (p.y - a.y) * vy) / len2;
-        t = Math.max(0, Math.min(1, t));
-        const px = a.x + vx * t;
-        const py = a.y + vy * t;
-        const dx = p.x - px;
-        const dy = p.y - py;
-        return dx * dx + dy * dy;
+            const vx = b.x - a.x;
+            const vy = b.y - a.y;
+            const len2 = vx * vx + vy * vy;
+            if (len2 === 0) {
+                const dx = p.x - a.x;
+                const dy = p.y - a.y;
+                return dx * dx + dy * dy;
+            }
+            let t = ((p.x - a.x) * vx + (p.y - a.y) * vy) / len2;
+            t = Math.max(0, Math.min(1, t));
+            const px = a.x + vx * t;
+            const py = a.y + vy * t;
+            const dx = p.x - px;
+            const dy = p.y - py;
+            return dx * dx + dy * dy;
         }
 
         function segmentIntersectsCapsule(p0, p1, a, b, r) {
-        const r2 = r * r;
-        if (distToSegmentSq(p0, a, b) <= r2 || distToSegmentSq(p1, a, b) <= r2) return true;
-        const mid = { x: (p0.x + p1.x) * 0.5, y: (p0.y + p1.y) * 0.5 };
-        return distToSegmentSq(mid, a, b) <= r2;
+            const r2 = r * r;
+            if (distToSegmentSq(p0, a, b) <= r2 || distToSegmentSq(p1, a, b) <= r2) return true;
+            const mid = { x: (p0.x + p1.x) * 0.5, y: (p0.y + p1.y) * 0.5 };
+            return distToSegmentSq(mid, a, b) <= r2;
         }
 
         function shapeToSampledPoints(s) {
-        if (s.type === 'ellipse') {
-        const steps = 48;
-        const rot = s.rotation || 0;
-        const cos = Math.cos(rot);
-        const sin = Math.sin(rot);
-        const pts = [];
-        for (let i = 0; i <= steps; i++) {
-        const ang = (i / steps) * Math.PI * 2;
-        const lx = Math.cos(ang) * s.rx;
-        const ly = Math.sin(ang) * s.ry;
-        pts.push({
-        x: s.cx + lx * cos - ly * sin,
-        y: s.cy + lx * sin + ly * cos
-        });
-        }
-        return pts;
-        }
-        if (s.type === 'rect') {
-        const cx = s.x + s.w * 0.5;
-        const cy = s.y + s.h * 0.5;
-        const rot = s.rotation || 0;
-        const cos = Math.cos(rot);
-        const sin = Math.sin(rot);
-        const corners = [
-        { x: -s.w * 0.5, y: -s.h * 0.5 },
-        { x: s.w * 0.5, y: -s.h * 0.5 },
-        { x: s.w * 0.5, y: s.h * 0.5 },
-        { x: -s.w * 0.5, y: s.h * 0.5 },
-        { x: -s.w * 0.5, y: -s.h * 0.5 }
-        ];
-        const pts = [];
-        for (let i = 0; i < corners.length - 1; i++) {
-        const a = corners[i];
-        const b = corners[i + 1];
-        const segSteps = 12;
-        for (let k = 0; k < segSteps; k++) {
-        const t = k / segSteps;
-        const lx = a.x + (b.x - a.x) * t;
-        const ly = a.y + (b.y - a.y) * t;
-        pts.push({
-        x: cx + lx * cos - ly * sin,
-        y: cy + lx * sin + ly * cos
-        });
-        }
-        }
-        if (pts.length > 0) pts.push({ ...pts[0] });
-        return pts;
-        }
-        return null;
+            if (s.type === 'ellipse') {
+                const steps = 48;
+                const rot = s.rotation || 0;
+                const cos = Math.cos(rot);
+                const sin = Math.sin(rot);
+                const pts = [];
+                for (let i = 0; i <= steps; i++) {
+                    const ang = (i / steps) * Math.PI * 2;
+                    const lx = Math.cos(ang) * s.rx;
+                    const ly = Math.sin(ang) * s.ry;
+                    pts.push({
+                        x: s.cx + lx * cos - ly * sin,
+                        y: s.cy + lx * sin + ly * cos
+                    });
+                }
+                return pts;
+            }
+            if (s.type === 'rect') {
+                const cx = s.x + s.w * 0.5;
+                const cy = s.y + s.h * 0.5;
+                const rot = s.rotation || 0;
+                const cos = Math.cos(rot);
+                const sin = Math.sin(rot);
+                const corners = [
+                    { x: -s.w * 0.5, y: -s.h * 0.5 },
+                    { x: s.w * 0.5, y: -s.h * 0.5 },
+                    { x: s.w * 0.5, y: s.h * 0.5 },
+                    { x: -s.w * 0.5, y: s.h * 0.5 },
+                    { x: -s.w * 0.5, y: -s.h * 0.5 }
+                ];
+                const pts = [];
+                for (let i = 0; i < corners.length - 1; i++) {
+                    const a = corners[i];
+                    const b = corners[i + 1];
+                    const segSteps = 12;
+                    for (let k = 0; k < segSteps; k++) {
+                        const t = k / segSteps;
+                        const lx = a.x + (b.x - a.x) * t;
+                        const ly = a.y + (b.y - a.y) * t;
+                        pts.push({
+                            x: cx + lx * cos - ly * sin,
+                            y: cy + lx * sin + ly * cos
+                        });
+                    }
+                }
+                if (pts.length > 0) pts.push({ ...pts[0] });
+                return pts;
+            }
+            return null;
         }
 
         function pointInsideCapsuleSq(p, a, b, r2) {
-        return distToSegmentSq(p, a, b) <= r2;
+            return distToSegmentSq(p, a, b) <= r2;
         }
 
         function findBoundaryPoint(outsidePt, insidePt, a, b, r2) {
-        let lo = 0;
-        let hi = 1;
-        for (let i = 0; i < 8; i++) {
-        const mid = (lo + hi) * 0.5;
-        const x = outsidePt.x + (insidePt.x - outsidePt.x) * mid;
-        const y = outsidePt.y + (insidePt.y - outsidePt.y) * mid;
-        if (pointInsideCapsuleSq({ x, y }, a, b, r2)) {
-        hi = mid;
-        } else {
-        lo = mid;
-        }
-        }
-        return {
-        x: outsidePt.x + (insidePt.x - outsidePt.x) * lo,
-        y: outsidePt.y + (insidePt.y - outsidePt.y) * lo
-        };
+            let lo = 0;
+            let hi = 1;
+            for (let i = 0; i < 8; i++) {
+                const mid = (lo + hi) * 0.5;
+                const x = outsidePt.x + (insidePt.x - outsidePt.x) * mid;
+                const y = outsidePt.y + (insidePt.y - outsidePt.y) * mid;
+                if (pointInsideCapsuleSq({ x, y }, a, b, r2)) {
+                    hi = mid;
+                } else {
+                    lo = mid;
+                }
+            }
+            return {
+                x: outsidePt.x + (insidePt.x - outsidePt.x) * lo,
+                y: outsidePt.y + (insidePt.y - outsidePt.y) * lo
+            };
         }
 
         function eraseStrokeAlongSegment(stroke, a, b, radius) {
-        const basePts = (stroke.type === 'ellipse' || stroke.type === 'rect')
-        ? shapeToSampledPoints(stroke)
-        : (stroke.pts || []);
+            const basePts = (stroke.type === 'ellipse' || stroke.type === 'rect')
+                ? shapeToSampledPoints(stroke)
+                : (stroke.pts || []);
 
-        if (!basePts || basePts.length < 2) return [];
+            if (!basePts || basePts.length < 2) return [];
 
-        const r2 = radius * radius;
-        const inside = basePts.map(p => pointInsideCapsuleSq(p, a, b, r2));
+            const r2 = radius * radius;
+            const inside = basePts.map(p => pointInsideCapsuleSq(p, a, b, r2));
 
-        let anyHit = inside.some(Boolean);
-        if (!anyHit) {
-        for (let i = 0; i < basePts.length - 1; i++) {
-        if (segmentIntersectsCapsule(basePts[i], basePts[i + 1], a, b, radius)) {
-        anyHit = true;
-        break;
-        }
-        }
-        }
-        if (!anyHit) return [stroke];
+            let anyHit = inside.some(Boolean);
+            if (!anyHit) {
+                for (let i = 0; i < basePts.length - 1; i++) {
+                    if (segmentIntersectsCapsule(basePts[i], basePts[i + 1], a, b, radius)) {
+                        anyHit = true;
+                        break;
+                    }
+                }
+            }
+            if (!anyHit) return [stroke];
 
-        const outPaths = [];
-        let current = [];
+            const outPaths = [];
+            let current = [];
 
-        const pushUnique = (pt) => {
-        const prev = current[current.length - 1];
-        if (!prev || Math.hypot(pt.x - prev.x, pt.y - prev.y) > 0.5) {
-        current.push(pt);
-        }
-        };
+            const pushUnique = (pt) => {
+                const prev = current[current.length - 1];
+                if (!prev || Math.hypot(pt.x - prev.x, pt.y - prev.y) > 0.5) {
+                    current.push(pt);
+                }
+            };
 
-        for (let i = 0; i < basePts.length; i++) {
-        const p = basePts[i];
-        if (!inside[i]) {
-        pushUnique(p);
-        if (i < basePts.length - 1 && inside[i + 1]) {
-        const cutEnd = findBoundaryPoint(p, basePts[i + 1], a, b, r2);
-        pushUnique(cutEnd);
-        if (current.length >= 2) outPaths.push(current);
-        current = [];
-        }
-        } else {
-        if (current.length >= 2) {
-        outPaths.push(current);
-        }
-        current = [];
-        if (i < basePts.length - 1 && !inside[i + 1]) {
-        const cutStart = findBoundaryPoint(basePts[i + 1], p, a, b, r2);
-        pushUnique(cutStart);
-        }
-        }
-        }
+            for (let i = 0; i < basePts.length; i++) {
+                const p = basePts[i];
+                if (!inside[i]) {
+                    pushUnique(p);
+                    if (i < basePts.length - 1 && inside[i + 1]) {
+                        const cutEnd = findBoundaryPoint(p, basePts[i + 1], a, b, r2);
+                        pushUnique(cutEnd);
+                        if (current.length >= 2) outPaths.push(current);
+                        current = [];
+                    }
+                } else {
+                    if (current.length >= 2) {
+                        outPaths.push(current);
+                    }
+                    current = [];
+                    if (i < basePts.length - 1 && !inside[i + 1]) {
+                        const cutStart = findBoundaryPoint(basePts[i + 1], p, a, b, r2);
+                        pushUnique(cutStart);
+                    }
+                }
+            }
 
-        if (current.length >= 2) outPaths.push(current);
+            if (current.length >= 2) outPaths.push(current);
 
-        return outPaths.map(pts => ({
-        layer: stroke.layer,
-        type: 'raw',
-        color: stroke.color,
-        width: stroke.width,
-        pts,
-        fromErase: true
-        }));
+            return outPaths.map(pts => ({
+                layer: stroke.layer,
+                type: 'raw',
+                color: stroke.color,
+                width: stroke.width,
+                pts,
+                fromErase: true
+            }));
         }
 
         function applyEraserSegment(layer, fromPos, toPos) {
-        const a = fromPos || toPos;
-        const b = toPos;
-        const radius = getEraserRadius();
-        const next = [];
+            const a = fromPos || toPos;
+            const b = toPos;
+            const radius = getEraserRadius();
+            const next = [];
 
-        for (const s of strokes) {
-        if (s.layer !== layer) {
-        next.push(s);
-        continue;
-        }
-        next.push(...eraseStrokeAlongSegment(s, a, b, radius));
-        }
-        strokes = next;
+            for (const s of strokes) {
+                if (s.layer !== layer) {
+                    next.push(s);
+                    continue;
+                }
+                next.push(...eraseStrokeAlongSegment(s, a, b, radius));
+            }
+            strokes = next;
         }
 
         function cloneStrokes(list) {
-        return list.map(s => ({
-        ...s,
-        pts: Array.isArray(s.pts) ? s.pts.map(p => ({ x: p.x, y: p.y })) : []
-        }));
+            return list.map(s => ({
+                ...s,
+                pts: Array.isArray(s.pts) ? s.pts.map(p => ({ x: p.x, y: p.y })) : []
+            }));
         }
 
         function saveState() {
-        if (history.length > 30) history.shift();
-        history.push(cloneStrokes(strokes));
+            if (history.length > 30) history.shift();
+            history.push(cloneStrokes(strokes));
         }
 
         function undo() {
-        if (history.length > 0) {
-        strokes = cloneStrokes(history.pop());
-        selectedIndices = [];
-        renderAll();
-        persistAutosave();
-        }
+            if (history.length > 0) {
+                strokes = cloneStrokes(history.pop());
+                selectedIndices = [];
+                renderAll();
+                persistAutosave();
+            }
         }
 
         function clearCurrentLayer() {
-        const hasTarget = strokes.some(s => s.layer === currentLayer);
-        if (!hasTarget) {
-        showToast(currentLayer === 'character' ? '지울 캐릭터 그림이 없어요' : '지울 배경 그림이 없어요');
-        return;
-        }
-        saveState();
-        strokes = strokes.filter(s => s.layer !== currentLayer);
-        selectedIndices = [];
-        renderAll();
-        persistAutosave();
-        showToast(currentLayer === 'character' ? '캐릭터 레이어를 비웠어요' : '배경 레이어를 비웠어요');
+            const hasTarget = strokes.some(s => s.layer === currentLayer);
+            if (!hasTarget) {
+                showToast(currentLayer === 'character' ? '지울 캐릭터 그림이 없어요' : '지울 배경 그림이 없어요');
+                return;
+            }
+            saveState();
+            strokes = strokes.filter(s => s.layer !== currentLayer);
+            selectedIndices = [];
+            renderAll();
+            persistAutosave();
+            showToast(currentLayer === 'character' ? '캐릭터 레이어를 비웠어요' : '배경 레이어를 비웠어요');
         }
 
         function setLayer(layer) {
-        currentLayer = layer;
-        const isChar = layer === 'character';
-        document.getElementById('layerCharBtn').className = 'layer-btn' + (isChar ? ' active-char' : '');
-        document.getElementById('layerBgBtn').className = 'layer-btn' + (!isChar ? ' active-bg' : '');
+            currentLayer = layer;
+            const isChar = layer === 'character';
+            document.getElementById('layerCharBtn').className = 'layer-btn' + (isChar ? ' active-char' : '');
+            document.getElementById('layerBgBtn').className = 'layer-btn' + (!isChar ? ' active-bg' : '');
 
-        layerIndicator.textContent = isChar ? '🧸 캐릭터 그리는 중' : '🏞️ 배경 그리는 중';
-        layerIndicator.style.color = isChar ? '#e8a856' : '#34d399';
-        layerIndicator.style.borderColor = isChar ? 'rgba(232, 168, 86, 0.42)' : 'rgba(52, 211, 153, 0.42)';
+            layerIndicator.textContent = isChar ? '🧸 캐릭터 그리는 중' : '🏞️ 배경 그리는 중';
+            layerIndicator.style.color = isChar ? '#e8a856' : '#34d399';
+            layerIndicator.style.borderColor = isChar ? 'rgba(232, 168, 86, 0.42)' : 'rgba(52, 211, 153, 0.42)';
 
-        if (currentTool === 'transform') {
-        selectedIndices = strokes
-        .map((s, idx) => (s.layer === currentLayer ? idx : -1))
-        .filter(idx => idx >= 0);
-        } else {
-        selectedIndices = [];
-        }
-        renderAll();
+            if (currentTool === 'transform') {
+                selectedIndices = strokes
+                    .map((s, idx) => (s.layer === currentLayer ? idx : -1))
+                    .filter(idx => idx >= 0);
+            } else {
+                selectedIndices = [];
+            }
+            renderAll();
         }
 
         function resizeCanvases() {
-        const rect = canvasWrapper.getBoundingClientRect();
-        const newW = Math.max(240, Math.floor(rect.width));
-        const newH = Math.max(200, Math.floor(rect.height));
-        const scaleX = newW / canvasW;
-        const scaleY = newH / canvasH;
+            const rect = canvasWrapper.getBoundingClientRect();
+            const newW = Math.max(240, Math.floor(rect.width));
+            const newH = Math.max(200, Math.floor(rect.height));
+            const scaleX = newW / canvasW;
+            const scaleY = newH / canvasH;
 
-        if (strokes.length > 0 && (Math.abs(scaleX - 1) > 0.001 || Math.abs(scaleY - 1) > 0.001)) {
-        strokes.forEach(s => {
-        if (Array.isArray(s.pts)) {
-        s.pts = s.pts.map(p => ({ x: p.x * scaleX, y: p.y * scaleY }));
-        }
-        if (typeof s.cx === 'number') s.cx *= scaleX;
-        if (typeof s.cy === 'number') s.cy *= scaleY;
-        if (typeof s.rx === 'number') s.rx *= scaleX;
-        if (typeof s.ry === 'number') s.ry *= scaleY;
-        if (typeof s.x === 'number') s.x *= scaleX;
-        if (typeof s.y === 'number') s.y *= scaleY;
-        if (typeof s.w === 'number') s.w *= scaleX;
-        if (typeof s.h === 'number') s.h *= scaleY;
-        });
-        }
+            if (strokes.length > 0 && (Math.abs(scaleX - 1) > 0.001 || Math.abs(scaleY - 1) > 0.001)) {
+                strokes.forEach(s => {
+                    if (Array.isArray(s.pts)) {
+                        s.pts = s.pts.map(p => ({ x: p.x * scaleX, y: p.y * scaleY }));
+                    }
+                    if (typeof s.cx === 'number') s.cx *= scaleX;
+                    if (typeof s.cy === 'number') s.cy *= scaleY;
+                    if (typeof s.rx === 'number') s.rx *= scaleX;
+                    if (typeof s.ry === 'number') s.ry *= scaleY;
+                    if (typeof s.x === 'number') s.x *= scaleX;
+                    if (typeof s.y === 'number') s.y *= scaleY;
+                    if (typeof s.w === 'number') s.w *= scaleX;
+                    if (typeof s.h === 'number') s.h *= scaleY;
+                });
+            }
 
-        canvasW = newW;
-        canvasH = newH;
-        [drawCanvas, guideCanvas, overlayCanvas].forEach(c => {
-        c.width = canvasW;
-        c.height = canvasH;
-        });
+            canvasW = newW;
+            canvasH = newH;
+            [drawCanvas, guideCanvas, overlayCanvas].forEach(c => {
+                c.width = canvasW;
+                c.height = canvasH;
+            });
 
-        if (currentGuideImageDataUrl) {
-        drawGuideImageOnCanvas(currentGuideImageDataUrl);
-        } else if (currentGuideSvg) {
-        drawGuideOnCanvas(currentGuideSvg);
-        }
-        renderAll();
+            if (currentGuideImageDataUrl) {
+                drawGuideImageOnCanvas(currentGuideImageDataUrl);
+            } else if (currentGuideSvg) {
+                drawGuideOnCanvas(currentGuideSvg);
+            }
+            renderAll();
         }
 
         window.addEventListener('resize', resizeCanvases);
         window.addEventListener('orientationchange', () => setTimeout(resizeCanvases, 150));
 
         const koToEnDict = {
-        '강아지': 'dog', '개': 'dog', '고양이': 'cat', '토끼': 'rabbit', '곰': 'bear',
-        '여우': 'fox', '공룡': 'dinosaur', '새': 'bird', '물고기': 'fish', '나비': 'butterfly',
-        '로켓': 'rocket', '우주선': 'rocket', '행성': 'planet', '별': 'star', '달': 'moon',
-        '해': 'sun', '구름': 'cloud', '무지개': 'rainbow', '번개': 'bolt', '나무': 'tree',
-        '꽃': 'flower', '사과': 'apple', '바나나': 'banana', '하트': 'heart', '왕관': 'crown',
-        '집': 'house', '성': 'castle', '자동차': 'car', '비행기': 'plane', '기차': 'train',
-        '배': 'ship', '로봇': 'robot', '유령': 'ghost', '마법사': 'wizard', '칼': 'sword',
-        '방패': 'shield', '열쇠': 'key', '선물': 'gift', '케이크': 'cake', '피자': 'pizza',
-        '햄버거': 'burger', '아이스크림': 'ice cream', '공': 'ball', '축구공': 'soccer ball',
-        '책': 'book', '연필': 'pencil', '안경': 'glasses', '모자': 'hat', '신발': 'shoe',
-        '웃음': 'smile', '눈': 'eye'
+            '강아지': 'dog', '개': 'dog', '고양이': 'cat', '토끼': 'rabbit', '곰': 'bear',
+            '여우': 'fox', '공룡': 'dinosaur', '새': 'bird', '물고기': 'fish', '나비': 'butterfly',
+            '로켓': 'rocket', '우주선': 'rocket', '행성': 'planet', '별': 'star', '달': 'moon',
+            '해': 'sun', '구름': 'cloud', '무지개': 'rainbow', '번개': 'bolt', '나무': 'tree',
+            '꽃': 'flower', '사과': 'apple', '바나나': 'banana', '하트': 'heart', '왕관': 'crown',
+            '집': 'house', '성': 'castle', '자동차': 'car', '비행기': 'plane', '기차': 'train',
+            '배': 'ship', '로봇': 'robot', '유령': 'ghost', '마법사': 'wizard', '칼': 'sword',
+            '방패': 'shield', '열쇠': 'key', '선물': 'gift', '케이크': 'cake', '피자': 'pizza',
+            '햄버거': 'burger', '아이스크림': 'ice cream', '공': 'ball', '축구공': 'soccer ball',
+            '책': 'book', '연필': 'pencil', '안경': 'glasses', '모자': 'hat', '신발': 'shoe',
+            '웃음': 'smile', '눈': 'eye'
         };
 
         const presetWords = ['강아지', '로켓', '왕관', '공룡', '나무', '집', '구름', '성'];
         const tagContainer = document.getElementById('presetTags');
         presetWords.forEach(word => {
-        const btn = document.createElement('button');
-        btn.className = 'tag-chip';
-        btn.textContent = word;
-        btn.onclick = () => {
-        document.getElementById('searchInput').value = word;
-        searchGuides();
-        };
-        tagContainer.appendChild(btn);
+            const btn = document.createElement('button');
+            btn.className = 'tag-chip';
+            btn.textContent = word;
+            btn.onclick = () => {
+                document.getElementById('searchInput').value = word;
+                searchGuides();
+            };
+            tagContainer.appendChild(btn);
         });
 
         async function translateToEnglish(rawQuery) {
-        const trimmed = rawQuery.trim();
-        if (!trimmed) return '';
-        if (/^[a-zA-Z0-9\s-]+$/.test(trimmed)) return trimmed.toLowerCase();
-        if (koToEnDict[trimmed]) return koToEnDict[trimmed];
+            const trimmed = rawQuery.trim();
+            if (!trimmed) return '';
+            if (/^[a-zA-Z0-9\s-]+$/.test(trimmed)) return trimmed.toLowerCase();
+            if (koToEnDict[trimmed]) return koToEnDict[trimmed];
 
-        for (const [ko, en] of Object.entries(koToEnDict)) {
-        if (trimmed.includes(ko)) return en;
-        }
+            for (const [ko, en] of Object.entries(koToEnDict)) {
+                if (trimmed.includes(ko)) return en;
+            }
 
-        try {
-        const res = await fetch(
-        `https://api.mymemory.translated.net/get?q=${encodeURIComponent(trimmed)}&langpair=ko|en`
-        );
-        if (!res.ok) return trimmed;
-        const data = await res.json();
-        const translated = (data?.responseData?.translatedText || '').trim();
-        if (translated && !translated.includes('MYMEMORY WARNING')) {
-        return translated.replace(/[^\w\s-]/g, '').trim().toLowerCase();
-        }
-        } catch (_) {}
-        return trimmed;
+            try {
+                const res = await fetch(
+                    `https://api.mymemory.translated.net/get?q=${encodeURIComponent(trimmed)}&langpair=ko|en`
+                );
+                if (!res.ok) return trimmed;
+                const data = await res.json();
+                const translated = (data?.responseData?.translatedText || '').trim();
+                if (translated && !translated.includes('MYMEMORY WARNING')) {
+                    return translated.replace(/[^\w\s-]/g, '').trim().toLowerCase();
+                }
+            } catch (_) {}
+            return trimmed;
         }
 
         async function searchGuides() {
-        const inputEl = document.getElementById('searchInput');
-        const query = inputEl.value.trim();
-        if (!query) {
-        searchMsg.textContent = '검색할 단어를 입력해 주세요.';
-        return;
-        }
+            const inputEl = document.getElementById('searchInput');
+            const query = inputEl.value.trim();
+            if (!query) {
+                searchMsg.textContent = '검색할 단어를 입력해 주세요.';
+                return;
+            }
 
-        candidateGrid.innerHTML = '';
-        searchMsg.textContent = `"${query}" 밑그림 찾는 중...`;
+            candidateGrid.innerHTML = '';
+            searchMsg.textContent = `"${query}" 밑그림 찾는 중...`;
 
-        const enQuery = await translateToEnglish(query);
-        const prefixes = ['lucide', 'tabler', 'mdi', 'game-icons'];
+            const enQuery = await translateToEnglish(query);
+            const prefixes = ['lucide', 'tabler', 'mdi', 'game-icons'];
 
-        try {
-        const searchUrl = `https://api.iconify.design/search?query=${encodeURIComponent(enQuery)}&limit=16`;
-        const res = await fetch(searchUrl);
-        if (!res.ok) throw new Error('검색 실패');
-        const data = await res.json();
-        const icons = Array.isArray(data.icons) ? data.icons : [];
+            try {
+                const searchUrl = `https://api.iconify.design/search?query=${encodeURIComponent(enQuery)}&limit=16`;
+                const res = await fetch(searchUrl);
+                if (!res.ok) throw new Error('검색 실패');
+                const data = await res.json();
+                const icons = Array.isArray(data.icons) ? data.icons : [];
 
-        const prioritized = [
-        ...icons.filter(name => prefixes.some(p => name.startsWith(p + ':'))),
-        ...icons.filter(name => !prefixes.some(p => name.startsWith(p + ':')))
-        ].slice(0, 8);
+                const prioritized = [
+                    ...icons.filter(name => prefixes.some(p => name.startsWith(p + ':'))),
+                    ...icons.filter(name => !prefixes.some(p => name.startsWith(p + ':')))
+                ].slice(0, 8);
 
-        if (prioritized.length === 0) {
-        searchMsg.innerHTML = `"${query}"(${enQuery}) 결과가 없어요. <b>강아지, 로켓, 나무, 집</b> 같은 단어로 다시 시도해 보세요!`;
-        return;
-        }
+                if (prioritized.length === 0) {
+                    searchMsg.innerHTML = `"${query}"(${enQuery}) 결과가 없어요. <b>강아지, 로켓, 나무, 집</b> 같은 단어로 다시 시도해 보세요!`;
+                    return;
+                }
 
-        searchMsg.textContent = `"${query}" (${enQuery}) 후보 ${prioritized.length}개 — 하나를 눌러 밑그림으로 올리세요.`;
+                searchMsg.textContent = `"${query}" (${enQuery}) 후보 ${prioritized.length}개 — 하나를 눌러 밑그림으로 올리세요.`;
 
-        prioritized.forEach((iconId, idx) => {
-        const [prefix, name] = iconId.split(':');
-        const svgUrl = `https://api.iconify.design/${prefix}/${name}.svg?height=128`;
+                prioritized.forEach((iconId, idx) => {
+                    const [prefix, name] = iconId.split(':');
+                    const svgUrl = `https://api.iconify.design/${prefix}/${name}.svg?height=128`;
 
-        const card = document.createElement('div');
-        card.className = 'candidate-card';
-        card.title = iconId;
+                    const card = document.createElement('div');
+                    card.className = 'candidate-card';
+                    card.title = iconId;
 
-        fetch(svgUrl)
-        .then(r => (r.ok ? r.text() : ''))
-        .then(svgText => {
-        if (!svgText) return;
-        card.innerHTML = svgText;
-        card.onclick = () => {
-        document.querySelectorAll('.candidate-card').forEach(el => el.classList.remove('selected'));
-        card.classList.add('selected');
-        applyGuideSvg(svgText, iconId);
-        };
-        if (idx === 0) {
-        card.classList.add('selected');
-        applyGuideSvg(svgText, iconId);
-        }
-        })
-        .catch(() => {});
+                    fetch(svgUrl)
+                        .then(r => (r.ok ? r.text() : ''))
+                        .then(svgText => {
+                            if (!svgText) return;
+                            card.innerHTML = svgText;
+                            card.onclick = () => {
+                                document.querySelectorAll('.candidate-card').forEach(el => el.classList.remove('selected'));
+                                card.classList.add('selected');
+                                applyGuideSvg(svgText, iconId);
+                            };
+                            if (idx === 0) {
+                                card.classList.add('selected');
+                                applyGuideSvg(svgText, iconId);
+                            }
+                        })
+                        .catch(() => {});
 
-        candidateGrid.appendChild(card);
-        });
-        } catch (_) {
-        searchMsg.innerHTML = '네트워크 문제로 밑그림을 불러오지 못했어요. 추천 태그를 눌러 다시 시도해 보세요.';
-        }
+                    candidateGrid.appendChild(card);
+                });
+            } catch (_) {
+                searchMsg.innerHTML = '네트워크 문제로 밑그림을 불러오지 못했어요. 추천 태그를 눌러 다시 시도해 보세요.';
+            }
         }
 
         function drawGuideOnCanvas(svgText) {
-        const normalizedSvg = svgText.replace(/currentColor/g, '#555555');
-        const blob = new Blob([normalizedSvg], { type: 'image/svg+xml;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const img = new Image();
+            const normalizedSvg = svgText.replace(/currentColor/g, '#555555');
+            const blob = new Blob([normalizedSvg], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const img = new Image();
 
-        img.onload = () => {
-        gCtx.clearRect(0, 0, canvasW, canvasH);
-        const maxSize = Math.min(canvasW, canvasH) * 0.65;
-        const ratio = img.width && img.height ? Math.min(maxSize / img.width, maxSize / img.height) : 1;
-        const drawW = (img.width || maxSize) * ratio;
-        const drawH = (img.height || maxSize) * ratio;
-        const dx = (canvasW - drawW) / 2;
-        const dy = (canvasH - drawH) / 2;
-        gCtx.drawImage(img, dx, dy, drawW, drawH);
-        URL.revokeObjectURL(url);
-        };
-        img.src = url;
+            img.onload = () => {
+                gCtx.clearRect(0, 0, canvasW, canvasH);
+                const maxSize = Math.min(canvasW, canvasH) * 0.65;
+                const ratio = img.width && img.height ? Math.min(maxSize / img.width, maxSize / img.height) : 1;
+                const drawW = (img.width || maxSize) * ratio;
+                const drawH = (img.height || maxSize) * ratio;
+                const dx = (canvasW - drawW) / 2;
+                const dy = (canvasH - drawH) / 2;
+                gCtx.drawImage(img, dx, dy, drawW, drawH);
+                URL.revokeObjectURL(url);
+            };
+            img.src = url;
         }
 
         function applyGuideSvg(svgText, label) {
-        currentGuideImageDataUrl = null;
-        currentGuideSvg = svgText;
-        drawGuideOnCanvas(svgText);
-        persistAutosave();
-        showToast(`밑그림 적용: ${label}`);
+            currentGuideImageDataUrl = null;
+            currentGuideSvg = svgText;
+            drawGuideOnCanvas(svgText);
+            persistAutosave();
+            showToast(`밑그림 적용: ${label}`);
         }
 
         function drawGuideImageOnCanvas(dataUrl) {
-        const img = new Image();
-        img.onload = () => {
-        gCtx.clearRect(0, 0, canvasW, canvasH);
-        const maxW = canvasW * 0.88;
-        const maxH = canvasH * 0.88;
-        const ratio = img.width && img.height ? Math.min(maxW / img.width, maxH / img.height) : 1;
-        const drawW = (img.width || maxW) * ratio;
-        const drawH = (img.height || maxH) * ratio;
-        const dx = (canvasW - drawW) / 2;
-        const dy = (canvasH - drawH) / 2;
-        gCtx.drawImage(img, dx, dy, drawW, drawH);
-        };
-        img.src = dataUrl;
+            const img = new Image();
+            img.onload = () => {
+                gCtx.clearRect(0, 0, canvasW, canvasH);
+                const maxW = canvasW * 0.88;
+                const maxH = canvasH * 0.88;
+                const ratio = img.width && img.height ? Math.min(maxW / img.width, maxH / img.height) : 1;
+                const drawW = (img.width || maxW) * ratio;
+                const drawH = (img.height || maxH) * ratio;
+                const dx = (canvasW - drawW) / 2;
+                const dy = (canvasH - drawH) / 2;
+                gCtx.drawImage(img, dx, dy, drawW, drawH);
+            };
+            img.src = dataUrl;
         }
 
         function triggerGuideImageUpload() {
-        guideImageInput.value = '';
-        guideImageInput.click();
+            guideImageInput.value = '';
+            guideImageInput.click();
         }
 
         function handleGuideImageSelected(e) {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-        const dataUrl = String(reader.result || '');
-        if (!dataUrl.startsWith('data:image/')) {
-        showToast('이미지 파일만 불러올 수 있어요');
-        return;
-        }
-        currentGuideSvg = null;
-        currentGuideImageDataUrl = dataUrl;
-        document.querySelectorAll('.candidate-card').forEach(el => el.classList.remove('selected'));
-        drawGuideImageOnCanvas(dataUrl);
-        persistAutosave();
-        showToast(`사진 밑그림 적용: ${file.name}`);
-        };
-        reader.readAsDataURL(file);
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                const dataUrl = String(reader.result || '');
+                if (!dataUrl.startsWith('data:image/')) {
+                    showToast('이미지 파일만 불러올 수 있어요');
+                    return;
+                }
+                currentGuideSvg = null;
+                currentGuideImageDataUrl = dataUrl;
+                document.querySelectorAll('.candidate-card').forEach(el => el.classList.remove('selected'));
+                drawGuideImageOnCanvas(dataUrl);
+                persistAutosave();
+                showToast(`사진 밑그림 적용: ${file.name}`);
+            };
+            reader.readAsDataURL(file);
         }
 
         function clearGuide() {
-        currentGuideSvg = null;
-        currentGuideImageDataUrl = null;
-        gCtx.clearRect(0, 0, canvasW, canvasH);
-        document.querySelectorAll('.candidate-card').forEach(el => el.classList.remove('selected'));
-        persistAutosave();
-        showToast('밑그림을 지웠어요');
+            currentGuideSvg = null;
+            currentGuideImageDataUrl = null;
+            gCtx.clearRect(0, 0, canvasW, canvasH);
+            document.querySelectorAll('.candidate-card').forEach(el => el.classList.remove('selected'));
+            persistAutosave();
+            showToast('밑그림을 지웠어요');
         }
 
         const colors = ['#222222', '#ff3b30', '#ff9500', '#ffcc00', '#34c759', '#007aff', '#af52de', '#8e8e93'];
         const paletteEl = document.getElementById('palette');
         colors.forEach((c, idx) => {
-        const div = document.createElement('div');
-        div.className = 'color-swatch' + (idx === 0 ? ' active' : '');
-        div.dataset.color = c;
-        div.style.backgroundColor = c;
-        div.onclick = () => {
-        document.querySelectorAll('.color-swatch').forEach(el => el.classList.remove('active'));
-        div.classList.add('active');
-        currentColor = c;
-        setTool('pen');
-        };
-        paletteEl.appendChild(div);
+            const div = document.createElement('div');
+            div.className = 'color-swatch' + (idx === 0 ? ' active' : '');
+            div.dataset.color = c;
+            div.style.backgroundColor = c;
+            div.onclick = () => {
+                document.querySelectorAll('.color-swatch').forEach(el => el.classList.remove('active'));
+                div.classList.add('active');
+                currentColor = c;
+                setTool('pen');
+            };
+            paletteEl.appendChild(div);
         });
 
         function showToast(msg) {
-        statusBadge.textContent = msg;
-        statusBadge.style.opacity = '1';
-        clearTimeout(showToast._timer);
-        showToast._timer = setTimeout(() => { statusBadge.style.opacity = '0'; }, 1600);
+            statusBadge.textContent = msg;
+            statusBadge.style.opacity = '1';
+            clearTimeout(showToast._timer);
+            showToast._timer = setTimeout(() => { statusBadge.style.opacity = '0'; }, 1600);
         }
 
         function setTool(tool) {
-        currentTool = tool;
-        document.getElementById('penBtn').classList.toggle('active', tool === 'pen');
-        document.getElementById('transformBtn').classList.toggle('active', tool === 'transform');
-        document.getElementById('eraserBtn').classList.toggle('active', tool === 'eraser');
-        if (tool !== 'eraser') {
-        lastPointerPos = null;
-        isErasing = false;
-        }
-        if (tool !== 'transform') {
-        selectedIndices = [];
-        dragMode = null;
-        marqueeCurrPos = null;
-        } else {
-        selectedIndices = strokes
-        .map((s, idx) => (s.layer === currentLayer ? idx : -1))
-        .filter(idx => idx >= 0);
-        }
-        renderOverlay();
+            currentTool = tool;
+            document.getElementById('penBtn').classList.toggle('active', tool === 'pen');
+            document.getElementById('transformBtn').classList.toggle('active', tool === 'transform');
+            document.getElementById('eraserBtn').classList.toggle('active', tool === 'eraser');
+            if (tool !== 'eraser') {
+                lastPointerPos = null;
+                isErasing = false;
+            }
+            if (tool !== 'transform') {
+                selectedIndices = [];
+                dragMode = null;
+                marqueeCurrPos = null;
+            } else {
+                selectedIndices = strokes
+                    .map((s, idx) => (s.layer === currentLayer ? idx : -1))
+                    .filter(idx => idx >= 0);
+            }
+            renderOverlay();
         }
 
         function toggleAutoShape() {
-        autoShapeEnabled = !autoShapeEnabled;
-        const btn = document.getElementById('shapeToggleBtn');
-        btn.textContent = `✨ 도형 보정: ${autoShapeEnabled ? 'ON' : 'OFF'}`;
-        btn.classList.toggle('active', autoShapeEnabled);
-        persistAutosave();
+            autoShapeEnabled = !autoShapeEnabled;
+            const btn = document.getElementById('shapeToggleBtn');
+            btn.textContent = `✨ 도형 보정: ${autoShapeEnabled ? 'ON' : 'OFF'}`;
+            btn.classList.toggle('active', autoShapeEnabled);
+            persistAutosave();
         }
 
         function getPos(e) {
-        const rect = drawCanvas.getBoundingClientRect();
-        return {
-        x: (e.clientX - rect.left) * (canvasW / rect.width),
-        y: (e.clientY - rect.top) * (canvasH / rect.height)
-        };
+            const rect = drawCanvas.getBoundingClientRect();
+            return {
+                x: (e.clientX - rect.left) * (canvasW / rect.width),
+                y: (e.clientY - rect.top) * (canvasH / rect.height)
+            };
         }
 
         function traceSmoothPolyline(targetCtx, pts, closePath = false, isErasedPiece = false) {
-        if (!Array.isArray(pts) || pts.length === 0) return;
-        targetCtx.beginPath();
+            if (!Array.isArray(pts) || pts.length === 0) return;
+            targetCtx.beginPath();
 
-        if (pts.length === 1) {
-        targetCtx.arc(pts[0].x, pts[0].y, 0.5, 0, Math.PI * 2);
-        targetCtx.stroke();
-        return;
-        }
+            if (pts.length === 1) {
+                targetCtx.arc(pts[0].x, pts[0].y, 0.5, 0, Math.PI * 2);
+                targetCtx.stroke();
+                return;
+            }
 
-        if (isErasedPiece || pts.length <= 3) {
-        targetCtx.moveTo(pts[0].x, pts[0].y);
-        for (let i = 1; i < pts.length; i++) {
-        targetCtx.lineTo(pts[i].x, pts[i].y);
-        }
-        if (closePath) targetCtx.closePath();
-        targetCtx.stroke();
-        return;
-        }
+            if (isErasedPiece || pts.length <= 3) {
+                targetCtx.moveTo(pts[0].x, pts[0].y);
+                for (let i = 1; i < pts.length; i++) {
+                    targetCtx.lineTo(pts[i].x, pts[i].y);
+                }
+                if (closePath) targetCtx.closePath();
+                targetCtx.stroke();
+                return;
+            }
 
-        targetCtx.moveTo(pts[0].x, pts[0].y);
-        for (let i = 1; i < pts.length - 1; i++) {
-        const midX = (pts[i].x + pts[i + 1].x) * 0.5;
-        const midY = (pts[i].y + pts[i + 1].y) * 0.5;
-        targetCtx.quadraticCurveTo(pts[i].x, pts[i].y, midX, midY);
-        }
-        const last = pts[pts.length - 1];
-        targetCtx.lineTo(last.x, last.y);
-        if (closePath) targetCtx.closePath();
-        targetCtx.stroke();
+            targetCtx.moveTo(pts[0].x, pts[0].y);
+            for (let i = 1; i < pts.length - 1; i++) {
+                const midX = (pts[i].x + pts[i + 1].x) * 0.5;
+                const midY = (pts[i].y + pts[i + 1].y) * 0.5;
+                targetCtx.quadraticCurveTo(pts[i].x, pts[i].y, midX, midY);
+            }
+            const last = pts[pts.length - 1];
+            targetCtx.lineTo(last.x, last.y);
+            if (closePath) targetCtx.closePath();
+            targetCtx.stroke();
         }
 
         function resamplePolyline(pts, spacing = 7) {
-        if (!Array.isArray(pts) || pts.length < 2) return pts ? [...pts] : [];
-        const out = [{ ...pts[0] }];
-        let acc = 0;
-        for (let i = 1; i < pts.length; i++) {
-        let prev = pts[i - 1];
-        const curr = pts[i];
-        let segLen = Math.hypot(curr.x - prev.x, curr.y - prev.y);
-        if (segLen < 1e-6) continue;
-        while (acc + segLen >= spacing) {
-        const t = (spacing - acc) / segLen;
-        const nx = prev.x + (curr.x - prev.x) * t;
-        const ny = prev.y + (curr.y - prev.y) * t;
-        out.push({ x: nx, y: ny });
-        prev = { x: nx, y: ny };
-        segLen = Math.hypot(curr.x - prev.x, curr.y - prev.y);
-        acc = 0;
-        }
-        acc += segLen;
-        }
-        const last = pts[pts.length - 1];
-        if (Math.hypot(out[out.length - 1].x - last.x, out[out.length - 1].y - last.y) > 1) {
-        out.push({ ...last });
-        }
-        return out;
+            if (!Array.isArray(pts) || pts.length < 2) return pts ? [...pts] : [];
+            const out = [{ ...pts[0] }];
+            let acc = 0;
+            for (let i = 1; i < pts.length; i++) {
+                let prev = pts[i - 1];
+                const curr = pts[i];
+                let segLen = Math.hypot(curr.x - prev.x, curr.y - prev.y);
+                if (segLen < 1e-6) continue;
+                while (acc + segLen >= spacing) {
+                    const t = (spacing - acc) / segLen;
+                    const nx = prev.x + (curr.x - prev.x) * t;
+                    const ny = prev.y + (curr.y - prev.y) * t;
+                    out.push({ x: nx, y: ny });
+                    prev = { x: nx, y: ny };
+                    segLen = Math.hypot(curr.x - prev.x, curr.y - prev.y);
+                    acc = 0;
+                }
+                acc += segLen;
+            }
+            const last = pts[pts.length - 1];
+            if (Math.hypot(out[out.length - 1].x - last.x, out[out.length - 1].y - last.y) > 1) {
+                out.push({ ...last });
+            }
+            return out;
         }
 
         function perpDistSq(p, a, b) {
-        const vx = b.x - a.x, vy = b.y - a.y;
-        const len2 = vx * vx + vy * vy;
-        if (len2 < 1e-9) return (p.x - a.x) ** 2 + (p.y - a.y) ** 2;
-        const t = Math.max(0, Math.min(1, ((p.x - a.x) * vx + (p.y - a.y) * vy) / len2));
-        const px = a.x + vx * t, py = a.y + vy * t;
-        return (p.x - px) ** 2 + (p.y - py) ** 2;
+            const vx = b.x - a.x, vy = b.y - a.y;
+            const len2 = vx * vx + vy * vy;
+            if (len2 < 1e-9) return (p.x - a.x) ** 2 + (p.y - a.y) ** 2;
+            const t = Math.max(0, Math.min(1, ((p.x - a.x) * vx + (p.y - a.y) * vy) / len2));
+            const px = a.x + vx * t, py = a.y + vy * t;
+            return (p.x - px) ** 2 + (p.y - py) ** 2;
         }
 
         function rdpSimplify(pts, eps) {
-        if (pts.length <= 2) return pts;
-        const epsSq = eps * eps;
-        let maxDistSq = -1, idx = -1;
-        const a = pts[0], b = pts[pts.length - 1];
-        for (let i = 1; i < pts.length - 1; i++) {
-        const d2 = perpDistSq(pts[i], a, b);
-        if (d2 > maxDistSq) { maxDistSq = d2; idx = i; }
-        }
-        if (maxDistSq > epsSq) {
-        const left = rdpSimplify(pts.slice(0, idx + 1), eps);
-        const right = rdpSimplify(pts.slice(idx), eps);
-        return [...left.slice(0, -1), ...right];
-        }
-        return [a, b];
+            if (pts.length <= 2) return pts;
+            const epsSq = eps * eps;
+            let maxDistSq = -1, idx = -1;
+            const a = pts[0], b = pts[pts.length - 1];
+            for (let i = 1; i < pts.length - 1; i++) {
+                const d2 = perpDistSq(pts[i], a, b);
+                if (d2 > maxDistSq) { maxDistSq = d2; idx = i; }
+            }
+            if (maxDistSq > epsSq) {
+                const left = rdpSimplify(pts.slice(0, idx + 1), eps);
+                const right = rdpSimplify(pts.slice(idx), eps);
+                return [...left.slice(0, -1), ...right];
+            }
+            return [a, b];
         }
 
         function computePathLength(pts) {
-        let len = 0;
-        for (let i = 1; i < pts.length; i++) {
-        len += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
-        }
-        return len;
+            let len = 0;
+            for (let i = 1; i < pts.length; i++) {
+                len += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+            }
+            return len;
         }
 
         function computeSignedArea(pts) {
-        let sum = 0;
-        for (let i = 0; i < pts.length - 1; i++) {
-        sum += pts[i].x * pts[i + 1].y - pts[i + 1].x * pts[i].y;
-        }
-        return sum * 0.5;
+            let sum = 0;
+            for (let i = 0; i < pts.length - 1; i++) {
+                sum += pts[i].x * pts[i + 1].y - pts[i + 1].x * pts[i].y;
+            }
+            return sum * 0.5;
         }
 
         function polygonEdgeRmse(pts, verts) {
-        let sumSq = 0;
-        for (const p of pts) {
-        let best = Infinity;
-        for (let i = 0; i < verts.length; i++) {
-        const a = verts[i];
-        const b = verts[(i + 1) % verts.length];
-        const d2 = perpDistSq(p, a, b);
-        if (d2 < best) best = d2;
-        }
-        sumSq += best;
-        }
-        return Math.sqrt(sumSq / pts.length);
+            let sumSq = 0;
+            for (const p of pts) {
+                let best = Infinity;
+                for (let i = 0; i < verts.length; i++) {
+                    const a = verts[i];
+                    const b = verts[(i + 1) % verts.length];
+                    const d2 = perpDistSq(p, a, b);
+                    if (d2 < best) best = d2;
+                }
+                sumSq += best;
+            }
+            return Math.sqrt(sumSq / pts.length);
         }
 
         function fitEllipseFromPoints(pts) {
-        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-        let cx = 0, cy = 0;
-        for (const p of pts) {
-        if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x;
-        if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y;
-        cx += p.x; cy += p.y;
-        }
-        cx /= pts.length; cy /= pts.length;
-        const boxCx = (minX + maxX) * 0.5;
-        const boxCy = (minY + maxY) * 0.5;
-        cx = cx * 0.5 + boxCx * 0.5;
-        cy = cy * 0.5 + boxCy * 0.5;
+            let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+            let cx = 0, cy = 0;
+            for (const p of pts) {
+                if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x;
+                if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y;
+                cx += p.x; cy += p.y;
+            }
+            cx /= pts.length; cy /= pts.length;
+            const boxCx = (minX + maxX) * 0.5;
+            const boxCy = (minY + maxY) * 0.5;
+            cx = cx * 0.5 + boxCx * 0.5;
+            cy = cy * 0.5 + boxCy * 0.5;
 
-        let sxx = 0, syy = 0, sxy = 0;
-        for (const p of pts) {
-        const dx = p.x - cx, dy = p.y - cy;
-        sxx += dx * dx; syy += dy * dy; sxy += dx * dy;
-        }
-        const rotation = 0.5 * Math.atan2(2 * sxy, sxx - syy);
-        const cos = Math.cos(-rotation), sin = Math.sin(-rotation);
+            let sxx = 0, syy = 0, sxy = 0;
+            for (const p of pts) {
+                const dx = p.x - cx, dy = p.y - cy;
+                sxx += dx * dx; syy += dy * dy; sxy += dx * dy;
+            }
+            const rotation = 0.5 * Math.atan2(2 * sxy, sxx - syy);
+            const cos = Math.cos(-rotation), sin = Math.sin(-rotation);
 
-        const us = [], vs = [], rs = [];
-        for (const p of pts) {
-        const dx = p.x - cx, dy = p.y - cy;
-        const u = Math.abs(dx * cos - dy * sin);
-        const v = Math.abs(dx * sin + dy * cos);
-        us.push(u);
-        vs.push(v);
-        rs.push(Math.hypot(u, v));
-        }
-        us.sort((a, b) => a - b);
-        vs.sort((a, b) => a - b);
-        rs.sort((a, b) => a - b);
-        const q = (arr, t) => arr[Math.min(arr.length - 1, Math.floor(arr.length * t))];
+            const us = [], vs = [], rs = [];
+            for (const p of pts) {
+                const dx = p.x - cx, dy = p.y - cy;
+                const u = Math.abs(dx * cos - dy * sin);
+                const v = Math.abs(dx * sin + dy * cos);
+                us.push(u);
+                vs.push(v);
+                rs.push(Math.hypot(u, v));
+            }
+            us.sort((a, b) => a - b);
+            vs.sort((a, b) => a - b);
+            rs.sort((a, b) => a - b);
+            const q = (arr, t) => arr[Math.min(arr.length - 1, Math.floor(arr.length * t))];
 
-        const rx = Math.max(6, (q(us, 0.90) + q(us, 0.98)) * 0.5);
-        const ry = Math.max(6, (q(vs, 0.90) + q(vs, 0.98)) * 0.5);
-        const fit = { cx, cy, rx, ry, rotation };
+            const rx = Math.max(6, (q(us, 0.90) + q(us, 0.98)) * 0.5);
+            const ry = Math.max(6, (q(vs, 0.90) + q(vs, 0.98)) * 0.5);
+            const fit = { cx, cy, rx, ry, rotation };
 
-        let sumSq = 0;
-        for (const p of pts) {
-        const dx = p.x - cx, dy = p.y - cy;
-        const u = (dx * cos - dy * sin) / rx;
-        const v = (dx * sin + dy * cos) / ry;
-        const r = Math.hypot(u, v) || 1;
-        const err = Math.abs(r - 1) * Math.min(rx, ry);
-        sumSq += err * err;
-        }
-        const rmse = Math.sqrt(sumSq / pts.length);
-        const radialSpread = (q(rs, 0.92) - q(rs, 0.08)) / Math.max(1, (rx + ry) * 0.5);
-        return { fit, rmse, radialSpread };
+            let sumSq = 0;
+            for (const p of pts) {
+                const dx = p.x - cx, dy = p.y - cy;
+                const u = (dx * cos - dy * sin) / rx;
+                const v = (dx * sin + dy * cos) / ry;
+                const r = Math.hypot(u, v) || 1;
+                const err = Math.abs(r - 1) * Math.min(rx, ry);
+                sumSq += err * err;
+            }
+            const rmse = Math.sqrt(sumSq / pts.length);
+            const radialSpread = (q(rs, 0.92) - q(rs, 0.08)) / Math.max(1, (rx + ry) * 0.5);
+            return { fit, rmse, radialSpread };
         }
 
         function measureSharpCorners(closedPts, diag) {
-        const n = closedPts.length - 1;
-        if (n < 6) return [];
-        const win = Math.max(2, Math.floor(n / 18));
-        const minGap = Math.max(14, diag * 0.14);
-        const hits = [];
+            const n = closedPts.length - 1;
+            if (n < 6) return [];
+            const win = Math.max(2, Math.floor(n / 18));
+            const minGap = Math.max(14, diag * 0.14);
+            const hits = [];
 
-        for (let i = 0; i < n; i++) {
-        const prev = closedPts[(i - win + n) % n];
-        const cur = closedPts[i];
-        const next = closedPts[(i + win) % n];
-        const v1x = prev.x - cur.x, v1y = prev.y - cur.y;
-        const v2x = next.x - cur.x, v2y = next.y - cur.y;
-        const l1 = Math.hypot(v1x, v1y), l2 = Math.hypot(v2x, v2y);
-        if (l1 < 1e-6 || l2 < 1e-6) continue;
-        const cos = Math.max(-1, Math.min(1, (v1x * v2x + v1y * v2y) / (l1 * l2)));
-        const deg = (Math.acos(cos) * 180) / Math.PI;
-        // 뚜렷한 각만 인정 (예각~중각: 132도 이하)
-        if (deg <= 132) {
-        hits.push({ idx: i, deg, pt: cur });
-        }
-        }
+            for (let i = 0; i < n; i++) {
+                const prev = closedPts[(i - win + n) % n];
+                const cur = closedPts[i];
+                const next = closedPts[(i + win) % n];
+                const v1x = prev.x - cur.x, v1y = prev.y - cur.y;
+                const v2x = next.x - cur.x, v2y = next.y - cur.y;
+                const l1 = Math.hypot(v1x, v1y), l2 = Math.hypot(v2x, v2y);
+                if (l1 < 1e-6 || l2 < 1e-6) continue;
+                const cos = Math.max(-1, Math.min(1, (v1x * v2x + v1y * v2y) / (l1 * l2)));
+                const deg = (Math.acos(cos) * 180) / Math.PI;
+                if (deg <= 132) {
+                    hits.push({ idx: i, deg, pt: cur });
+                }
+            }
 
-        hits.sort((a, b) => a.deg - b.deg);
-        const selected = [];
-        for (const h of hits) {
-        if (!selected.some(s => Math.hypot(s.pt.x - h.pt.x, s.pt.y - h.pt.y) < minGap)) {
-        selected.push(h);
-        }
-        }
-        selected.sort((a, b) => a.idx - b.idx);
-        return selected;
+            hits.sort((a, b) => a.deg - b.deg);
+            const selected = [];
+            for (const h of hits) {
+                if (!selected.some(s => Math.hypot(s.pt.x - h.pt.x, s.pt.y - h.pt.y) < minGap)) {
+                    selected.push(h);
+                }
+            }
+            selected.sort((a, b) => a.idx - b.idx);
+            return selected;
         }
 
         function fitRectFromQuad(verts) {
-        if (!Array.isArray(verts) || verts.length !== 4) return null;
-        const edges = [];
-        for (let i = 0; i < 4; i++) {
-        const a = verts[i], b = verts[(i + 1) % 4];
-        const dx = b.x - a.x, dy = b.y - a.y;
-        const len = Math.hypot(dx, dy);
-        if (len < 10) return null;
-        edges.push({ dx, dy, angle: Math.atan2(dy, dx) });
-        }
-        const normDiff = (rad) => {
-        let d = Math.abs(rad) % Math.PI;
-        if (d > Math.PI * 0.5) d = Math.PI - d;
-        return (d * 180) / Math.PI;
-        };
-        for (let i = 0; i < 4; i++) {
-        const e1 = edges[i], e2 = edges[(i + 1) % 4];
-        const turn = Math.abs(Math.atan2(e1.dx * e2.dy - e1.dy * e2.dx, e1.dx * e2.dx + e1.dy * e2.dy));
-        if (Math.abs((turn * 180) / Math.PI - 90) > 16) return null;
-        }
-        if (normDiff(edges[0].angle - edges[2].angle) > 16) return null;
-        if (normDiff(edges[1].angle - edges[3].angle) > 16) return null;
+            if (!Array.isArray(verts) || verts.length !== 4) return null;
+            const edges = [];
+            for (let i = 0; i < 4; i++) {
+                const a = verts[i], b = verts[(i + 1) % 4];
+                const dx = b.x - a.x, dy = b.y - a.y;
+                const len = Math.hypot(dx, dy);
+                if (len < 10) return null;
+                edges.push({ dx, dy, angle: Math.atan2(dy, dx) });
+            }
+            const normDiff = (rad) => {
+                let d = Math.abs(rad) % Math.PI;
+                if (d > Math.PI * 0.5) d = Math.PI - d;
+                return (d * 180) / Math.PI;
+            };
+            for (let i = 0; i < 4; i++) {
+                const e1 = edges[i], e2 = edges[(i + 1) % 4];
+                const turn = Math.abs(Math.atan2(e1.dx * e2.dy - e1.dy * e2.dx, e1.dx * e2.dx + e1.dy * e2.dy));
+                if (Math.abs((turn * 180) / Math.PI - 90) > 16) return null;
+            }
+            if (normDiff(edges[0].angle - edges[2].angle) > 16) return null;
+            if (normDiff(edges[1].angle - edges[3].angle) > 16) return null;
 
-        let rotation = edges[0].angle;
-        const deg = (rotation * 180) / Math.PI;
-        for (const t of [0, 90, -90, 180, -180]) {
-        if (Math.abs(deg - t) <= 6) rotation = (t * Math.PI) / 180;
-        }
-        const cos = Math.cos(-rotation), sin = Math.sin(-rotation);
-        const proj = verts.map(p => ({ u: p.x * cos - p.y * sin, v: p.x * sin + p.y * cos }));
-        const minU = Math.min(...proj.map(p => p.u)), maxU = Math.max(...proj.map(p => p.u));
-        const minV = Math.min(...proj.map(p => p.v)), maxV = Math.max(...proj.map(p => p.v));
-        const w = maxU - minU, h = maxV - minV;
-        const cu = (minU + maxU) * 0.5, cv = (minV + maxV) * 0.5;
-        const invCos = Math.cos(rotation), invSin = Math.sin(rotation);
-        const cx = cu * invCos - cv * invSin;
-        const cy = cu * invSin + cv * invCos;
-        return { x: cx - w * 0.5, y: cy - h * 0.5, w, h, rotation };
+            let rotation = edges[0].angle;
+            const deg = (rotation * 180) / Math.PI;
+            for (const t of [0, 90, -90, 180, -180]) {
+                if (Math.abs(deg - t) <= 6) rotation = (t * Math.PI) / 180;
+            }
+            const cos = Math.cos(-rotation), sin = Math.sin(-rotation);
+            const proj = verts.map(p => ({ u: p.x * cos - p.y * sin, v: p.x * sin + p.y * cos }));
+            const minU = Math.min(...proj.map(p => p.u)), maxU = Math.max(...proj.map(p => p.u));
+            const minV = Math.min(...proj.map(p => p.v)), maxV = Math.max(...proj.map(p => p.v));
+            const w = maxU - minU, h = maxV - minV;
+            const cu = (minU + maxU) * 0.5, cv = (minV + maxV) * 0.5;
+            const invCos = Math.cos(rotation), invSin = Math.sin(rotation);
+            const cx = cu * invCos - cv * invSin;
+            const cy = cu * invSin + cv * invCos;
+            return { x: cx - w * 0.5, y: cy - h * 0.5, w, h, rotation };
         }
 
         function normalizeShapeStroke(stroke) {
-        if (!autoShapeEnabled || !stroke || !Array.isArray(stroke.pts) || stroke.pts.length < 4) {
-        return stroke;
-        }
+            if (!autoShapeEnabled || !stroke || !Array.isArray(stroke.pts) || stroke.pts.length < 4) {
+                return stroke;
+            }
 
-        const sampled = resamplePolyline(stroke.pts, 7);
-        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-        for (const p of sampled) {
-        if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x;
-        if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y;
-        }
-        const diag = Math.hypot(maxX - minX, maxY - minY);
-        if (diag < 20) return stroke;
+            const sampled = resamplePolyline(stroke.pts, 7);
+            let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+            for (const p of sampled) {
+                if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x;
+                if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y;
+            }
+            const diag = Math.hypot(maxX - minX, maxY - minY);
+            if (diag < 20) return stroke;
 
-        const first = sampled[0];
-        const last = sampled[sampled.length - 1];
-        const closeDist = Math.hypot(last.x - first.x, last.y - first.y);
-        // 닫힌 도형만 대상 (원, 세모, 네모, 오각형, 육각형)
-        if (closeDist > Math.max(34, diag * 0.24)) return stroke;
+            const first = sampled[0];
+            const last = sampled[sampled.length - 1];
+            const closeDist = Math.hypot(last.x - first.x, last.y - first.y);
+            if (closeDist > Math.max(34, diag * 0.24)) return stroke;
 
-        const closed = [...sampled.slice(0, -1), { ...first }];
-        const perimeter = computePathLength(closed);
-        const absArea = Math.abs(computeSignedArea(closed));
-        if (perimeter < 40 || absArea < 80) return stroke;
+            const closed = [...sampled.slice(0, -1), { ...first }];
+            const perimeter = computePathLength(closed);
+            const absArea = Math.abs(computeSignedArea(closed));
+            if (perimeter < 40 || absArea < 80) return stroke;
 
-        const openPts = closed.slice(0, -1);
-        const circularity = (4 * Math.PI * absArea) / (perimeter * perimeter);
-        const sharpCorners = measureSharpCorners(closed, diag);
+            const openPts = closed.slice(0, -1);
+            const circularity = (4 * Math.PI * absArea) / (perimeter * perimeter);
+            const sharpCorners = measureSharpCorners(closed, diag);
 
-        const ellipseRes = fitEllipseFromPoints(openPts);
-        const ellipseNormErr = ellipseRes.rmse / diag;
+            const ellipseRes = fitEllipseFromPoints(openPts);
+            const ellipseNormErr = ellipseRes.rmse / diag;
 
-        // 1) 원 우선 보정: 뚜렷한 각이 없고 원형도/경계 오차가 양호하면 무조건 원(ellipse)으로 보정
-        if (sharpCorners.length <= 1 && circularity >= 0.62 && ellipseNormErr <= 0.11 && ellipseRes.radialSpread <= 0.42) {
-        const { cx, cy, rx, ry, rotation } = ellipseRes.fit;
-        const aspect = Math.min(rx, ry) / Math.max(rx, ry);
-        const rAvg = (rx + ry) * 0.5;
-        return {
-        ...stroke,
-        type: 'ellipse',
-        cx,
-        cy,
-        rx: aspect >= 0.78 ? rAvg : rx,
-        ry: aspect >= 0.78 ? rAvg : ry,
-        rotation: aspect >= 0.78 ? 0 : rotation
-        };
-        }
+            if (sharpCorners.length <= 1 && circularity >= 0.62 && ellipseNormErr <= 0.11 && ellipseRes.radialSpread <= 0.42) {
+                const { cx, cy, rx, ry, rotation } = ellipseRes.fit;
+                const aspect = Math.min(rx, ry) / Math.max(rx, ry);
+                const rAvg = (rx + ry) * 0.5;
+                return {
+                    ...stroke,
+                    type: 'ellipse',
+                    cx,
+                    cy,
+                    rx: aspect >= 0.78 ? rAvg : rx,
+                    ry: aspect >= 0.78 ? rAvg : ry,
+                    rotation: aspect >= 0.78 ? 0 : rotation
+                };
+            }
 
-        // 2) 다각형 보정: 뚜렷한 각이 3~6개인 경우만 세모/네모/오각형/육각형으로 인식
-        const eps = Math.max(7, diag * 0.075);
-        let verts = rdpSimplify(openPts, eps);
-        if (verts.length > 2 && Math.hypot(verts[0].x - verts[verts.length - 1].x, verts[0].y - verts[verts.length - 1].y) < eps) {
-        verts.pop();
-        }
-        if (verts.length < 3 || verts.length > 6) {
-        if (sharpCorners.length >= 3 && sharpCorners.length <= 6) {
-        verts = sharpCorners.map(h => h.pt);
-        } else {
-        return stroke;
-        }
-        }
+            const eps = Math.max(7, diag * 0.075);
+            let verts = rdpSimplify(openPts, eps);
+            if (verts.length > 2 && Math.hypot(verts[0].x - verts[verts.length - 1].x, verts[0].y - verts[verts.length - 1].y) < eps) {
+                verts.pop();
+            }
+            if (verts.length < 3 || verts.length > 6) {
+                if (sharpCorners.length >= 3 && sharpCorners.length <= 6) {
+                    verts = sharpCorners.map(h => h.pt);
+                } else {
+                    return stroke;
+                }
+            }
 
-        const nSides = verts.length;
-        if (nSides < 3 || nSides > 6) return stroke;
+            const nSides = verts.length;
+            if (nSides < 3 || nSides > 6) return stroke;
 
-        const polyErr = polygonEdgeRmse(openPts, verts) / diag;
-        if (polyErr > 0.085) return stroke;
+            const polyErr = polygonEdgeRmse(openPts, verts) / diag;
+            if (polyErr > 0.085) return stroke;
 
-        if (nSides === 4) {
-        const rectFit = fitRectFromQuad(verts);
-        if (rectFit) {
-        return {
-        ...stroke,
-        type: 'rect',
-        x: rectFit.x,
-        y: rectFit.y,
-        w: rectFit.w,
-        h: rectFit.h,
-        rotation: rectFit.rotation
-        };
-        }
-        }
+            if (nSides === 4) {
+                const rectFit = fitRectFromQuad(verts);
+                if (rectFit) {
+                    return {
+                        ...stroke,
+                        type: 'rect',
+                        x: rectFit.x,
+                        y: rectFit.y,
+                        w: rectFit.w,
+                        h: rectFit.h,
+                        rotation: rectFit.rotation
+                    };
+                }
+            }
 
-        return { ...stroke, type: 'polygon', pts: verts };
+            return { ...stroke, type: 'polygon', pts: verts };
         }
 
         function getStrokeBounds(s) {
-        const halfW = (s.width || 2) * 0.5;
-        if (s.type === 'ellipse') {
-        return {
-        minX: s.cx - s.rx - halfW,
-        minY: s.cy - s.ry - halfW,
-        maxX: s.cx + s.rx + halfW,
-        maxY: s.cy + s.ry + halfW
-        };
-        }
-        if (s.type === 'rect') {
-        return {
-        minX: s.x - halfW,
-        minY: s.y - halfW,
-        maxX: s.x + s.w + halfW,
-        maxY: s.y + s.h + halfW
-        };
-        }
-        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-        for (const p of (s.pts || [])) {
-        if (p.x < minX) minX = p.x;
-        if (p.x > maxX) maxX = p.x;
-        if (p.y < minY) minY = p.y;
-        if (p.y > maxY) maxY = p.y;
-        }
-        return {
-        minX: minX - halfW,
-        minY: minY - halfW,
-        maxX: maxX + halfW,
-        maxY: maxY + halfW
-        };
+            const halfW = (s.width || 2) * 0.5;
+            if (s.type === 'ellipse') {
+                return {
+                    minX: s.cx - s.rx - halfW,
+                    minY: s.cy - s.ry - halfW,
+                    maxX: s.cx + s.rx + halfW,
+                    maxY: s.cy + s.ry + halfW
+                };
+            }
+            if (s.type === 'rect') {
+                return {
+                    minX: s.x - halfW,
+                    minY: s.y - halfW,
+                    maxX: s.x + s.w + halfW,
+                    maxY: s.y + s.h + halfW
+                };
+            }
+            let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+            for (const p of (s.pts || [])) {
+                if (p.x < minX) minX = p.x;
+                if (p.x > maxX) maxX = p.x;
+                if (p.y < minY) minY = p.y;
+                if (p.y > maxY) maxY = p.y;
+            }
+            return {
+                minX: minX - halfW,
+                minY: minY - halfW,
+                maxX: maxX + halfW,
+                maxY: maxY + halfW
+            };
         }
 
         function getGroupBounds(indices) {
-        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-        for (const idx of indices) {
-        const s = strokes[idx];
-        if (!s) continue;
-        const b = getStrokeBounds(s);
-        if (b.minX < minX) minX = b.minX;
-        if (b.minY < minY) minY = b.minY;
-        if (b.maxX > maxX) maxX = b.maxX;
-        if (b.maxY > maxY) maxY = b.maxY;
-        }
-        if (!isFinite(minX)) return null;
-        return { minX, minY, maxX, maxY };
+            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+            for (const idx of indices) {
+                const s = strokes[idx];
+                if (!s) continue;
+                const b = getStrokeBounds(s);
+                if (b.minX < minX) minX = b.minX;
+                if (b.minY < minY) minY = b.minY;
+                if (b.maxX > maxX) maxX = b.maxX;
+                if (b.maxY > maxY) maxY = b.maxY;
+            }
+            if (!isFinite(minX)) return null;
+            return { minX, minY, maxX, maxY };
         }
 
         function getSelectionBoxRect(indices) {
-        const gb = getGroupBounds(indices);
-        if (!gb) return null;
-        const pad = 8;
-        const x = gb.minX - pad;
-        const y = gb.minY - pad;
-        const w = Math.max(20, gb.maxX - gb.minX + pad * 2);
-        const h = Math.max(20, gb.maxY - gb.minY + pad * 2);
-        return { x, y, w, h, hx: x + w, hy: y + h };
+            const gb = getGroupBounds(indices);
+            if (!gb) return null;
+            const pad = 8;
+            const x = gb.minX - pad;
+            const y = gb.minY - pad;
+            const w = Math.max(20, gb.maxX - gb.minX + pad * 2);
+            const h = Math.max(20, gb.maxY - gb.minY + pad * 2);
+            return { x, y, w, h, hx: x + w, hy: y + h };
         }
 
         function drawSingleStroke(targetCtx, s, activePoints = null, colorOverride = null, widthDelta = 0) {
-        targetCtx.save();
-        targetCtx.lineCap = 'round';
-        targetCtx.lineJoin = 'round';
-        targetCtx.lineWidth = Math.max(1, (s.width || 2) + widthDelta);
-        targetCtx.strokeStyle = colorOverride || s.color;
+            targetCtx.save();
+            targetCtx.lineCap = 'round';
+            targetCtx.lineJoin = 'round';
+            targetCtx.lineWidth = Math.max(1, (s.width || 2) + widthDelta);
+            targetCtx.strokeStyle = colorOverride || s.color;
 
-        if (activePoints && activePoints.length > 0) {
-        traceSmoothPolyline(targetCtx, activePoints, false, false);
-        targetCtx.restore();
-        return;
-        }
-        if (s.type === 'ellipse') {
-        targetCtx.translate(s.cx, s.cy);
-        targetCtx.rotate(s.rotation || 0);
-        targetCtx.beginPath();
-        targetCtx.ellipse(0, 0, Math.max(2, s.rx), Math.max(2, s.ry), 0, 0, Math.PI * 2);
-        targetCtx.stroke();
-        } else if (s.type === 'rect') {
-        const cx = s.x + s.w * 0.5;
-        const cy = s.y + s.h * 0.5;
-        targetCtx.translate(cx, cy);
-        targetCtx.rotate(s.rotation || 0);
-        targetCtx.strokeRect(-s.w * 0.5, -s.h * 0.5, s.w, s.h);
-        } else if (s.type === 'line' && Array.isArray(s.pts) && s.pts.length >= 2) {
-        targetCtx.beginPath();
-        targetCtx.moveTo(s.pts[0].x, s.pts[0].y);
-        targetCtx.lineTo(s.pts[1].x, s.pts[1].y);
-        targetCtx.stroke();
-        } else if (s.type === 'polygon' && Array.isArray(s.pts) && s.pts.length >= 3) {
-        targetCtx.beginPath();
-        targetCtx.moveTo(s.pts[0].x, s.pts[0].y);
-        for (let i = 1; i < s.pts.length; i++) {
-        targetCtx.lineTo(s.pts[i].x, s.pts[i].y);
-        }
-        targetCtx.closePath();
-        targetCtx.stroke();
-        } else if (Array.isArray(s.pts) && s.pts.length > 0) {
-        traceSmoothPolyline(targetCtx, s.pts, false, Boolean(s.fromErase));
-        }
-        targetCtx.restore();
+            if (activePoints && activePoints.length > 0) {
+                traceSmoothPolyline(targetCtx, activePoints, false, false);
+                targetCtx.restore();
+                return;
+            }
+            if (s.type === 'ellipse') {
+                targetCtx.translate(s.cx, s.cy);
+                targetCtx.rotate(s.rotation || 0);
+                targetCtx.beginPath();
+                targetCtx.ellipse(0, 0, Math.max(2, s.rx), Math.max(2, s.ry), 0, 0, Math.PI * 2);
+                targetCtx.stroke();
+            } else if (s.type === 'rect') {
+                const cx = s.x + s.w * 0.5;
+                const cy = s.y + s.h * 0.5;
+                targetCtx.translate(cx, cy);
+                targetCtx.rotate(s.rotation || 0);
+                targetCtx.strokeRect(-s.w * 0.5, -s.h * 0.5, s.w, s.h);
+            } else if (s.type === 'line' && Array.isArray(s.pts) && s.pts.length >= 2) {
+                targetCtx.beginPath();
+                targetCtx.moveTo(s.pts[0].x, s.pts[0].y);
+                targetCtx.lineTo(s.pts[1].x, s.pts[1].y);
+                targetCtx.stroke();
+            } else if (s.type === 'polygon' && Array.isArray(s.pts) && s.pts.length >= 3) {
+                targetCtx.beginPath();
+                targetCtx.moveTo(s.pts[0].x, s.pts[0].y);
+                for (let i = 1; i < s.pts.length; i++) {
+                    targetCtx.lineTo(s.pts[i].x, s.pts[i].y);
+                }
+                targetCtx.closePath();
+                targetCtx.stroke();
+            } else if (Array.isArray(s.pts) && s.pts.length > 0) {
+                traceSmoothPolyline(targetCtx, s.pts, false, Boolean(s.fromErase));
+            }
+            targetCtx.restore();
         }
 
         function renderStrokesByLayer(targetCtx, layerFilter = null, outlineWidth = 0) {
-        const ordered = [
-        ...strokes.filter(s => s.layer === 'background'),
-        ...strokes.filter(s => s.layer !== 'background')
-        ];
+            const ordered = [
+                ...strokes.filter(s => s.layer === 'background'),
+                ...strokes.filter(s => s.layer !== 'background')
+            ];
 
-        if (outlineWidth > 0) {
-        for (const s of ordered) {
-        if (layerFilter && s.layer !== layerFilter) continue;
-        drawSingleStroke(targetCtx, s, null, '#ffffff', outlineWidth);
-        }
-        }
+            if (outlineWidth > 0) {
+                for (const s of ordered) {
+                    if (layerFilter && s.layer !== layerFilter) continue;
+                    drawSingleStroke(targetCtx, s, null, '#ffffff', outlineWidth);
+                }
+            }
 
-        for (const s of ordered) {
-        if (layerFilter && s.layer !== layerFilter) continue;
-        drawSingleStroke(targetCtx, s);
-        }
+            for (const s of ordered) {
+                if (layerFilter && s.layer !== layerFilter) continue;
+                drawSingleStroke(targetCtx, s);
+            }
         }
 
         function renderAll(liveStroke = null) {
-        ctx.clearRect(0, 0, canvasW, canvasH);
-        renderStrokesByLayer(ctx, null, 0);
-        if (liveStroke) {
-        drawSingleStroke(ctx, liveStroke, liveStroke.pts);
-        }
-        renderOverlay();
-        updateCanvasMeta();
+            ctx.clearRect(0, 0, canvasW, canvasH);
+            renderStrokesByLayer(ctx, null, 0);
+            if (liveStroke) {
+                drawSingleStroke(ctx, liveStroke, liveStroke.pts);
+            }
+            renderOverlay();
+            updateCanvasMeta();
         }
 
         function renderOverlay() {
-        oCtx.clearRect(0, 0, canvasW, canvasH);
+            oCtx.clearRect(0, 0, canvasW, canvasH);
 
-        if (currentTool === 'eraser' && lastPointerPos) {
-        oCtx.save();
-        oCtx.strokeStyle = '#444';
-        oCtx.lineWidth = 1.5;
-        oCtx.setLineDash([4, 3]);
-        oCtx.beginPath();
-        oCtx.arc(lastPointerPos.x, lastPointerPos.y, getEraserRadius(), 0, Math.PI * 2);
-        oCtx.stroke();
-        oCtx.restore();
-        }
+            if (currentTool === 'eraser' && lastPointerPos) {
+                oCtx.save();
+                oCtx.strokeStyle = '#444';
+                oCtx.lineWidth = 1.5;
+                oCtx.setLineDash([4, 3]);
+                oCtx.beginPath();
+                oCtx.arc(lastPointerPos.x, lastPointerPos.y, getEraserRadius(), 0, Math.PI * 2);
+                oCtx.stroke();
+                oCtx.restore();
+            }
 
+            if (currentTool !== 'transform') return;
 
-        if (currentTool !== 'transform') return;
+            if (selectedIndices.length > 0) {
+                const box = getSelectionBoxRect(selectedIndices);
+                if (box) {
+                    oCtx.save();
+                    oCtx.strokeStyle = currentLayer === 'character' ? '#2b7fff' : '#10b981';
+                    oCtx.lineWidth = 2;
+                    oCtx.setLineDash([6, 4]);
+                    oCtx.strokeRect(box.x, box.y, box.w, box.h);
 
-        if (selectedIndices.length > 0) {
-        const box = getSelectionBoxRect(selectedIndices);
-        if (box) {
-        oCtx.save();
-        oCtx.strokeStyle = currentLayer === 'character' ? '#2b7fff' : '#10b981';
-        oCtx.lineWidth = 2;
-        oCtx.setLineDash([6, 4]);
-        oCtx.strokeRect(box.x, box.y, box.w, box.h);
+                    oCtx.setLineDash([]);
+                    oCtx.fillStyle = currentLayer === 'character' ? '#2b7fff' : '#10b981';
+                    oCtx.beginPath();
+                    oCtx.arc(box.hx, box.hy, 11, 0, Math.PI * 2);
+                    oCtx.fill();
+                    oCtx.strokeStyle = '#fff';
+                    oCtx.lineWidth = 2;
+                    oCtx.stroke();
+                    oCtx.restore();
+                }
+            }
 
-        oCtx.setLineDash([]);
-        oCtx.fillStyle = currentLayer === 'character' ? '#2b7fff' : '#10b981';
-        oCtx.beginPath();
-        oCtx.arc(box.hx, box.hy, 11, 0, Math.PI * 2);
-        oCtx.fill();
-        oCtx.strokeStyle = '#fff';
-        oCtx.lineWidth = 2;
-        oCtx.stroke();
-        oCtx.restore();
-        }
-        }
-
-        if (dragMode === 'marquee' && dragStartPos && marqueeCurrPos) {
-        const x = Math.min(dragStartPos.x, marqueeCurrPos.x);
-        const y = Math.min(dragStartPos.y, marqueeCurrPos.y);
-        const w = Math.abs(marqueeCurrPos.x - dragStartPos.x);
-        const h = Math.abs(marqueeCurrPos.y - dragStartPos.y);
-        oCtx.save();
-        oCtx.fillStyle = 'rgba(43, 127, 255, 0.12)';
-        oCtx.strokeStyle = '#2b7fff';
-        oCtx.lineWidth = 1.5;
-        oCtx.setLineDash([5, 4]);
-        oCtx.fillRect(x, y, w, h);
-        oCtx.strokeRect(x, y, w, h);
-        oCtx.restore();
-        }
+            if (dragMode === 'marquee' && dragStartPos && marqueeCurrPos) {
+                const x = Math.min(dragStartPos.x, marqueeCurrPos.x);
+                const y = Math.min(dragStartPos.y, marqueeCurrPos.y);
+                const w = Math.abs(marqueeCurrPos.x - dragStartPos.x);
+                const h = Math.abs(marqueeCurrPos.y - dragStartPos.y);
+                oCtx.save();
+                oCtx.fillStyle = 'rgba(43, 127, 255, 0.12)';
+                oCtx.strokeStyle = '#2b7fff';
+                oCtx.lineWidth = 1.5;
+                oCtx.setLineDash([5, 4]);
+                oCtx.fillRect(x, y, w, h);
+                oCtx.strokeRect(x, y, w, h);
+                oCtx.restore();
+            }
         }
 
         drawCanvas.addEventListener('pointerdown', (e) => {
-        drawCanvas.setPointerCapture(e.pointerId);
-        const pos = getPos(e);
-        lastPointerPos = pos;
+            drawCanvas.setPointerCapture(e.pointerId);
+            const pos = getPos(e);
+            lastPointerPos = pos;
 
-        if (currentTool === 'eraser') {
-        saveState();
-        isErasing = true;
-        applyEraserSegment(currentLayer, null, pos);
-        renderAll();
-        return;
-        }
+            if (currentTool === 'eraser') {
+                saveState();
+                isErasing = true;
+                applyEraserSegment(currentLayer, null, pos);
+                renderAll();
+                return;
+            }
 
-        if (currentTool === 'transform') {
-        const box = selectedIndices.length > 0 ? getSelectionBoxRect(selectedIndices) : null;
-        if (box && Math.hypot(pos.x - box.hx, pos.y - box.hy) <= 18) {
-        saveState();
-        dragMode = 'resize';
-        dragStartPos = pos;
-        initialGroupSnapshot = cloneStrokes(strokes);
-        initialGroupBounds = getGroupBounds(selectedIndices);
-        return;
-        }
-        if (box && pos.x >= box.x && pos.x <= box.x + box.w && pos.y >= box.y && pos.y <= box.y + box.h) {
-        saveState();
-        dragMode = 'move';
-        dragStartPos = pos;
-        initialGroupSnapshot = cloneStrokes(strokes);
-        return;
-        }
-        dragMode = 'marquee';
-        dragStartPos = pos;
-        marqueeCurrPos = pos;
-        renderOverlay();
-        return;
-        }
+            if (currentTool === 'transform') {
+                const box = selectedIndices.length > 0 ? getSelectionBoxRect(selectedIndices) : null;
+                if (box && Math.hypot(pos.x - box.hx, pos.y - box.hy) <= 18) {
+                    saveState();
+                    dragMode = 'resize';
+                    dragStartPos = pos;
+                    initialGroupSnapshot = cloneStrokes(strokes);
+                    initialGroupBounds = getGroupBounds(selectedIndices);
+                    return;
+                }
+                if (box && pos.x >= box.x && pos.x <= box.x + box.w && pos.y >= box.y && pos.y <= box.y + box.h) {
+                    saveState();
+                    dragMode = 'move';
+                    dragStartPos = pos;
+                    initialGroupSnapshot = cloneStrokes(strokes);
+                    return;
+                }
+                dragMode = 'marquee';
+                dragStartPos = pos;
+                marqueeCurrPos = pos;
+                renderOverlay();
+                return;
+            }
 
-        isDrawing = true;
-        strokes.push({
-        layer: currentLayer,
-        type: 'raw',
-        color: currentColor,
-        width: Number(brushSizeInput.value),
-        pts: [pos]
-        });
-        renderAll();
+            isDrawing = true;
+            strokes.push({
+                layer: currentLayer,
+                type: 'raw',
+                color: currentColor,
+                width: Number(brushSizeInput.value),
+                pts: [pos]
+            });
+            renderAll();
         });
 
         drawCanvas.addEventListener('pointermove', (e) => {
-        const pos = getPos(e);
-        const prevPos = lastPointerPos;
-        lastPointerPos = pos;
+            const pos = getPos(e);
+            const prevPos = lastPointerPos;
+            lastPointerPos = pos;
 
-        if (currentTool === 'eraser') {
-        if (isErasing) {
-        applyEraserSegment(currentLayer, prevPos, pos);
-        renderAll();
-        } else {
-        renderOverlay();
-        }
-        return;
-        }
+            if (currentTool === 'eraser') {
+                if (isErasing) {
+                    applyEraserSegment(currentLayer, prevPos, pos);
+                    renderAll();
+                } else {
+                    renderOverlay();
+                }
+                return;
+            }
 
-        if (currentTool === 'transform' && dragMode) {
-        if (dragMode === 'marquee') {
-        marqueeCurrPos = pos;
-        renderOverlay();
-        return;
-        }
-        const dx = pos.x - dragStartPos.x;
-        const dy = pos.y - dragStartPos.y;
-        const base = cloneStrokes(initialGroupSnapshot);
+            if (currentTool === 'transform' && dragMode) {
+                if (dragMode === 'marquee') {
+                    marqueeCurrPos = pos;
+                    renderOverlay();
+                    return;
+                }
+                const dx = pos.x - dragStartPos.x;
+                const dy = pos.y - dragStartPos.y;
+                const base = cloneStrokes(initialGroupSnapshot);
 
-        if (dragMode === 'move') {
-        for (const idx of selectedIndices) {
-        const s = base[idx];
-        if (!s) continue;
-        if (Array.isArray(s.pts)) s.pts = s.pts.map(p => ({ x: p.x + dx, y: p.y + dy }));
-        if (typeof s.cx === 'number') s.cx += dx;
-        if (typeof s.cy === 'number') s.cy += dy;
-        if (typeof s.x === 'number') s.x += dx;
-        if (typeof s.y === 'number') s.y += dy;
-        }
-        } else if (dragMode === 'resize' && initialGroupBounds) {
-        const origW = Math.max(10, initialGroupBounds.maxX - initialGroupBounds.minX);
-        const origH = Math.max(10, initialGroupBounds.maxY - initialGroupBounds.minY);
-        const scale = Math.max(0.25, Math.min(3.5, Math.max((origW + dx) / origW, (origH + dy) / origH)));
-        const ox = initialGroupBounds.minX;
-        const oy = initialGroupBounds.minY;
+                if (dragMode === 'move') {
+                    for (const idx of selectedIndices) {
+                        const s = base[idx];
+                        if (!s) continue;
+                        if (Array.isArray(s.pts)) s.pts = s.pts.map(p => ({ x: p.x + dx, y: p.y + dy }));
+                        if (typeof s.cx === 'number') s.cx += dx;
+                        if (typeof s.cy === 'number') s.cy += dy;
+                        if (typeof s.x === 'number') s.x += dx;
+                        if (typeof s.y === 'number') s.y += dy;
+                    }
+                } else if (dragMode === 'resize' && initialGroupBounds) {
+                    const origW = Math.max(10, initialGroupBounds.maxX - initialGroupBounds.minX);
+                    const origH = Math.max(10, initialGroupBounds.maxY - initialGroupBounds.minY);
+                    const scale = Math.max(0.25, Math.min(3.5, Math.max((origW + dx) / origW, (origH + dy) / origH)));
+                    const ox = initialGroupBounds.minX;
+                    const oy = initialGroupBounds.minY;
 
-        for (const idx of selectedIndices) {
-        const s = base[idx];
-        if (!s) continue;
-        if (Array.isArray(s.pts)) {
-        s.pts = s.pts.map(p => ({ x: ox + (p.x - ox) * scale, y: oy + (p.y - oy) * scale }));
-        }
-        if (typeof s.cx === 'number') s.cx = ox + (s.cx - ox) * scale;
-        if (typeof s.cy === 'number') s.cy = oy + (s.cy - oy) * scale;
-        if (typeof s.rx === 'number') s.rx *= scale;
-        if (typeof s.ry === 'number') s.ry *= scale;
-        if (typeof s.x === 'number') s.x = ox + (s.x - ox) * scale;
-        if (typeof s.y === 'number') s.y = oy + (s.y - oy) * scale;
-        if (typeof s.w === 'number') s.w *= scale;
-        if (typeof s.h === 'number') s.h *= scale;
-        }
-        }
+                    for (const idx of selectedIndices) {
+                        const s = base[idx];
+                        if (!s) continue;
+                        if (Array.isArray(s.pts)) {
+                            s.pts = s.pts.map(p => ({ x: ox + (p.x - ox) * scale, y: oy + (p.y - oy) * scale }));
+                        }
+                        if (typeof s.cx === 'number') s.cx = ox + (s.cx - ox) * scale;
+                        if (typeof s.cy === 'number') s.cy = oy + (s.cy - oy) * scale;
+                        if (typeof s.rx === 'number') s.rx *= scale;
+                        if (typeof s.ry === 'number') s.ry *= scale;
+                        if (typeof s.x === 'number') s.x = ox + (s.x - ox) * scale;
+                        if (typeof s.y === 'number') s.y = oy + (s.y - oy) * scale;
+                        if (typeof s.w === 'number') s.w *= scale;
+                        if (typeof s.h === 'number') s.h *= scale;
+                    }
+                }
 
-        strokes = base;
-        renderAll();
-        return;
-        }
+                strokes = base;
+                renderAll();
+                return;
+            }
 
-        if (!isDrawing) return;
-        const currentStroke = strokes[strokes.length - 1];
-        const prevPt = currentStroke.pts[currentStroke.pts.length - 1];
-        if (prevPt && Math.hypot(pos.x - prevPt.x, pos.y - prevPt.y) < 1.2) return;
-        currentStroke.pts.push(pos);
-        renderAll(currentStroke);
+            if (!isDrawing) return;
+            const currentStroke = strokes[strokes.length - 1];
+            const prevPt = currentStroke.pts[currentStroke.pts.length - 1];
+            if (prevPt && Math.hypot(pos.x - prevPt.x, pos.y - prevPt.y) < 1.2) return;
+            currentStroke.pts.push(pos);
+            renderAll(currentStroke);
         });
 
         function finishPointer(e) {
-        if (drawCanvas.hasPointerCapture(e.pointerId)) {
-        drawCanvas.releasePointerCapture(e.pointerId);
-        }
+            if (drawCanvas.hasPointerCapture(e.pointerId)) {
+                drawCanvas.releasePointerCapture(e.pointerId);
+            }
 
-        if (isErasing) {
-        isErasing = false;
-        renderAll();
-        persistAutosave();
-        return;
-        }
+            if (isErasing) {
+                isErasing = false;
+                renderAll();
+                persistAutosave();
+                return;
+            }
 
-        if (currentTool === 'transform' && dragMode) {
-        if (dragMode === 'marquee' && dragStartPos && marqueeCurrPos) {
-        const minX = Math.min(dragStartPos.x, marqueeCurrPos.x);
-        const maxX = Math.max(dragStartPos.x, marqueeCurrPos.x);
-        const minY = Math.min(dragStartPos.y, marqueeCurrPos.y);
-        const maxY = Math.max(dragStartPos.y, marqueeCurrPos.y);
-        selectedIndices = strokes
-        .map((s, idx) => {
-        if (s.layer !== currentLayer) return -1;
-        const b = getStrokeBounds(s);
-        const hit = b.maxX >= minX && b.minX <= maxX && b.maxY >= minY && b.minY <= maxY;
-        return hit ? idx : -1;
-        })
-        .filter(idx => idx >= 0);
-        }
-        dragMode = null;
-        dragStartPos = null;
-        marqueeCurrPos = null;
-        initialGroupSnapshot = null;
-        initialGroupBounds = null;
-        renderOverlay();
-        persistAutosave();
-        return;
-        }
+            if (currentTool === 'transform' && dragMode) {
+                if (dragMode === 'marquee' && dragStartPos && marqueeCurrPos) {
+                    const minX = Math.min(dragStartPos.x, marqueeCurrPos.x);
+                    const maxX = Math.max(dragStartPos.x, marqueeCurrPos.x);
+                    const minY = Math.min(dragStartPos.y, marqueeCurrPos.y);
+                    const maxY = Math.max(dragStartPos.y, marqueeCurrPos.y);
+                    selectedIndices = strokes
+                        .map((s, idx) => {
+                            if (s.layer !== currentLayer) return -1;
+                            const b = getStrokeBounds(s);
+                            const hit = b.maxX >= minX && b.minX <= maxX && b.maxY >= minY && b.minY <= maxY;
+                            return hit ? idx : -1;
+                        })
+                        .filter(idx => idx >= 0);
+                }
+                dragMode = null;
+                dragStartPos = null;
+                marqueeCurrPos = null;
+                initialGroupSnapshot = null;
+                initialGroupBounds = null;
+                renderOverlay();
+                persistAutosave();
+                return;
+            }
 
-        if (!isDrawing) return;
-        isDrawing = false;
+            if (!isDrawing) return;
+            isDrawing = false;
 
-        const lastIdx = strokes.length - 1;
-        const rawStroke = strokes[lastIdx];
-        saveState();
-        const normalized = normalizeShapeStroke(rawStroke);
-        strokes[lastIdx] = normalized;
+            const lastIdx = strokes.length - 1;
+            const rawStroke = strokes[lastIdx];
+            saveState();
+            const normalized = normalizeShapeStroke(rawStroke);
+            strokes[lastIdx] = normalized;
 
-        if (normalized.type !== 'raw') {
-        showToast(`도형 보정 완료 (${normalized.type})`);
-        }
-        renderAll();
-        persistAutosave();
+            if (normalized.type !== 'raw') {
+                showToast(`도형 보정 완료 (${normalized.type})`);
+            }
+            renderAll();
+            persistAutosave();
         }
 
         drawCanvas.addEventListener('pointerup', finishPointer);
         drawCanvas.addEventListener('pointercancel', finishPointer);
 
         function exportCharacter() {
-        const charBounds = getGroupBounds(
-        strokes.map((s, i) => (s.layer === 'character' ? i : -1)).filter(i => i >= 0)
-        );
-        if (!charBounds) {
-        showToast('내보낼 캐릭터 그림이 없어요');
-        return;
-        }
+            const charBounds = getGroupBounds(
+                strokes.map((s, i) => (s.layer === 'character' ? i : -1)).filter(i => i >= 0)
+            );
+            if (!charBounds) {
+                showToast('내보낼 캐릭터 그림이 없어요');
+                return;
+            }
 
-        const outlineMode = outlineModeSelect?.value || 'thick';
-        const outlineWidth = outlineMode === 'thick' ? 12 : (outlineMode === 'thin' ? 6 : 0);
+            const outlineMode = outlineModeSelect?.value || 'thick';
+            const outlineWidth = outlineMode === 'thick' ? 12 : (outlineMode === 'thin' ? 6 : 0);
 
-        const pad = 16 + outlineWidth * 0.5;
-        const sx = Math.max(0, charBounds.minX - pad);
-        const sy = Math.max(0, charBounds.minY - pad);
-        const sw = Math.max(24, Math.min(canvasW - sx, (charBounds.maxX - charBounds.minX) + pad * 2));
-        const sh = Math.max(24, Math.min(canvasH - sy, (charBounds.maxY - charBounds.minY) + pad * 2));
+            const pad = 16 + outlineWidth * 0.5;
+            const sx = Math.max(0, charBounds.minX - pad);
+            const sy = Math.max(0, charBounds.minY - pad);
+            const sw = Math.max(24, Math.min(canvasW - sx, (charBounds.maxX - charBounds.minX) + pad * 2));
+            const sh = Math.max(24, Math.min(canvasH - sy, (charBounds.maxY - charBounds.minY) + pad * 2));
 
-        const off = document.createElement('canvas');
-        off.width = canvasW;
-        off.height = canvasH;
-        const octx = off.getContext('2d');
-        renderStrokesByLayer(octx, 'character', outlineWidth);
+            const off = document.createElement('canvas');
+            off.width = canvasW;
+            off.height = canvasH;
+            const octx = off.getContext('2d');
+            renderStrokesByLayer(octx, 'character', outlineWidth);
 
-        const out = document.createElement('canvas');
-        out.width = 240;
-        out.height = 240;
-        const outCtx = out.getContext('2d');
+            const out = document.createElement('canvas');
+            out.width = 240;
+            out.height = 240;
+            const outCtx = out.getContext('2d');
 
-        const margin = 18;
-        const availW = out.width - margin * 2;
-        const availH = out.height - margin * 2;
-        const scale = Math.min(availW / sw, availH / sh);
-        const dw = sw * scale;
-        const dh = sh * scale;
+            const margin = 18;
+            const availW = out.width - margin * 2;
+            const availH = out.height - margin * 2;
+            const scale = Math.min(availW / sw, availH / sh);
+            const dw = sw * scale;
+            const dh = sh * scale;
 
-        const pivotMode = pivotModeSelect?.value || 'center';
-        const dx = (out.width - dw) / 2;
-        const dy = pivotMode === 'feet'
-        ? (out.height - margin - dh)
-        : (out.height - dh) / 2;
+            const pivotMode = pivotModeSelect?.value || 'center';
+            const dx = (out.width - dw) / 2;
+            const dy = pivotMode === 'feet'
+                ? (out.height - margin - dh)
+                : (out.height - dh) / 2;
 
-        outCtx.drawImage(off, sx, sy, sw, sh, dx, dy, dw, dh);
+            outCtx.drawImage(off, sx, sy, sw, sh, dx, dy, dw, dh);
 
-        const a = document.createElement('a');
-        const suffix = pivotMode === 'feet' ? '-feet' : '';
-        const outlineSuffix = outlineWidth > 0 ? '-sticker' : '';
-        a.download = `fox-character${suffix}${outlineSuffix}.png`;
-        a.href = out.toDataURL('image/png');
-        a.click();
-        persistAutosave();
-        showToast(outlineWidth > 0 ? '스티커 테두리 포함 PNG 저장 완료' : '캐릭터 PNG 저장 완료');
+            const a = document.createElement('a');
+            const suffix = pivotMode === 'feet' ? '-feet' : '';
+            const outlineSuffix = outlineWidth > 0 ? '-sticker' : '';
+            a.download = `fox-character${suffix}${outlineSuffix}.png`;
+            a.href = out.toDataURL('image/png');
+            a.click();
+            persistAutosave();
+            showToast(outlineWidth > 0 ? '스티커 테두리 포함 PNG 저장 완료' : '캐릭터 PNG 저장 완료');
         }
 
         function exportBackground() {
-        const off = document.createElement('canvas');
-        off.width = canvasW;
-        off.height = canvasH;
-        const octx = off.getContext('2d');
-        octx.fillStyle = '#ffffff';
-        octx.fillRect(0, 0, canvasW, canvasH);
-        renderStrokesByLayer(octx, 'background', 0);
+            const off = document.createElement('canvas');
+            off.width = canvasW;
+            off.height = canvasH;
+            const octx = off.getContext('2d');
+            octx.fillStyle = '#ffffff';
+            octx.fillRect(0, 0, canvasW, canvasH);
+            renderStrokesByLayer(octx, 'background', 0);
 
-        const out = document.createElement('canvas');
-        out.width = 480;
-        out.height = 360;
-        const outCtx = out.getContext('2d');
-        outCtx.fillStyle = '#ffffff';
-        outCtx.fillRect(0, 0, 480, 360);
+            const out = document.createElement('canvas');
+            out.width = 480;
+            out.height = 360;
+            const outCtx = out.getContext('2d');
+            outCtx.fillStyle = '#ffffff';
+            outCtx.fillRect(0, 0, 480, 360);
 
-        const srcRatio = canvasW / canvasH;
-        const dstRatio = 480 / 360;
-        let sx = 0, sy = 0, sw = canvasW, sh = canvasH;
-        if (srcRatio > dstRatio) {
-        sw = canvasH * dstRatio;
-        sx = (canvasW - sw) * 0.5;
-        } else if (srcRatio < dstRatio) {
-        sh = canvasW / dstRatio;
-        sy = (canvasH - sh) * 0.5;
+            const srcRatio = canvasW / canvasH;
+            const dstRatio = 480 / 360;
+            let sx = 0, sy = 0, sw = canvasW, sh = canvasH;
+            if (srcRatio > dstRatio) {
+                sw = canvasH * dstRatio;
+                sx = (canvasW - sw) * 0.5;
+            } else if (srcRatio < dstRatio) {
+                sh = canvasW / dstRatio;
+                sy = (canvasH - sh) * 0.5;
+            }
+            outCtx.drawImage(off, sx, sy, sw, sh, 0, 0, 480, 360);
+
+            const a = document.createElement('a');
+            a.download = 'fox-background-480x360.png';
+            a.href = out.toDataURL('image/png');
+            a.click();
+            persistAutosave();
+            showToast('배경 PNG 저장 완료');
         }
-        outCtx.drawImage(off, sx, sy, sw, sh, 0, 0, 480, 360);
-
-        const a = document.createElement('a');
-        a.download = 'fox-background-480x360.png';
-        a.href = out.toDataURL('image/png');
-        a.click();
-        persistAutosave();
-        showToast('배경 PNG 저장 완료');
-        }
-
 
         let activeDrawerTab = null;
         function toggleDrawer(tab) {
-        const drawer = document.getElementById('sideDrawer');
-        const guideSec = document.getElementById('guidePanelSection');
-        const exportSec = document.getElementById('exportPanelSection');
-        if (activeDrawerTab === tab && drawer.classList.contains('open')) {
-        closeDrawer();
-        return;
+            const drawer = document.getElementById('sideDrawer');
+            const guideSec = document.getElementById('guidePanelSection');
+            const exportSec = document.getElementById('exportPanelSection');
+            if (activeDrawerTab === tab && drawer.classList.contains('open')) {
+                closeDrawer();
+                return;
+            }
+            activeDrawerTab = tab;
+            drawer.classList.add('open');
+            guideSec.style.display = tab === 'guide' ? 'block' : 'none';
+            exportSec.style.display = tab === 'export' ? 'block' : 'none';
+            document.getElementById('drawerGuideToggleBtn').classList.toggle('active', tab === 'guide');
+            document.getElementById('drawerExportToggleBtn').classList.toggle('active', tab === 'export');
+            setTimeout(resizeCanvases, 60);
         }
-        activeDrawerTab = tab;
-        drawer.classList.add('open');
-        guideSec.style.display = tab === 'guide' ? 'block' : 'none';
-        exportSec.style.display = tab === 'export' ? 'block' : 'none';
-        document.getElementById('drawerGuideToggleBtn').classList.toggle('active', tab === 'guide');
-        document.getElementById('drawerExportToggleBtn').classList.toggle('active', tab === 'export');
-        setTimeout(resizeCanvases, 60);
-        }
+
         function closeDrawer() {
-        const drawer = document.getElementById('sideDrawer');
-        drawer.classList.remove('open');
-        activeDrawerTab = null;
-        document.getElementById('drawerGuideToggleBtn').classList.remove('active');
-        document.getElementById('drawerExportToggleBtn').classList.remove('active');
-        setTimeout(resizeCanvases, 60);
+            const drawer = document.getElementById('sideDrawer');
+            drawer.classList.remove('open');
+            activeDrawerTab = null;
+            document.getElementById('drawerGuideToggleBtn').classList.remove('active');
+            document.getElementById('drawerExportToggleBtn').classList.remove('active');
+            setTimeout(resizeCanvases, 60);
         }
 
         window.addEventListener('error', (ev) => {
-        showToast('오류 감지: ' + (ev.message || '스크립트 오류'));
+            showToast('오류 감지: ' + (ev.message || '스크립트 오류'));
         });
         window.addEventListener('unhandledrejection', (ev) => {
-        const reason = ev.reason && ev.reason.message ? ev.reason.message : String(ev.reason || '비동기 오류');
-        showToast('비동기 오류: ' + reason);
+            const reason = ev.reason && ev.reason.message ? ev.reason.message : String(ev.reason || '비동기 오류');
+            showToast('비동기 오류: ' + reason);
         });
         try {
-        resizeCanvases();
-        restoreAutosaveIfExists();
+            resizeCanvases();
+            restoreAutosaveIfExists();
         } catch (err) {
-        showToast('초기화 복구됨: ' + (err && err.message ? err.message : '오류'));
+            showToast('초기화 복구됨: ' + (err && err.message ? err.message : '오류'));
         }
     </script>
 </body>
